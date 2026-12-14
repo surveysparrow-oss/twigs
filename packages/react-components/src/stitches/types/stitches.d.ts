@@ -117,8 +117,8 @@ export default interface Stitches<
 		}
 		& {
 			[Scale in keyof Theme]: {
-				[Token in keyof Theme[Scale]]: ThemeUtil.Token<
-					Extract<Token, string | number>,
+				[TokenName in keyof Theme[Scale]]: ThemeUtil.Token<
+					Extract<TokenName, string | number>,
 					string,
 					Extract<Scale, string | void>,
 					Extract<Prefix, string | void>
@@ -278,9 +278,9 @@ export default interface Stitches<
 
 type ThemeTokens<Values, Prefix> = {
 	[Scale in keyof Values]: {
-		[Token in keyof Values[Scale]]: ThemeUtil.Token<
-			Extract<Token, number | string>,
-			Values[Scale][Token] & (string | number),
+		[TokenName in keyof Values[Scale]]: ThemeUtil.Token<
+			Extract<TokenName, number | string>,
+			Values[Scale][TokenName] & (string | number),
 			Extract<Scale, string | void>,
 			Extract<Prefix, string | void>
 		>
