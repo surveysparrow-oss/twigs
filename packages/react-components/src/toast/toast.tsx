@@ -316,7 +316,11 @@ const StyledToast = styled(ToastPrimitive.Root, {
         // Temporary override: InfoFillIcon paints its "i" in a fixed amber in the icons package,
         // which cannot be read on the light circle of dark mode. Remove this rule once the icon cuts the "i" out
         // of the circle, as AlertFillIcon and TickCircleFillIcon already do.
-        [`& ${StyledIcon} svg path[stroke], & ${StyledIcon} svg circle`]: {
+        // It only targets the default icon, so an icon passed to the toast keeps its own colours.
+        [`& ${StyledWarningIcon} path[stroke]`]: {
+          stroke: '$icon.inverse'
+        },
+        [`& ${StyledWarningIcon} circle`]: {
           stroke: '$icon.inverse',
           fill: '$icon.inverse'
         },

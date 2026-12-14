@@ -42,6 +42,42 @@ const withoutTransitions = (html: HTMLElement, change: () => void) => {
 
 let appliedClass: string | null = null;
 let appliedMode: ColorMode | null = null;
+let mountedProviders = 0;
+
+// bundlers replace process.env.NODE_ENV in the app's build; without a bundler there is no process
+const isDevelopment = () => {
+  try {
+    return process.env.NODE_ENV !== 'production';
+  } catch {
+    return true;
+  }
+};
+
+/**
+ * Counts the ThemeProviders on the page and returns the function to call when one goes away.
+ * The classes stay on <html> until the last one goes, so a second provider going away
+ * does not take the theme of the first with it.
+ */
+export const registerProvider = () => {
+  mountedProviders += 1;
+  if (mountedProviders > 1 && isDevelopment()) {
+    // eslint-disable-next-line no-console
+    console.warn(
+      'Twigs: more than one ThemeProvider is mounted. They share the classes on <html>, '
+      + 'so the last one to apply its theme and mode replaces the others. Use one ThemeProvider per app.'
+    );
+  }
+
+  return () => {
+    mountedProviders -= 1;
+    if (mountedProviders > 0) return;
+    const html = document.documentElement;
+    html.classList.remove(darkThemeClass);
+    if (appliedClass) html.classList.remove(appliedClass);
+    appliedClass = null;
+    appliedMode = null;
+  };
+};
 
 /** Puts the mode on <html>, together with the class from themeClass that holds the values an app changed. */
 export const applyTheme = (className: string | null, colorMode: ColorMode) => {

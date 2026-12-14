@@ -8,7 +8,7 @@ import {
 } from '../index';
 import { mergeThemes, resolveTheme } from '../merge-themes';
 import { useSameContent } from '../use-same-content';
-import { defaultTheme } from '../../stitches.config';
+import { defaultTheme, theme as twigsTheme } from '../../stitches.config';
 
 const blueScale: BrandScale = {
   50: '#E9F4FC',
@@ -46,6 +46,7 @@ describe('theme class on <html>', () => {
   });
 
   test('a second ThemeProvider going away leaves the theme of the first in place', () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
     const theme = { fonts: { body: 'DM Sans' } };
     const { rerender } = render(
       <ThemeProvider theme={theme} mode="dark"><ThemeProvider theme={theme} mode="dark"><Box /></ThemeProvider></ThemeProvider>
@@ -53,6 +54,7 @@ describe('theme class on <html>', () => {
     rerender(<ThemeProvider theme={theme} mode="dark"><Box /></ThemeProvider>);
     expect(themeClasses()).toHaveLength(1);
     expect(document.documentElement.classList.contains('twigs-dark')).toBe(true);
+    warn.mockRestore();
   });
 
   test('a new theme replaces the class of the old one', () => {
@@ -330,4 +332,108 @@ test('renders with a brand', () => {
       <Box />
     </ThemeProvider>
   );
+});
+
+describe('values an app builds from config', () => {
+  test('null changes nothing and does not crash, as with the old provider', () => {
+    const theme = { colors: { primary500: null, sidebarBg: { light: '#F3F4F6', dark: '#1C1F24' } } };
+    expect(mergeThemes(theme)).toEqual({ colors: { sidebarBg: { light: '#F3F4F6', dark: '#1C1F24' } } });
+    expect(resolveTheme({ colors: { primary500: null } }, 'dark')).toEqual({ colors: {} });
+    render(<ThemeProvider theme={{ colors: { primary500: null } }} mode="dark"><Box /></ThemeProvider>);
+    expect(themeClasses()).toEqual([]);
+  });
+
+  test('a token object is written as its CSS variable, as with the old provider', () => {
+    const theme = { colors: { primary500: twigsTheme.colors.accent500 } };
+    expect(resolveTheme(mergeThemes(theme), 'light').colors.primary500).toBe('var(--twigs-colors-accent500)');
+    expect(resolveTheme(mergeThemes(theme), 'dark').colors.primary500).toBe('var(--twigs-colors-accent500)');
+  });
+
+  test('a value per mode can be a token object', () => {
+    const theme = { colors: { sidebarBg: { light: twigsTheme.colors.white900, dark: twigsTheme.colors.charcoal800 } } };
+    expect(resolveTheme(theme, 'dark').colors.sidebarBg).toBe('var(--twigs-colors-charcoal800)');
+  });
+
+  test('a semantic token given the same value for both modes keeps it in dark mode', () => {
+    const lightDefault = defaultTheme.colors['bg.neutral.surface.default'];
+    const single = { colors: { 'bg.neutral.surface.default': lightDefault } };
+    const both = { colors: { 'bg.neutral.surface.default': { light: lightDefault, dark: lightDefault } } };
+    // a single value equal to the default changes nothing, so dark mode keeps its own value
+    expect(mergeThemes(single)).toEqual({});
+    expect(resolveTheme(mergeThemes(both), 'dark').colors['bg.neutral.surface.default']).toBe(lightDefault);
+  });
+});
+
+describe('device setting', () => {
+  afterEach(() => {
+    // @ts-expect-error jsdom has no matchMedia, so the mock is removed again
+    delete window.matchMedia;
+  });
+
+  test('is not read when the mode is light or dark', () => {
+    window.matchMedia = jest.fn() as unknown as typeof window.matchMedia;
+    const { rerender } = render(<ThemeProvider mode="light"><Box /></ThemeProvider>);
+    rerender(<ThemeProvider mode="dark"><Box /></ThemeProvider>);
+    expect(window.matchMedia).not.toHaveBeenCalled();
+  });
+
+  test('works where the browser only has the older listener methods', () => {
+    let listener: (() => void) | undefined;
+    const media = {
+      matches: true,
+      addListener: jest.fn((fn: () => void) => { listener = fn; }),
+      removeListener: jest.fn()
+    };
+    window.matchMedia = jest.fn(() => media) as unknown as typeof window.matchMedia;
+    const { unmount } = render(<ThemeProvider mode="system"><Box /></ThemeProvider>);
+    expect(document.documentElement.classList.contains('twigs-dark')).toBe(true);
+
+    media.matches = false;
+    act(() => listener?.());
+    expect(document.documentElement.classList.contains('twigs-dark')).toBe(false);
+
+    unmount();
+    expect(media.removeListener).toHaveBeenCalledWith(listener);
+  });
+
+  test('system mode is light where matchMedia returns nothing', () => {
+    window.matchMedia = jest.fn(() => undefined) as unknown as typeof window.matchMedia;
+    render(<ThemeProvider mode="system"><Box /></ThemeProvider>);
+    expect(document.documentElement.classList.contains('twigs-dark')).toBe(false);
+  });
+});
+
+describe('more than one ThemeProvider', () => {
+  const html = document.documentElement;
+  let warn: jest.SpyInstance;
+  beforeEach(() => { warn = jest.spyOn(console, 'warn').mockImplementation(() => {}); });
+  afterEach(() => warn.mockRestore());
+
+  test('a warning is given when a second one mounts', () => {
+    render(<ThemeProvider><ThemeProvider><Box /></ThemeProvider></ThemeProvider>);
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(warn.mock.calls[0][0]).toContain('more than one ThemeProvider');
+  });
+
+  test('one ThemeProvider gives no warning', () => {
+    render(<ThemeProvider mode="dark"><Box /></ThemeProvider>);
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  test('the classes leave <html> when the last one goes away', () => {
+    const { unmount } = render(<ThemeProvider theme={{ fonts: { body: 'DM Sans' } }} mode="dark"><Box /></ThemeProvider>);
+    expect(themeClasses()).toHaveLength(1);
+    expect(html.classList.contains('twigs-dark')).toBe(true);
+
+    unmount();
+    expect(themeClasses()).toEqual([]);
+    expect(html.classList.contains('twigs-dark')).toBe(false);
+  });
+
+  test('a provider that replaces another in one render keeps its theme', () => {
+    const { rerender } = render(<ThemeProvider key="a" theme={{ fonts: { body: 'DM Sans' } }} mode="dark"><Box /></ThemeProvider>);
+    rerender(<ThemeProvider key="b" theme={{ fonts: { body: 'Inter' } }} mode="dark"><Box /></ThemeProvider>);
+    expect(themeClasses()).toHaveLength(1);
+    expect(html.classList.contains('twigs-dark')).toBe(true);
+  });
 });

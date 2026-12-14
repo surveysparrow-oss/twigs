@@ -23,19 +23,33 @@ const darkQuery = '(prefers-color-scheme: dark)';
 
 const subscribeToSystem = (onChange: () => void) => {
   const media = window.matchMedia?.(darkQuery);
-  media?.addEventListener('change', onChange);
-  return () => media?.removeEventListener('change', onChange);
+  if (!media) return () => {};
+  if (media.addEventListener) {
+    media.addEventListener('change', onChange);
+    return () => media.removeEventListener('change', onChange);
+  }
+  // Safari before 14 only has the older listener methods
+  media.addListener(onChange);
+  return () => media.removeListener(onChange);
 };
 
-const systemIsDark = () => !!window.matchMedia?.(darkQuery).matches;
+// the device setting is only read for 'system', so other modes do not listen to it
+const noSubscription = () => () => {};
+
+const systemIsDark = () => !!window.matchMedia?.(darkQuery)?.matches;
 
 // the device setting is not known on the server, so it renders light
 const serverIsDark = () => false;
 
 /** Turns the mode an app asked for into the mode to apply. */
 export const useResolvedColorMode = (mode: ThemeMode): ColorMode => {
-  const systemDark = useSyncExternalStore(subscribeToSystem, systemIsDark, serverIsDark);
-  if (mode === 'system') return systemDark ? 'dark' : 'light';
+  const followsSystem = mode === 'system';
+  const systemDark = useSyncExternalStore(
+    followsSystem ? subscribeToSystem : noSubscription,
+    followsSystem ? systemIsDark : serverIsDark,
+    serverIsDark
+  );
+  if (followsSystem) return systemDark ? 'dark' : 'light';
   return mode;
 };
 

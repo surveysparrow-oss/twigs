@@ -1,7 +1,7 @@
 import React, { useEffect, useLayoutEffect, useMemo } from 'react';
 import { globalStyles } from '../stitches.config';
 import { mergeThemes, ThemeOverrides } from './merge-themes';
-import { applyTheme, themeClass } from './apply-theme';
+import { applyTheme, registerProvider, themeClass } from './apply-theme';
 import { ColorModeContext, ThemeMode, useColorModeState } from './color-mode';
 import { useSameContent } from './use-same-content';
 import type { Brand } from './create-brand';
@@ -17,7 +17,11 @@ export const ThemeContext = React.createContext<string | null>(null);
 const useBeforePaintEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 export type ThemeProviderProps = {
-  /** Values to change from the default theme. A value can be `{ light, dark }` to differ by mode. */
+  /**
+   * Values to change from the default theme. A value can be `{ light, dark }` to differ by mode.
+   * A value that is the same as the default changes nothing, so to keep a semantic token at its
+   * light value in dark mode as well, give it for both: `{ light: '$white900', dark: '$white900' }`.
+   */
   theme?: ThemeOverrides;
   /** Colour mode. 'system' follows the device setting. Defaults to light. */
   mode?: ThemeMode;
@@ -40,6 +44,9 @@ export const ThemeProvider = ({
   const mergedTheme = useMemo(() => mergeThemes(ownTheme, ownBrand), [ownTheme, ownBrand]);
 
   const themeClassName = useMemo(() => themeClass(mergedTheme, colorMode), [mergedTheme, colorMode]);
+
+  // before applyTheme, so a provider that replaces another in one render starts from a clean <html>
+  useBeforePaintEffect(registerProvider, []);
 
   useBeforePaintEffect(() => {
     applyTheme(themeClassName, colorMode);
