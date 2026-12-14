@@ -5,7 +5,7 @@
  */
 import 'jest';
 import { getCssText, globalStyles } from '../../stitches.config';
-import { applyTheme, themeClass } from '../apply-theme';
+import { applyTheme, registerProvider, themeClass } from '../apply-theme';
 
 const classes = new Set<string>();
 (global as any).document = {
@@ -68,6 +68,29 @@ describe('changing the mode', () => {
 
     await afterTheSwitch();
     expect(classes.has('twigs-no-transition')).toBe(false);
+  });
+
+  describe('the first time', () => {
+    // the cleanup of the last provider forgets what was applied, so the next apply is a first one again
+    beforeEach(() => registerProvider()());
+
+    test('transitions are off when the page starts dark', async () => {
+      applyTheme(null, 'dark');
+      expect(classes.has('twigs-no-transition')).toBe(true);
+      await afterTheSwitch();
+      expect(classes.has('twigs-no-transition')).toBe(false);
+    });
+
+    test("transitions are off when the page starts with an app's own colours", async () => {
+      applyTheme(themeClass({ colors: { sidebarBg: '#333333' } }, 'light'), 'light');
+      expect(classes.has('twigs-no-transition')).toBe(true);
+      await afterTheSwitch();
+    });
+
+    test('transitions are left alone when the page starts light with the default colours', () => {
+      applyTheme(null, 'light');
+      expect(classes.has('twigs-no-transition')).toBe(false);
+    });
   });
 
   test('transitions are left alone when the mode stays the same', async () => {

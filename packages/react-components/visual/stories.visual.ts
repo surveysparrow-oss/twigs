@@ -195,12 +195,14 @@ stories.forEach((story) => {
      */
     const pictureOpen = async () => {
       const root = page.locator('#storybook-root');
+      // only visible elements count, so a hidden first match does not hide the ones that can be used
+      const visibleIn = (candidate: string) => root.locator(candidate).filter({ visible: true });
       const selector = await [popupTriggers.first, interactive, popupTriggers.last].reduce(
-        async (found, candidate) => (await found) ?? (await root.locator(candidate).count() > 0 ? candidate : undefined),
+        async (found, candidate) => (await found) ?? (await visibleIn(candidate).count() > 0 ? candidate : undefined),
         Promise.resolve<string | undefined>(undefined)
       );
       if (!selector) return;
-      const target = root.locator(selector).first();
+      const target = visibleIn(selector).first();
       const visiblePopups = () => page.locator(popup).filter({ visible: true }).count();
       const attempts = [
         async () => {
@@ -223,8 +225,11 @@ stories.forEach((story) => {
         const opened = await expect.poll(visiblePopups, { timeout: 1500 }).toBeGreaterThan(before).then(() => true, () => false);
         if (opened) {
           await settle(page);
-          await picture('open');
-          break;
+          // a popup that was already closing (a tooltip that opened on focus, then lost the mouse) has gone by now
+          if (await visiblePopups() > before) {
+            await picture('open');
+            break;
+          }
         }
         await page.mouse.move(0, 0);
         /* eslint-enable no-await-in-loop */

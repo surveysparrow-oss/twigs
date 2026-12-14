@@ -95,8 +95,10 @@ export const applyTheme = (className: string | null, colorMode: ColorMode) => {
     appliedClass = className;
   };
 
-  // nothing is on screen yet the first time, so there is nothing to hold still
-  if (appliedMode && appliedMode !== colorMode) {
+  // the first time, components may already have their light colours (one that measures itself while
+  // mounting makes the browser work them out), so a first dark mode or app colours are held still too
+  const isFirst = appliedMode === null;
+  if (isFirst ? colorMode === 'dark' || className !== null : appliedMode !== colorMode) {
     withoutTransitions(html, change);
   } else {
     change();

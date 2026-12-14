@@ -258,7 +258,7 @@ export const CalendarTimePicker = ({
           css={{
             height: '200px',
             padding: '$4 0',
-            borderBottom: '1px solid $border.neutral.default',
+            borderBottom: '1px solid $border.neutral.subtle',
             borderTop: '1px solid $border.neutral.subtle'
           }}
           ref={columnsContainerRef}
