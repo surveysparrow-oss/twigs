@@ -10,7 +10,6 @@ import {
   createBrand,
 } from "@sparrowengg/twigs-react";
 
-// a brand needs all ten shades, from lightest (50) to darkest (900)
 const indigo = createBrand("indigo", {
   50: "#EEF2FF",
   100: "#E0E7FF",

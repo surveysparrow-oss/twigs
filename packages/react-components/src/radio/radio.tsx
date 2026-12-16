@@ -33,7 +33,6 @@ const StyledRadio = styled(RadioGroupPrimitive.Item, {
     outlineColor: '$border.control.focus',
     outlineOffset: '2px'
   },
-  // a checked radio keeps its border while hovered or focused
   '&[data-state="checked"], &[data-state="checked"]:hover:not(:disabled), &[data-state="checked"]:focus-visible': {
     borderColor: '$border.support.strong'
   },

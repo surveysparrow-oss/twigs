@@ -10,7 +10,6 @@ export const parameters = {
   },
 }
 
-// an example brand, to check that components follow a brand other than the built-in Teal
 const blue = createBrand('blue', {
   50: '#E9F4FC',
   100: '#CCE5F9',

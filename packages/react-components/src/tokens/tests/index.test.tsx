@@ -1,6 +1,4 @@
 /**
- * The node environment is used because the jsdom version in this repo does not keep
- * the rules the engine writes, so getCssText() is empty there.
  * @jest-environment node
  */
 import React from 'react';
@@ -13,7 +11,6 @@ import {
 import { semanticTokens, semanticColors, darkSemanticColors } from '../index';
 import { darkTheme } from '../../theme-provider/dark-theme';
 
-/** Returns the declarations the engine writes for a style object. */
 const declarations = (style: Parameters<typeof css>[0]) => {
   const className = css(style)().className.split(' ').pop();
   return getCssText().split(`.${className}{`)[1].split('}')[0];
@@ -75,7 +72,6 @@ describe('transparent shades and opacity helpers', () => {
 
   test('opacity helpers reference the variable, so they follow the theme', () => {
     expect(declarations({ backgroundColorOpacity: ['$secondary500', 0.08] })).toBe('background-color:color-mix(in srgb, var(--twigs-colors-secondary500) 8%, transparent)');
-    // an already transparent colour takes the given opacity, as it did before
     expect(declarations({ backgroundColorOpacity: ['$black500', 0.08] })).toBe('background-color:#00000014');
     expect(declarations({ colorOpacity: ['$text.default', 0.5] })).toBe('color:color-mix(in srgb, var(--twigs-colors-text-default) 50%, transparent)');
   });

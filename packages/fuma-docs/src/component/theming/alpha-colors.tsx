@@ -5,7 +5,6 @@ import { copyToken } from "./copy-token";
 
 type Shade = { token: string; step: string; percent: string };
 
-// alpha tokens are named like primaryAlpha200 and hold color-mix(in srgb, $primary500 8%, transparent)
 const alphaScales = () => {
   const scales: Record<string, Shade[]> = {};
   Object.entries(defaultTheme.colors).forEach(([token, value]) => {
@@ -18,7 +17,6 @@ const alphaScales = () => {
   return scales;
 };
 
-/** The transparent shades of each colour, shown over a checkered background. */
 export function AlphaColors() {
   return (
     <div className="space-y-6">

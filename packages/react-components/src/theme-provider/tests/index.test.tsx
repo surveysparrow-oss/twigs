@@ -99,7 +99,6 @@ describe('colour mode', () => {
   const html = document.documentElement;
   const ShowMode = () => <span data-testid="mode">{useColorMode().colorMode}</span>;
 
-  /** Stands in for the device setting, which jsdom does not have. */
   const mockSystem = (dark: boolean) => {
     const listeners = new Set<() => void>();
     const media = {
@@ -117,7 +116,7 @@ describe('colour mode', () => {
   };
 
   afterEach(() => {
-    // @ts-expect-error jsdom has no matchMedia, so the mock is removed again
+    // @ts-expect-error
     delete window.matchMedia;
   });
 
@@ -181,7 +180,6 @@ describe('colour mode', () => {
       );
     };
 
-    /** An app that holds the mode itself, the way twigs expects. */
     const App = () => {
       const [mode, setMode] = React.useState<React.ComponentProps<typeof ThemeProvider>['mode']>('light');
       return <ThemeProvider mode={mode} onModeChange={setMode}><Controls /></ThemeProvider>;
@@ -358,7 +356,6 @@ describe('values an app builds from config', () => {
     const lightDefault = defaultTheme.colors['bg.neutral.surface.default'];
     const single = { colors: { 'bg.neutral.surface.default': lightDefault } };
     const both = { colors: { 'bg.neutral.surface.default': { light: lightDefault, dark: lightDefault } } };
-    // a single value equal to the default changes nothing, so dark mode keeps its own value
     expect(mergeThemes(single)).toEqual({});
     expect(resolveTheme(mergeThemes(both), 'dark').colors['bg.neutral.surface.default']).toBe(lightDefault);
   });
@@ -366,7 +363,7 @@ describe('values an app builds from config', () => {
 
 describe('device setting', () => {
   afterEach(() => {
-    // @ts-expect-error jsdom has no matchMedia, so the mock is removed again
+    // @ts-expect-error
     delete window.matchMedia;
   });
 

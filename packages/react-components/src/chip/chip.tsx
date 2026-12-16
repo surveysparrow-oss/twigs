@@ -528,7 +528,6 @@ const StyledChip = styled(Box, {
       css: {
         color: '$text.support.strong',
         backgroundColor: '$bg.support.overlay.default',
-        // the plain secondary chip is dark with white icons; on this light tint they need a visible colour
         [`& ${StyledCloseButton}, &.closable ${StyledCloseButton}:hover, &.closable ${StyledCloseButton}:focus-within,
           & .${CLASSNAMES.addonElementStart}`]: {
           color: '$icon.support.default'

@@ -336,11 +336,8 @@ type ThemeColors = `$${keyof typeof defaultTheme.colors}` | (string & {});
 
 const alphaHex = (opacity: number) => Math.round(Number(opacity) * 255).toString(16).padStart(2, '0');
 
-// Mixed in the browser, so the result follows theme overrides and works with semantic tokens.
 const withOpacity = (value: ThemeColors, opacity: number) => {
   const color: string | undefined = (defaultTheme.colors as Record<string, string>)[value.replace('$', '')];
-  // a colour that is already transparent, such as $black500, gets the given opacity in place of its own;
-  // mixing would multiply the two
   if (color && /^#[0-9a-f]{8}$/i.test(color)) return `${color.slice(0, 7).toLowerCase()}${alphaHex(opacity)}`;
   return `color-mix(in srgb, ${value} ${+(Number(opacity) * 100).toFixed(2)}%, transparent)`;
 };
@@ -391,9 +388,7 @@ export const globalStyles = globalCss({
     fontFamily: '$body'
   },
   '*, :before, :after': { boxSizing: 'border-box' },
-  // makes scrollbars and native form controls dark as well
   [`.${darkThemeClass}`]: { colorScheme: 'dark' },
-  // a dark page gets a dark background and light text; a light page is left as the app has it
   [`html.${darkThemeClass}`]: {
     backgroundColor: '$canvas.default',
     color: '$text.default'
@@ -402,7 +397,6 @@ export const globalStyles = globalCss({
 
 export function hexToRgba(hex: string, opacity: number) {
   const color = theme.colors[hex.replace('$', '')];
-  // only plain hex colours can be converted here; semantic and alpha tokens hold references
   if (!color || !color.value.startsWith('#')) return hex;
   const r = parseInt(color.value.substring(1, 3), 16);
   const g = parseInt(color.value.substring(3, 5), 16);
@@ -420,13 +414,7 @@ export function hexToRgba(hex: string, opacity: number) {
 type Theme = typeof defaultTheme;
 type TokenName<Scale extends keyof Theme> = Extract<keyof Theme[Scale], string | number> | (string & {});
 
-/**
- * Returns a reference to a theme token, for places outside css and styled such as an icon's color prop.
- * Unlike a value read from config.theme, the reference follows the brand and the colour mode.
- *
- * tokenVar('icon.brand.default') // 'var(--twigs-colors-icon-brand-default)'
- * tokenVar(8, 'space')           // 'var(--twigs-space-8)'
- */
+/** A token's CSS variable, e.g. tokenVar('icon.brand.default'). Follows the brand and mode. */
 export function tokenVar<Scale extends keyof Theme = 'colors'>(name: TokenName<Scale>, scale?: Scale) {
   const tokenName = String(name).replace(/^\$/, '').replace(/\./g, '-');
   return `var(--${config.prefix}-${scale ?? 'colors'}-${tokenName})`;

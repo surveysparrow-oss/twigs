@@ -60,7 +60,6 @@ interface ColorGroupProps {
   colors: Array<{ name: string; value: string; token: string }>;
 }
 
-// groups with only a few shades share a row, full scales get a row of their own
 const SHORT_GROUP = 5;
 
 const ColorGroup: React.FC<ColorGroupProps> = ({ groupName, colors }) => {
@@ -93,8 +92,6 @@ export function TwigsColorPalette() {
     // Get all colors from theme
     const colors = theme.colors;
 
-    // Group colors by their prefix. Only plain scales such as primary500 match: alpha
-    // tokens (primaryAlpha200) and semantic tokens (bg.neutral.surface.default) have their own tables
     Object.entries(colors).forEach(([key, value]) => {
       const match = key.match(/^([a-z]+)(\d+)?$/);
       if (match) {

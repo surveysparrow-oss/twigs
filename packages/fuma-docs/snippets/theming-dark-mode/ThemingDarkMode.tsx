@@ -17,7 +17,6 @@ import { BellIcon } from "@sparrowengg/twigs-react-icons";
 const modes: ThemeMode[] = ["light", "dark", "system"];
 
 function ModeSwitch() {
-  // mode is what the app asked for, colorMode is what is applied
   const { mode, colorMode, setColorMode, toggleColorMode } = useColorMode();
 
   return (
@@ -54,7 +53,6 @@ function Card() {
       }}
     >
       <Flex gap="$4" alignItems="center">
-        {/* icons take a colour string, so use tokenVar to follow the mode */}
         <BellIcon size={24} color={tokenVar("icon.brand.default")} />
         <Text size="lg" weight="bold" css={{ color: "$text.strong" }}>
           {greeting}
@@ -78,7 +76,6 @@ function Card() {
 }
 
 export default function ThemingDarkMode() {
-  // the app holds the mode; keep it in local storage or user settings to remember it
   const [mode, setMode] = useState<ThemeMode>("light");
 
   return (

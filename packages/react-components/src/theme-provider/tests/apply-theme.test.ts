@@ -1,6 +1,4 @@
 /**
- * The node environment is used because the jsdom version in this repo does not keep
- * the rules the engine writes, so getCssText() is empty there.
  * @jest-environment node
  */
 import 'jest';
@@ -41,7 +39,6 @@ describe('applying the theme', () => {
     const darkRule = cssText.indexOf('.twigs-dark{--twigs-colors');
     const appRule = cssText.indexOf(`.${htmlThemeClass()}{`);
     expect(darkRule).toBeGreaterThan(-1);
-    // the later rule wins, because both classes are on <html>
     expect(appRule).toBeGreaterThan(darkRule);
   });
 
@@ -71,7 +68,6 @@ describe('changing the mode', () => {
   });
 
   describe('the first time', () => {
-    // the cleanup of the last provider forgets what was applied, so the next apply is a first one again
     beforeEach(() => registerProvider()());
 
     test('transitions are off when the page starts dark', async () => {

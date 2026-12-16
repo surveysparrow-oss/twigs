@@ -1,4 +1,3 @@
-/* Serves the built Storybook (storybook-static) to the visual tests. */
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -20,7 +19,6 @@ const types = {
 http
   .createServer((request, response) => {
     const file = path.join(root, decodeURIComponent(request.url.split('?')[0]));
-    // nothing outside the Storybook folder is served
     if (!file.startsWith(root)) {
       response.writeHead(403).end();
       return;

@@ -1,17 +1,9 @@
-/**
- * Semantic colour tokens: names that say what a colour is for.
- * Use them as '$bg.neutral.surface.default' in css and styled.
- * Each one has a light and a dark value, and each value points at a colour
- * from the theme, so it follows theme overrides.
- */
 export const semanticTokens = {
-  // Page backgrounds
   'canvas.default': { light: '$white900', dark: '$charcoal600' },
   'canvas.base': { light: '$aqua50', dark: '$charcoal800' },
   'canvas.alt': { light: '$aqua100', dark: '$charcoal900' },
   'canvas.app': { light: '$white900', dark: '$charcoal700' },
 
-  // Backgrounds
   'bg.neutral.surface.default': { light: '$white900', dark: '$charcoal700' },
   'bg.neutral.surface.subtle': { light: '$neutral50', dark: '$charcoal800' },
   'bg.neutral.surface.muted': { light: '$neutral100', dark: '$charcoal500' },
@@ -57,7 +49,6 @@ export const semanticTokens = {
   'bg.state.selected': { light: '$primaryAlpha200', dark: '$primaryAlpha400' },
   'bg.state.disabled': { light: '$neutral100', dark: '$charcoal500' },
 
-  // Borders
   'border.positive.default': { light: '$positive200', dark: '$positiveAlpha600' },
   'border.positive.subtle': { light: '$positive100', dark: '$positiveAlpha500' },
   'border.positive.strong': { light: '$positive600', dark: '$positive600' },
@@ -90,7 +81,6 @@ export const semanticTokens = {
   'border.control.disabled': { light: '$neutral200', dark: '$charcoal300' },
   'border.canvas.workarea': { light: '$secondaryAlpha300', dark: '$charcoal400' },
 
-  // Text
   'text.strong': { light: '$neutral900', dark: '$secondary50' },
   'text.default': { light: '$neutral800', dark: '$secondary200' },
   'text.muted': { light: '$neutral700', dark: '$secondary300' },
@@ -110,7 +100,6 @@ export const semanticTokens = {
   'text.negative.default': { light: '$negative800', dark: '$negative300' },
   'text.negative.strong': { light: '$negative900', dark: '$negative200' },
 
-  // Icons
   'icon.strong': { light: '$neutral900', dark: '$secondary50' },
   'icon.default': { light: '$neutral800', dark: '$secondary200' },
   'icon.muted': { light: '$neutral700', dark: '$secondary300' },
@@ -130,12 +119,10 @@ export const semanticTokens = {
   'icon.negative.default': { light: '$negative800', dark: '$negative300' },
   'icon.negative.strong': { light: '$negative900', dark: '$negative200' },
 
-  // Shadow colours
   'shadow.subtle': { light: '$black100', dark: '$black400' },
   'shadow.default': { light: '$black200', dark: '$black600' },
   'shadow.strong': { light: '$black300', dark: '$black700' },
 
-  // Charts
   'chart.grid': { light: '$neutral200', dark: '$charcoal300' },
   'chart.axis': { light: '$neutral400', dark: '$charcoal50' },
   'chart.series.1': { light: '$indigo500', dark: '$indigo400' },
@@ -154,8 +141,6 @@ const valuesFor = (mode: 'light' | 'dark') => Object.fromEntries(
   Object.entries(semanticTokens).map(([name, value]) => [name, value[mode]])
 ) as SemanticColors;
 
-/** Light values. Part of the default theme. */
 export const semanticColors = valuesFor('light');
 
-/** Dark values for the same names. Applied by darkTheme. */
 export const darkSemanticColors = valuesFor('dark');

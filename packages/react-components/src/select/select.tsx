@@ -38,7 +38,6 @@ const selectStyles = {
       background: '$bg.neutral.surface.default',
       borderColor: '$border.neutral.emphasis',
       boxShadow: 'none',
-      // react-select removes the outline of the control with !important
       outlineWidth: '2px !important',
       outlineStyle: 'solid !important',
       outlineColor: '$border.control.focus !important',
@@ -320,7 +319,6 @@ const DropdownIndicator = (props, dropdownIndicatorIcon) => {
   );
 };
 
-// styled() drops react-select's option type, so onChange would only take `unknown`
 type SelectOnChange = {
   // eslint-disable-next-line no-unused-vars, @typescript-eslint/no-explicit-any
   onChange?: (newValue: any, actionMeta: ActionMeta<any>) => void;

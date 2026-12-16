@@ -44,7 +44,6 @@ const groups: Array<{ prefix: string; title: string; description: string }> = [
   },
 ];
 
-// the cell behind each swatch, so transparent tokens show as they look on a page
 const lightCanvas = tokenVar("white900");
 const darkCanvas = tokenVar("charcoal700");
 
@@ -54,7 +53,6 @@ type Mode = "light" | "dark";
 
 const toVar = (value: string) => tokenVar(value.replace(/^\$/, ""));
 
-// inverse and on-color text is meant for a strong or brand surface, so it is shown on one
 const textSurface = (name: string, mode: Mode) => {
   if (name.endsWith(".inverse")) return toVar(semanticTokens["bg.neutral.surface.strong"][mode]);
   if (name.endsWith(".on-color")) return toVar(semanticTokens["bg.brand.surface.default"][mode]);
@@ -141,7 +139,6 @@ const TokenTable = ({ names }: { names: TokenName[] }) => (
   </div>
 );
 
-/** Every semantic colour token with its light and dark value, grouped by what it colours. */
 export function SemanticTokens() {
   const names = Object.keys(semanticTokens) as TokenName[];
 

@@ -10,29 +10,22 @@ export type { ThemeMode, ThemeOverrides };
 
 const noOverrides: ThemeOverrides = {};
 
-/** The class on <html> that holds the values the app changed, or null when it changed nothing. */
 export const ThemeContext = React.createContext<string | null>(null);
 
-// runs before the browser draws, so the page does not show the default colours first
 const useBeforePaintEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 export type ThemeProviderProps = {
-  /**
-   * Values to change from the default theme. A value can be `{ light, dark }` to differ by mode.
-   * A value that is the same as the default changes nothing, so to keep a semantic token at its
-   * light value in dark mode as well, give it for both: `{ light: '$white900', dark: '$white900' }`.
-   */
+  /** Values to change from the default theme. Use `{ light, dark }` to differ by mode. */
   theme?: ThemeOverrides;
-  /** Colour mode. 'system' follows the device setting. Defaults to light. */
+  /** 'light' (default), 'dark' or 'system'. */
   mode?: ThemeMode;
-  /** Called when a component asks for another mode through useColorMode. Pass the new mode back in `mode`. */
+  /** Called when useColorMode asks for a new mode. */
   onModeChange?: (mode: ThemeMode) => void;
-  /** A brand made with createBrand. Defaults to the built-in Teal. */
+  /** A brand from createBrand. Defaults to Teal. */
   brand?: Brand;
   children: React.ReactNode;
 };
 
-/** Sets the theme of the app. Use one per app. */
 export const ThemeProvider = ({
   theme = noOverrides, mode = 'light', onModeChange, brand, children
 }: ThemeProviderProps) => {
@@ -45,7 +38,6 @@ export const ThemeProvider = ({
 
   const themeClassName = useMemo(() => themeClass(mergedTheme, colorMode), [mergedTheme, colorMode]);
 
-  // before applyTheme, so a provider that replaces another in one render starts from a clean <html>
   useBeforePaintEffect(registerProvider, []);
 
   useBeforePaintEffect(() => {
