@@ -337,9 +337,10 @@ type ThemeColors = `$${keyof typeof defaultTheme.colors}` | (string & {});
 const alphaHex = (opacity: number) => Math.round(Number(opacity) * 255).toString(16).padStart(2, '0');
 
 const withOpacity = (value: ThemeColors, opacity: number) => {
-  const color: string | undefined = (defaultTheme.colors as Record<string, string>)[value.replace('$', '')];
+  const name = value.replace('$', '');
+  const color: string | undefined = (defaultTheme.colors as Record<string, string>)[name];
   if (color && /^#[0-9a-f]{8}$/i.test(color)) return `${color.slice(0, 7).toLowerCase()}${alphaHex(opacity)}`;
-  return `color-mix(in srgb, ${value} ${+(Number(opacity) * 100).toFixed(2)}%, transparent)`;
+  return `color-mix(in srgb, ${color ? `$${name}` : value} ${+(Number(opacity) * 100).toFixed(2)}%, transparent)`;
 };
 
 export const {

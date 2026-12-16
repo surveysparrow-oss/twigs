@@ -75,6 +75,12 @@ describe('transparent shades and opacity helpers', () => {
     expect(declarations({ backgroundColorOpacity: ['$black500', 0.08] })).toBe('background-color:#00000014');
     expect(declarations({ colorOpacity: ['$text.default', 0.5] })).toBe('color:color-mix(in srgb, var(--twigs-colors-text-default) 50%, transparent)');
   });
+
+  test('opacity helpers accept a token name without $, as before', () => {
+    expect(declarations({ backgroundColorOpacity: ['secondary500', 0.08] })).toBe('background-color:color-mix(in srgb, var(--twigs-colors-secondary500) 8%, transparent)');
+    expect(declarations({ borderColorOpacity: ['text.default', 0.5] })).toBe('border-color:color-mix(in srgb, var(--twigs-colors-text-default) 50%, transparent)');
+    expect(declarations({ backgroundColorOpacity: ['#ff0000', 0.1] })).toBe('background-color:color-mix(in srgb, #ff0000 10%, transparent)');
+  });
 });
 
 describe('tokenVar', () => {
