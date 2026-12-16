@@ -90,7 +90,7 @@ export const LinkEditorDialog = ({
         <DialogTitle
           css={{
             padding: '$8 $12',
-            borderBottom: '1px solid $neutral200',
+            borderBottom: '1px solid $border.neutral.subtle',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center'
@@ -102,7 +102,7 @@ export const LinkEditorDialog = ({
           <IconButton
             onClick={closeModal}
             css={{
-              color: '$neutral800'
+              color: '$icon.default'
             }}
             icon={<CloseIcon />}
             color="bright"
