@@ -37,9 +37,9 @@ const ColorSwatch: React.FC<ColorSwatchProps> = ({
   };
 
   return (
-    <div className="relative">
+    <div className="relative w-[60px] shrink-0">
       <div
-        className="h-17 w-full rounded-md border border-fd-border cursor-pointer transition-all hover:scale-105"
+        className="h-14 w-full rounded-md border border-fd-border cursor-pointer transition-all hover:scale-105"
         style={{ backgroundColor: colorValue }}
         onClick={handleCopy}
       />
@@ -60,13 +60,15 @@ interface ColorGroupProps {
   colors: Array<{ name: string; value: string; token: string }>;
 }
 
+const SHORT_GROUP = 5;
+
 const ColorGroup: React.FC<ColorGroupProps> = ({ groupName, colors }) => {
   return (
-    <div className="mb-8">
-      <h3 className="text-lg font-semibold text-fd-foreground mb-4 capitalize">
+    <div className={colors.length > SHORT_GROUP ? "basis-full" : undefined}>
+      <h3 className="text-lg font-semibold text-fd-foreground !mt-0 mb-4 capitalize">
         {groupName}
       </h3>
-      <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-10 gap-4">
+      <div className="flex flex-wrap gap-2">
         {colors.map((color) => (
           <ColorSwatch
             key={color.token}
@@ -90,9 +92,8 @@ export function TwigsColorPalette() {
     // Get all colors from theme
     const colors = theme.colors;
 
-    // Group colors by their prefix
     Object.entries(colors).forEach(([key, value]) => {
-      const match = key.match(/^([a-zA-Z]+)(\d+)?$/);
+      const match = key.match(/^([a-z]+)(\d+)?$/);
       if (match) {
         const [, colorName, shade] = match;
         const groupName = colorName;
@@ -136,7 +137,7 @@ export function TwigsColorPalette() {
   return (
     <>
       <Toastr duration={3000} />
-      <div className="space-y-6">
+      <div className="flex flex-wrap gap-x-10 gap-y-8">
         {Object.entries(colorGroups).map(([groupName, colors]) => (
           <ColorGroup key={groupName} groupName={groupName} colors={colors} />
         ))}
