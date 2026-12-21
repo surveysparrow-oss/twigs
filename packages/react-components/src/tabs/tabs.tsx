@@ -27,23 +27,23 @@ const StyledTrigger = styled(TabsPrimitive.Trigger, {
   fontSize: '$md',
   fontWeight: '$7',
   lineHeight: '$md',
-  color: '$text.default',
+  color: '$text.neutral.default',
   userSelect: 'none',
   borderBottom: '3px solid transparent',
-  '&:hover': { color: '$text.strong' },
+  '&:hover': { color: '$text.neutral.strong' },
   '&[data-state="active"]': {
     color: '$text.brand.default',
     borderBottom: '3px solid currentColor'
   },
   '&:disabled': {
-    color: '$text.muted',
+    color: '$text.neutral.muted',
     cursor: 'not-allowed'
   },
   '&:focus-visible': {
     position: 'relative',
     outlineWidth: '2px',
     outlineStyle: 'solid',
-    outlineColor: '$border.control.focus',
+    outlineColor: '$border.state.focus',
     outlineOffset: '2px'
   }
 });

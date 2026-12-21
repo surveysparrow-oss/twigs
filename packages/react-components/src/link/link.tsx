@@ -6,7 +6,7 @@ import { CSS } from '../stitches';
 import { config, styled } from '../stitches.config';
 
 const defaultStyle: CSS<typeof config> = {
-  color: '$text.default',
+  color: '$text.neutral.default',
   fontWeight: 'inherit',
   textDecoration: 'none',
   display: 'inline-block',

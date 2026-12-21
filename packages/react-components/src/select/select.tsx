@@ -40,7 +40,7 @@ const selectStyles = {
       boxShadow: 'none',
       outlineWidth: '2px !important',
       outlineStyle: 'solid !important',
-      outlineColor: '$border.control.focus !important',
+      outlineColor: '$border.state.focus !important',
       outlineOffset: '2px'
     },
     '&.twigs-select__control--is-disabled': {
@@ -51,7 +51,7 @@ const selectStyles = {
     '&--menu-is-open': {
       '.twigs-select__value-container--has-value': {
         '.twigs-select__single-value': {
-          color: '$text.subtle'
+          color: '$text.neutral.subtle'
         }
       }
     }
@@ -61,14 +61,14 @@ const selectStyles = {
     fontWeight: '$4'
   },
   '& .twigs-select__placeholder': {
-    color: '$text.subtle'
+    color: '$text.neutral.subtle'
   },
   '& .twigs-select__indicators': {
     height: '100%'
   },
   '& .twigs-select__value-container': {
     height: '100%',
-    color: '$text.strong',
+    color: '$text.neutral.strong',
     paddingLeft: '$0',
     paddingRight: '$0'
   },
@@ -85,7 +85,7 @@ const selectStyles = {
   },
   '& .twigs-select__indicator': {
     padding: '0',
-    color: '$icon.subtle',
+    color: '$icon.neutral.subtle',
 
     '&.twigs-select__clear-indicator': {
       padding: '0 $4'
@@ -96,7 +96,7 @@ const selectStyles = {
     }
   },
   '& .twigs-select__input-container': {
-    color: '$text.strong',
+    color: '$text.neutral.strong',
     boxShadow: 'none',
     lineHeight: '$sm'
   },
@@ -104,11 +104,11 @@ const selectStyles = {
     overflow: 'hidden',
     margin: '$3 0',
     background: '$bg.neutral.surface.default',
-    boxShadow: '0px 1px 1px 0px $colors$shadow.subtle, 0px 2px 5px 0px $colors$shadow.subtle, 0px 8px 12px 0px $colors$shadow.subtle',
+    boxShadow: '0px 1px 1px 0px $colors$shadow.neutral.subtle, 0px 2px 5px 0px $colors$shadow.neutral.subtle, 0px 8px 12px 0px $colors$shadow.neutral.subtle',
     border: '0.5px solid $colors$border.neutral.default'
   },
   '& .twigs-select__single-value': {
-    color: '$text.strong',
+    color: '$text.neutral.strong',
     lineHeight: '$sm'
   },
   '& .twigs-select__multi-value': {
@@ -117,17 +117,17 @@ const selectStyles = {
   },
   '& .twigs-select__multi-value__label': {
     fontSize: '100%',
-    color: '$text.strong'
+    color: '$text.neutral.strong'
   },
   '& .twigs-select__multi-value__remove': {
-    color: '$icon.subtle',
+    color: '$icon.neutral.subtle',
     '&:hover': {
-      color: '$icon.default',
+      color: '$icon.neutral.default',
       backgroundColor: '$bg.support.overlay.emphasis'
     }
   },
   '& .twigs-select__group-heading, & .twigs-select__menu-notice': {
-    color: '$text.subtle'
+    color: '$text.neutral.subtle'
   },
   '& .twigs-select__indicator-separator': {
     backgroundColor: '$border.neutral.default'
@@ -137,24 +137,24 @@ const selectStyles = {
     lineHeight: '$sm',
     fontWeight: '$4',
     padding: '$4 $6',
-    color: '$text.strong',
+    color: '$text.neutral.strong',
     '&.twigs-select__option--is-focused': {
       backgroundColor: '$bg.support.overlay.subtle'
     },
     '&.twigs-select__option--is-selected': {
-      color: '$text.strong',
+      color: '$text.neutral.strong',
       backgroundColor: '$bg.brand.overlay.default',
       '&.twigs-select__option--is-disabled': {
         opacity: 0.5,
         cursor: 'not-allowed',
-        color: '$text.strong',
+        color: '$text.neutral.strong',
         backgroundColor: '$bg.brand.overlay.default'
       }
     },
     '&.twigs-select__option--is-disabled': {
       opacity: 0.5,
       cursor: 'not-allowed',
-      color: '$text.default',
+      color: '$text.neutral.default',
       background: 'none'
     }
   },
@@ -165,7 +165,7 @@ const selectStyles = {
   },
   '& .twigs-select__clear-indicator': {
     '&:hover': {
-      color: '$icon.default'
+      color: '$icon.neutral.default'
     }
   },
   variants: {

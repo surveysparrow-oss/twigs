@@ -86,7 +86,7 @@ const StyledChip = styled(Box, {
   '&:focus-visible': {
     outlineWidth: '2px',
     outlineStyle: 'solid',
-    outlineColor: '$border.control.focus',
+    outlineColor: '$border.state.focus',
     outlineOffset: '2px'
   },
   '&:before': {
@@ -100,7 +100,7 @@ const StyledChip = styled(Box, {
     backgroundColor: '$bg.neutral.surface.default'
   },
   [`& .${CLASSNAMES.addonElementEnd}`]: {
-    color: '$icon.subtle'
+    color: '$icon.neutral.subtle'
   },
   variants: {
     size: {
@@ -265,17 +265,17 @@ const StyledChip = styled(Box, {
     },
     color: {
       default: {
-        color: '$text.strong',
+        color: '$text.neutral.strong',
         backgroundColor: '$bg.neutral.surface.muted',
         [`& ${StyledCloseButton}`]: {
-          color: '$icon.subtle'
+          color: '$icon.neutral.subtle'
         },
         [`&.closable ${StyledCloseButton}:hover,
           &.closable ${StyledCloseButton}:focus-within`]: {
-          color: '$icon.default'
+          color: '$icon.neutral.default'
         },
         [`& .${CLASSNAMES.addonElementStart}`]: {
-          color: '$icon.default'
+          color: '$icon.neutral.default'
         }
       },
       primary: {
@@ -293,22 +293,22 @@ const StyledChip = styled(Box, {
         }
       },
       secondary: {
-        color: '$text.on-color',
+        color: '$text.on-color.default',
         backgroundColor: '$bg.support.surface.default',
         [`& ${StyledCloseButton}`]: {
-          color: '$icon.on-color'
+          color: '$icon.on-color.default'
         },
         [`&.closable ${StyledCloseButton}:hover,
           &.closable ${StyledCloseButton}:focus-within`]: {
-          color: '$icon.on-color'
+          color: '$icon.on-color.default'
         },
         [`& .${CLASSNAMES.addonElementStart}`]: {
-          color: '$icon.on-color'
+          color: '$icon.on-color.default'
         }
       },
       error: {
         color: '$text.negative.default',
-        backgroundColor: '$bg.negative.subtle',
+        backgroundColor: '$bg.negative.overlay.subtle',
         [`& ${StyledCloseButton}`]: {
           color: '$icon.negative.default'
         },
@@ -322,7 +322,7 @@ const StyledChip = styled(Box, {
       },
       warning: {
         color: '$text.attention.default',
-        backgroundColor: '$bg.attention.subtle',
+        backgroundColor: '$bg.attention.overlay.subtle',
         [`& ${StyledCloseButton}`]: {
           color: '$icon.attention.default'
         },
@@ -336,7 +336,7 @@ const StyledChip = styled(Box, {
       },
       success: {
         color: '$text.positive.default',
-        backgroundColor: '$bg.positive.default',
+        backgroundColor: '$bg.positive.overlay.default',
         [`& ${StyledCloseButton}`]: {
           color: '$icon.positive.default'
         },
@@ -350,7 +350,7 @@ const StyledChip = styled(Box, {
       },
       accent: {
         color: '$text.accent.default',
-        backgroundColor: '$bg.accent.default',
+        backgroundColor: '$bg.accent.overlay.default',
         [`& ${StyledCloseButton}`]: {
           color: '$icon.accent.default'
         },
@@ -422,13 +422,13 @@ const StyledChip = styled(Box, {
       css: {
         borderColor: '$border.neutral.default',
         backgroundColor: '$bg.neutral.surface.default',
-        color: '$text.strong',
+        color: '$text.neutral.strong',
         [`& ${StyledCloseButton}`]: {
-          color: '$icon.subtle'
+          color: '$icon.neutral.subtle'
         },
         [`&.closable ${StyledCloseButton}:hover,
           &.closable ${StyledCloseButton}:focus-within`]: {
-          color: '$icon.default'
+          color: '$icon.neutral.default'
         }
       }
     },
@@ -563,13 +563,13 @@ const StyledChip = styled(Box, {
       selectable: true,
       css: {
         color: '$text.support.strong',
-        backgroundColor: '$bg.accent.subtle',
+        backgroundColor: '$bg.accent.overlay.subtle',
 
         '&:hover': {
-          backgroundColor: '$bg.accent.default'
+          backgroundColor: '$bg.accent.overlay.default'
         },
         '&.active': {
-          backgroundColor: '$bg.accent.default'
+          backgroundColor: '$bg.accent.overlay.default'
         }
       }
     },
@@ -579,13 +579,13 @@ const StyledChip = styled(Box, {
       selectable: true,
       css: {
         color: '$text.support.strong',
-        backgroundColor: '$bg.positive.subtle',
+        backgroundColor: '$bg.positive.overlay.subtle',
 
         '&:hover': {
-          backgroundColor: '$bg.positive.default'
+          backgroundColor: '$bg.positive.overlay.default'
         },
         '&.active': {
-          backgroundColor: '$bg.positive.default'
+          backgroundColor: '$bg.positive.overlay.default'
         }
       }
     },
@@ -595,13 +595,13 @@ const StyledChip = styled(Box, {
       selectable: true,
       css: {
         color: '$text.support.strong',
-        backgroundColor: '$bg.attention.subtle',
+        backgroundColor: '$bg.attention.overlay.subtle',
 
         '&:hover': {
-          backgroundColor: '$bg.attention.default'
+          backgroundColor: '$bg.attention.overlay.default'
         },
         '&.active': {
-          backgroundColor: '$bg.attention.default'
+          backgroundColor: '$bg.attention.overlay.default'
         }
       }
     },
@@ -611,13 +611,13 @@ const StyledChip = styled(Box, {
       selectable: true,
       css: {
         color: '$text.support.strong',
-        backgroundColor: '$bg.negative.subtle',
+        backgroundColor: '$bg.negative.overlay.subtle',
 
         '&:hover': {
-          backgroundColor: '$bg.negative.default'
+          backgroundColor: '$bg.negative.overlay.default'
         },
         '&.active': {
-          backgroundColor: '$bg.negative.default'
+          backgroundColor: '$bg.negative.overlay.default'
         }
       }
     },
@@ -671,11 +671,11 @@ const StyledChip = styled(Box, {
       selectable: true,
       css: {
         '&:hover': {
-          backgroundColor: '$bg.negative.subtle'
+          backgroundColor: '$bg.negative.overlay.subtle'
         },
         '&.active': {
           borderColor: '$border.negative.strong',
-          backgroundColor: '$bg.negative.subtle'
+          backgroundColor: '$bg.negative.overlay.subtle'
         }
       }
     },
@@ -685,11 +685,11 @@ const StyledChip = styled(Box, {
       selectable: true,
       css: {
         '&:hover': {
-          backgroundColor: '$bg.attention.subtle'
+          backgroundColor: '$bg.attention.overlay.subtle'
         },
         '&.active': {
           borderColor: '$border.attention.strong',
-          backgroundColor: '$bg.attention.subtle'
+          backgroundColor: '$bg.attention.overlay.subtle'
         }
       }
     },
@@ -699,11 +699,11 @@ const StyledChip = styled(Box, {
       selectable: true,
       css: {
         '&:hover': {
-          backgroundColor: '$bg.positive.subtle'
+          backgroundColor: '$bg.positive.overlay.subtle'
         },
         '&.active': {
           borderColor: '$border.positive.strong',
-          backgroundColor: '$bg.positive.subtle'
+          backgroundColor: '$bg.positive.overlay.subtle'
         }
       }
     },
@@ -713,11 +713,11 @@ const StyledChip = styled(Box, {
       selectable: true,
       css: {
         '&:hover': {
-          backgroundColor: '$bg.accent.subtle'
+          backgroundColor: '$bg.accent.overlay.subtle'
         },
         '&.active': {
           borderColor: '$border.accent.strong',
-          backgroundColor: '$bg.accent.subtle'
+          backgroundColor: '$bg.accent.overlay.subtle'
         }
       }
     }

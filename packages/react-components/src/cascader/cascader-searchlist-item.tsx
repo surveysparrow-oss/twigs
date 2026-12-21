@@ -7,7 +7,7 @@ import { CascaderNode } from './cascader-node';
 
 const StyledLi = styled('li', {
   padding: '$3 $6',
-  color: '$text.default',
+  color: '$text.neutral.default',
   height: '32px',
   cursor: 'pointer',
 
@@ -22,7 +22,7 @@ const StyledLi = styled('li', {
   variants: {
     focused: {
       true: {
-        outline: '1px solid $colors$border.control.focus',
+        outline: '1px solid $colors$border.state.focus',
         backgroundColor: '$bg.brand.overlay.default',
         outlineOffset: '-1px'
       }
@@ -60,7 +60,7 @@ export const CascaderSearchListItem = ({
     <StyledLi
       css={{
         padding: '$3 $6',
-        color: '$text.default'
+        color: '$text.neutral.default'
       }}
       onClick={onClick}
       role="option"

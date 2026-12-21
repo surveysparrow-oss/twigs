@@ -7,19 +7,19 @@ export default function ThemingBasic() {
       flexDirection="column"
       gap="$8"
       alignItems="center"
-      css={{ padding: "$16", backgroundColor: "$canvas.base", minHeight: "100vh" }}
+      css={{ padding: "$16", backgroundColor: "$bg.page.subtle", minHeight: "100vh" }}
     >
       <Button
         variant="outline"
         css={{
           color: "$text.attention.default",
-          backgroundColor: "$bg.attention.subtle",
+          backgroundColor: "$bg.attention.overlay.subtle",
           borderColor: "$border.attention.default",
           borderRadius: "$xl",
           padding: "$6 $7",
           "&:hover, &:focus": {
-            backgroundColor: "$bg.attention.strong !important",
-            color: "$text.on-color !important",
+            backgroundColor: "$bg.attention.surface.strong !important",
+            color: "$text.on-color.default !important",
             borderColor: "$border.attention.strong !important",
           },
         }}
@@ -36,7 +36,7 @@ export default function ThemingBasic() {
       >
         Explore Build Connect
       </Text>
-      <Text css={{ color: "$text.muted", textAlign: "center" }}>
+      <Text css={{ color: "$text.neutral.muted", textAlign: "center" }}>
         Beautiful and customizable React UI for your applications by
         SurveySparrow
       </Text>
@@ -49,13 +49,13 @@ export default function ThemingBasic() {
           borderRadius: "$lg",
           backgroundColor: "$bg.elevation.raised",
           border: "1px solid $border.neutral.subtle",
-          boxShadow: "0px 2px 8px $colors$shadow.default",
+          boxShadow: "0px 2px 8px $colors$shadow.neutral.default",
         }}
       >
-        <Text size="md" weight="medium" css={{ color: "$text.strong" }}>
+        <Text size="md" weight="medium" css={{ color: "$text.neutral.strong" }}>
           SurveySparrow
         </Text>
-        <Text css={{ color: "$text.default" }}>
+        <Text css={{ color: "$text.neutral.default" }}>
           Twigs is the gold standard of &quot;just enough design system&quot;,
           where they have figured out the minimal viable token architecture and
           an infinitely flexible base component kit. I constantly look to them
@@ -68,8 +68,8 @@ export default function ThemingBasic() {
             size="md"
           />
           <Box>
-            <Text css={{ color: "$text.strong" }}>Hemant</Text>
-            <Text css={{ color: "$text.subtle" }}>Developer, SurveySparrow</Text>
+            <Text css={{ color: "$text.neutral.strong" }}>Hemant</Text>
+            <Text css={{ color: "$text.neutral.subtle" }}>Developer, SurveySparrow</Text>
           </Box>
         </Flex>
       </Flex>

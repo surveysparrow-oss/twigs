@@ -188,7 +188,7 @@ export const CalendarMonthsView = ({
           size={CALENDAR_SIZE_TO_FONT_SIZE[calendarContext.size]}
           weight="bold"
           css={{
-            color: '$text.default',
+            color: '$text.neutral.default',
             padding: '0 $6'
           }}
         >

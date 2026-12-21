@@ -24,7 +24,7 @@ const slideLeftAndFade = keyframes({
 
 const StyledContent = styled(TooltipPrimitive.Content, {
   lineHeight: '$sm',
-  color: '$text.inverse',
+  color: '$text.inverse.default',
   backgroundColor: '$bg.neutral.surface.strong',
   userSelect: 'none',
   opacity: 1,

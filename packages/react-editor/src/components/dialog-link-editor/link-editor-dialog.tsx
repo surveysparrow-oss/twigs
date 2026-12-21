@@ -102,7 +102,7 @@ export const LinkEditorDialog = ({
           <IconButton
             onClick={closeModal}
             css={{
-              color: '$icon.default'
+              color: '$icon.neutral.default'
             }}
             icon={<CloseIcon />}
             color="bright"

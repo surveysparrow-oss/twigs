@@ -3,7 +3,7 @@ import { styled } from '../stitches.config';
 import { Text } from '../text';
 
 const StyledFormHelperText = styled(Text, {
-  color: '$text.muted',
+  color: '$text.neutral.muted',
   fontWeight: '$4',
   variants: {
     color: {
@@ -11,7 +11,7 @@ const StyledFormHelperText = styled(Text, {
         color: '$text.negative.default'
       },
       info: {
-        color: '$text.muted'
+        color: '$text.neutral.muted'
       }
     }
   },

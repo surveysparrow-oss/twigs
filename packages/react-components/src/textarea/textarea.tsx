@@ -17,13 +17,13 @@ import { Text } from '../text';
 
 const StyledTextarea = styled('textarea', {
   width: '100%',
-  color: '$text.strong',
+  color: '$text.neutral.strong',
   borderWidth: '$xs',
   borderStyle: 'solid',
   borderColor: 'transparent',
   transition: 'all $transitions$2, outline 0s, outline-offset 0s',
   '&::placeholder': {
-    color: '$text.subtle'
+    color: '$text.neutral.subtle'
   },
   '&:hover:not(:disabled), &:focus, &:active:not(:disabled)': {
     background: '$bg.neutral.surface.default',
@@ -34,12 +34,12 @@ const StyledTextarea = styled('textarea', {
   '&:focus, &:active:not(:disabled)': {
     outlineWidth: '2px',
     outlineStyle: 'solid',
-    outlineColor: '$border.control.focus',
+    outlineColor: '$border.state.focus',
     outlineOffset: '2px',
     background: '$bg.neutral.surface.default'
   },
   '&:disabled': {
-    color: '$text.strong',
+    color: '$text.neutral.strong',
     backgroundColor: '$bg.support.overlay.subtle',
     cursor: 'not-allowed',
     borderWidth: '$xs',
@@ -174,7 +174,7 @@ export const Textarea: FunctionComponent<TextareaProps> = forwardRef(
       return (
         <Text
           css={{
-            color: '$text.muted',
+            color: '$text.neutral.muted',
             ...(!label ? { marginLeft: 'auto' } : {})
           }}
           data-testid="textarea-char-count"

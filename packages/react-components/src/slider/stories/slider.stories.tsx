@@ -32,7 +32,7 @@ const CustomComponentsComp = (args) => (
         <SliderThumb asChild>
           <Box
             css={{
-              backgroundColor: '$bg.negative.strong',
+              backgroundColor: '$bg.negative.surface.strong',
               borderRadius: 0
             }}
           />

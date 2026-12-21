@@ -26,7 +26,7 @@ const StyledThumb = styled(RadixSlider.Thumb, {
   },
 
   '&:hover:not([data-disabled])': {
-    $$shadowColor: '$colors$border.control.focus',
+    $$shadowColor: '$colors$border.state.focus',
     boxShadow: '0 0 10px $$shadowColor',
     backgroundColor: '$bg.brand.surface.emphasis'
   },
@@ -34,13 +34,13 @@ const StyledThumb = styled(RadixSlider.Thumb, {
   '&:focus': {
     outlineWidth: '2px',
     outlineStyle: 'solid',
-    outlineColor: '$border.control.focus',
+    outlineColor: '$border.state.focus',
     outlineOffset: '2px'
   }
 });
 
 const StyledTrack = styled(RadixSlider.Track, {
-  backgroundColor: '$bg.accent.default',
+  backgroundColor: '$bg.accent.overlay.default',
   position: 'relative',
   flexGrow: '1',
   borderRadius: '9999px',

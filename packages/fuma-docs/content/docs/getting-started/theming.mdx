@@ -25,7 +25,7 @@ Colours come in three layers:
 | Layer | Example | What it is |
 |---|---|---|
 | **Primitive colours** | `$primary500`, `$neutral800` | The fixed palette. One name, one colour. |
-| **Semantic tokens** | `$bg.neutral.surface.default`, `$text.muted` | Names that say what a colour is for. Each has a light and a dark value that points at a primitive colour. |
+| **Semantic tokens** | `$bg.neutral.surface.default`, `$text.neutral.muted` | Names that say what a colour is for. Each has a light and a dark value that points at a primitive colour. |
 | **Components** | `Button`, `Input` | Take every colour from semantic tokens. |
 
 Because components only use semantic tokens, dark mode and brands work by changing what the tokens point at. Use semantic tokens in your own styles as well, and your screens follow light mode, dark mode and the brand in the same way.
@@ -106,7 +106,7 @@ bg      .neutral   .surface   .default
 └─ what it colours: canvas, bg, border, text, icon, shadow, chart
 ```
 
-Not every token has every part. Some leave out the kind (`$bg.positive.subtle`, `$border.brand.default`) or the role (`$text.muted`, `$shadow.default`). Some groups are named for where they are used instead of a role: `bg.elevation`, `bg.state`, `bg.scrim`, `border.control` and `chart.series`. The table below lists every token.
+Not every token has every part. Some leave out the kind (`$bg.positive.overlay.subtle`, `$border.brand.default`) or the role (`$text.neutral.muted`, `$shadow.neutral.default`). Some groups are named for where they are used instead of a role: `bg.elevation`, `bg.state`, `bg.scrim`, `border.control` and `chart.series`. The table below lists every token.
 
 Write them with `$` and the dots, as with any other token:
 
@@ -115,14 +115,14 @@ Write them with `$` and the dots, as with any other token:
   css={{
     backgroundColor: '$bg.neutral.surface.default',
     border: '1px solid $border.neutral.subtle',
-    color: '$text.default',
+    color: '$text.neutral.default',
     '&:hover': { backgroundColor: '$bg.state.hover' },
   }}
 />
 ```
 
 <Callout type="info">
-Prefer a semantic token over a primitive colour. `$neutral800` is the same in both modes, so text in that colour becomes unreadable on a dark background. `$text.default` is `$neutral800` in light mode and `$secondary200` in dark mode.
+Prefer a semantic token over a primitive colour. `$neutral800` is the same in both modes, so text in that colour becomes unreadable on a dark background. `$text.neutral.default` is `$neutral800` in light mode and `$secondary200` in dark mode.
 </Callout>
 
 Every semantic token with its light and dark value is listed below. Click a row to copy its name.
@@ -150,7 +150,7 @@ Write a token with the `$` prefix. Twigs picks the scale from the CSS property: 
 ```jsx
 <Text
   css={{
-    color: '$text.muted',
+    color: '$text.neutral.muted',
     fontSize: '$lg',
     lineHeight: '$lg',
     fontWeight: '$5',
@@ -167,7 +167,7 @@ Write a token with the `$` prefix. Twigs picks the scale from the CSS property: 
 
 | Scale | Example | Keys |
 |---|---|---|
-| Colours | `$text.default`, `$bg.brand.surface.default`, `$primary500` | Semantic, alpha and primitive names |
+| Colours | `$text.neutral.default`, `$bg.brand.surface.default`, `$primary500` | Semantic, alpha and primitive names |
 | Spacing | `$4`, `$10`, `$24` | Numeric (1-50) |
 | Font sizes | `$sm`, `$md`, `$xl` | Named |
 | Font weights | `$4`, `$6`, `$7` | Numeric (1-9) |
@@ -184,7 +184,7 @@ Inside a shorthand such as `boxShadow` or `border`, or to use a token from anoth
 <Box
   css={{
     // [!code highlight]
-    boxShadow: '0 2px 8px $colors$shadow.default',
+    boxShadow: '0 2px 8px $colors$shadow.neutral.default',
     // [!code highlight]
     marginTop: '$sizes$10',
   }}
@@ -361,7 +361,7 @@ const logo = useColorModeValue('/logo-light.svg', '/logo-dark.svg');
 
 - `<html>` gets the `twigs-dark` class, which switches every semantic token to its dark value. Primitive colours do not change.
 - `color-scheme: dark` is set, so scrollbars and native form controls are dark too.
-- `<html>` gets `$canvas.default` as its background and `$text.default` as its text colour. In light mode the page background is left as your app sets it.
+- `<html>` gets `$bg.page.default` as its background and `$text.neutral.default` as its text colour. In light mode the page background is left as your app sets it.
 - Transitions are turned off for a moment while the mode changes, so the whole page changes at once instead of fading at different speeds.
 
 <Playground snippetName="theming-dark-mode" defaultPlayground />
@@ -403,7 +403,7 @@ A brand replaces the `primary` scale. Everything built on that scale follows it:
 
 - `$primary50` to `$primary900`
 - the alpha shades `$primaryAlpha50` to `$primaryAlpha900`
-- the semantic brand tokens, such as `$bg.brand.surface.default`, `$text.brand.default`, `$border.brand.default`, `$bg.state.selected` and the focus ring `$border.control.focus`
+- the semantic brand tokens, such as `$bg.brand.surface.default`, `$text.brand.default`, `$border.brand.default`, `$bg.state.selected` and the focus ring `$border.state.focus`
 
 <Playground snippetName="theming-brand" />
 
@@ -438,7 +438,7 @@ A value can be `{ light, dark }` to differ by mode. This works for any token, in
   theme={{
     colors: {
       // [!code highlight]
-      'canvas.default': { light: '$white900', dark: '#101418' },
+      'bg.page.default': { light: '$white900', dark: '#101418' },
       // one value is used in both modes
       'text.brand.default': '$primary600',
     },
@@ -514,11 +514,11 @@ Some component styles have higher specificity, such as hover and pressed states.
 **Best practice:** Try without `!important` first. Only add it when the style is not applied because of specificity.
 </Callout>
 
-**Focus ring:** components show focus as a 2px outline in `$border.control.focus`. To match it on your own elements:
+**Focus ring:** components show focus as a 2px outline in `$border.state.focus`. To match it on your own elements:
 
 ```jsx
 '&:focus-visible': {
-  outline: '2px solid $border.control.focus',
+  outline: '2px solid $border.state.focus',
   outlineOffset: '2px',
 }
 ```
@@ -567,7 +567,7 @@ For the App Router, see [Next.js](/docs/getting-started/nextjs).
 
 **Dark mode.** The earlier recipe, a class from `createTheme('dark-theme', …)` on a wrapper `div`, is replaced by `ThemeProvider`'s `mode`. Remove the wrapper class and pass `mode` instead. If you changed colours for dark mode, give them as `{ light, dark }` values in `theme`.
 
-**Colours.** Components now take their colours from semantic tokens, which follow the Figma design system. Some colours in light mode changed slightly, and focus is now a 2px outline in `$border.control.focus` in place of a shadow ring.
+**Colours.** Components now take their colours from semantic tokens, which follow the Figma design system. Some colours in light mode changed slightly, and focus is now a 2px outline in `$border.state.focus` in place of a shadow ring.
 
 **Browser support.** Alpha tokens and the opacity utils use CSS `color-mix()`, which needs Chrome 111, Edge 111, Firefox 113 or Safari 16.2 or later.
 

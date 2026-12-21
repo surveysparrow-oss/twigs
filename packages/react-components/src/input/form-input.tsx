@@ -71,7 +71,7 @@ export const FormInput: FunctionComponent<FormInputProps> = forwardRef(
       return (
         <Text
           css={{
-            color: '$text.muted',
+            color: '$text.neutral.muted',
             ...(!label ? { marginLeft: 'auto' } : {})
           }}
           id={`${inputId}-char-count`}

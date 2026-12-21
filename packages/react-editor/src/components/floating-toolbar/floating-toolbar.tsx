@@ -239,11 +239,11 @@ const FloatingToolbarContainer = ({
             gap: '$1',
             '.twigs-editor-tool-button': {
               backgroundColor: 'transparent',
-              color: '$icon.inverse',
+              color: '$icon.inverse.default',
 
               '&:hover': {
                 backgroundColor: '$bg.inverse.overlay.default',
-                color: '$icon.inverse'
+                color: '$icon.inverse.default'
               },
 
               '&--active': {

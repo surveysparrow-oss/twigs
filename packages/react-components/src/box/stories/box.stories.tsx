@@ -11,7 +11,7 @@ const Template = (args) => (
     {...args}
     css={{
       backgroundColor: '$bg.neutral.surface.strong',
-      color: '$text.inverse',
+      color: '$text.inverse.default',
       height: '200px',
       width: '300px',
       p: 8

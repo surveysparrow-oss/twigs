@@ -61,7 +61,7 @@ const StyledContent = styled(DialogPrimitive.Content, {
   backgroundColor: '$bg.neutral.surface.default',
   borderRadius: '$2xl',
   boxShadow:
-    '$colors$shadow.strong 0px 10px 38px -10px, $colors$shadow.default 0px 10px 20px -15px',
+    '$colors$shadow.neutral.strong 0px 10px 38px -10px, $colors$shadow.neutral.default 0px 10px 20px -15px',
   position: 'fixed',
   top: '50%',
   left: '50%',
@@ -195,7 +195,7 @@ const StyledTitle = styled(DialogPrimitive.Title, {
   margin: 0,
   fontWeight: '$7',
   fontSize: '$lg',
-  color: '$text.strong',
+  color: '$text.neutral.strong',
   variants: {
     size: {
       md: {
@@ -215,7 +215,7 @@ const StyledTitle = styled(DialogPrimitive.Title, {
 
 const StyledDescription = styled(DialogPrimitive.Description, {
   margin: 0,
-  color: '$text.muted',
+  color: '$text.neutral.muted',
   fontSize: '$xs',
   lineHeight: '$xxs'
 });

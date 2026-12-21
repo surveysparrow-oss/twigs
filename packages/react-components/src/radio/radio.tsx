@@ -25,12 +25,12 @@ const StyledRadio = styled(RadioGroupPrimitive.Item, {
     opacity: 0.4
   },
 
-  '&:hover:not(:disabled)': { borderColor: '$border.control.hover' },
+  '&:hover:not(:disabled)': { borderColor: '$border.state.hover' },
   '&:focus-visible': {
-    borderColor: '$border.control.hover',
+    borderColor: '$border.state.hover',
     outlineWidth: '2px',
     outlineStyle: 'solid',
-    outlineColor: '$border.control.focus',
+    outlineColor: '$border.state.focus',
     outlineOffset: '2px'
   },
   '&[data-state="checked"], &[data-state="checked"]:hover:not(:disabled), &[data-state="checked"]:focus-visible': {

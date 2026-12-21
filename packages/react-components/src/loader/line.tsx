@@ -15,14 +15,14 @@ const loaderMove = keyframes({
 
 const StyledContainer = styled(Box, {
   width: '$6',
-  backgroundColorOpacity: ['$icon.on-color', 0.5],
+  backgroundColorOpacity: ['$icon.on-color.default', 0.5],
   borderRadius: '100px',
   position: 'relative',
   overflow: 'hidden',
   '& div': {
     width: '10px',
     height: '100%',
-    backgroundColor: '$icon.on-color',
+    backgroundColor: '$icon.on-color.default',
     borderRadius: '100px',
     position: 'absolute',
     animation: `${loaderMove} 1.5s infinite cubic-bezier(0.51, 0, 0, 1)`,
@@ -59,10 +59,10 @@ const StyledContainer = styled(Box, {
         }
       },
       bright: {
-        backgroundColorOpacity: ['$icon.on-color', 0.5],
+        backgroundColorOpacity: ['$icon.on-color.default', 0.5],
 
         [`.${prefixClassName('line-loader__dot')}`]: {
-          backgroundColor: '$icon.on-color'
+          backgroundColor: '$icon.on-color.default'
         }
       },
       negative: {

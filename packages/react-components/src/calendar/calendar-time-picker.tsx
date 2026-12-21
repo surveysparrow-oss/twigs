@@ -240,7 +240,7 @@ export const CalendarTimePicker = ({
             weight="medium"
             css={{
               lineHeight: '$sm',
-              color: '$text.default'
+              color: '$text.neutral.default'
             }}
           >
             {timeValue.hour}

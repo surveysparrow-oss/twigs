@@ -19,13 +19,13 @@ const StyledContainer = styled(Box, {
   overflow: 'hidden',
 
   [`.${prefixClassName('circle-loader__ring')}`]: {
-    stroke: '$icon.on-color',
+    stroke: '$icon.on-color.default',
     strokeOpacity: 0.15,
     fill: 'none'
   },
 
   [`.${prefixClassName('circle-loader__dot')}`]: {
-    stroke: '$icon.on-color',
+    stroke: '$icon.on-color.default',
     fill: 'none',
     transformOrigin: '50% 50%',
     animation: `${loaderSpin} 0.8s infinite linear`
@@ -91,12 +91,12 @@ const StyledContainer = styled(Box, {
       },
       bright: {
         [`.${prefixClassName('circle-loader__ring')}`]: {
-          stroke: '$icon.on-color',
+          stroke: '$icon.on-color.default',
           strokeOpacity: 0.5
         },
 
         [`.${prefixClassName('circle-loader__dot')}`]: {
-          stroke: '$icon.on-color'
+          stroke: '$icon.on-color.default'
         }
       },
       negative: {

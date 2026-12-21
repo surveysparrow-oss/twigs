@@ -64,7 +64,7 @@ export const StyledTd = styled('td', {
   padding: '$6',
   margin: '0',
   fontWeight: '$4',
-  color: '$text.default',
+  color: '$text.neutral.default',
   fontSize: '$sm',
   verticalAlign: 'middle',
   cursor: 'pointer',

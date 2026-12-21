@@ -17,7 +17,7 @@ const StyledTitle = styled(AlertDialogPrimitive.Title, {
   display: 'flex',
   alignItems: 'center',
   margin: 0,
-  color: '$text.strong',
+  color: '$text.neutral.strong',
   fontSize: '$lg',
   lineHeight: '$lg',
   fontWeight: '$7',
@@ -27,7 +27,7 @@ const StyledTitle = styled(AlertDialogPrimitive.Title, {
 });
 
 const StyledDescription = styled(AlertDialogPrimitive.Description, {
-  color: '$text.strong',
+  color: '$text.neutral.strong',
   fontSize: '$md',
   lineHeight: '$md',
   padding: '$12',
@@ -48,7 +48,7 @@ const StyledContent = styled(AlertDialogPrimitive.Content, {
   backgroundColor: '$bg.neutral.surface.default',
   borderRadius: '$2xl',
   boxShadow:
-    '$colors$shadow.strong 0px 10px 38px -10px, $colors$shadow.default 0px 10px 20px -15px',
+    '$colors$shadow.neutral.strong 0px 10px 38px -10px, $colors$shadow.neutral.default 0px 10px 20px -15px',
   position: 'fixed',
   top: '50%',
   left: '50%',

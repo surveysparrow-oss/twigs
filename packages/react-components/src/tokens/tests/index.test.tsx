@@ -27,8 +27,8 @@ describe('semantic colour tokens', () => {
   test('the light and dark values are split into the two colour sets', () => {
     expect(Object.keys(semanticColors)).toEqual(Object.keys(semanticTokens));
     expect(Object.keys(darkSemanticColors)).toEqual(Object.keys(semanticTokens));
-    expect(semanticColors['canvas.default']).toBe('$white900');
-    expect(darkSemanticColors['canvas.default']).toBe('$charcoal600');
+    expect(semanticColors['bg.page.default']).toBe('$white900');
+    expect(darkSemanticColors['bg.page.default']).toBe('$charcoal600');
   });
 
   test('every reference points at a colour in the theme', () => {
@@ -61,7 +61,7 @@ describe('dark theme', () => {
   test('overrides the semantic variables under its own class', () => {
     expect(`${darkTheme}`).toBe('twigs-dark');
     const rule = getCssText().split('.twigs-dark{')[1].split('}')[0];
-    expect(rule).toContain('--twigs-colors-canvas-default:var(--twigs-colors-charcoal600)');
+    expect(rule).toContain('--twigs-colors-bg-page-default:var(--twigs-colors-charcoal600)');
   });
 });
 
@@ -73,12 +73,12 @@ describe('transparent shades and opacity helpers', () => {
   test('opacity helpers reference the variable, so they follow the theme', () => {
     expect(declarations({ backgroundColorOpacity: ['$secondary500', 0.08] })).toBe('background-color:color-mix(in srgb, var(--twigs-colors-secondary500) 8%, transparent)');
     expect(declarations({ backgroundColorOpacity: ['$black500', 0.08] })).toBe('background-color:#00000014');
-    expect(declarations({ colorOpacity: ['$text.default', 0.5] })).toBe('color:color-mix(in srgb, var(--twigs-colors-text-default) 50%, transparent)');
+    expect(declarations({ colorOpacity: ['$text.neutral.default', 0.5] })).toBe('color:color-mix(in srgb, var(--twigs-colors-text-neutral-default) 50%, transparent)');
   });
 
   test('opacity helpers accept a token name without $, as before', () => {
     expect(declarations({ backgroundColorOpacity: ['secondary500', 0.08] })).toBe('background-color:color-mix(in srgb, var(--twigs-colors-secondary500) 8%, transparent)');
-    expect(declarations({ borderColorOpacity: ['text.default', 0.5] })).toBe('border-color:color-mix(in srgb, var(--twigs-colors-text-default) 50%, transparent)');
+    expect(declarations({ borderColorOpacity: ['text.neutral.default', 0.5] })).toBe('border-color:color-mix(in srgb, var(--twigs-colors-text-neutral-default) 50%, transparent)');
     expect(declarations({ backgroundColorOpacity: ['#ff0000', 0.1] })).toBe('background-color:color-mix(in srgb, #ff0000 10%, transparent)');
   });
 });
@@ -95,7 +95,7 @@ describe('tokenVar', () => {
   });
 
   test('accepts a leading $ and tokens added by a custom theme', () => {
-    expect(tokenVar('$text.default')).toBe('var(--twigs-colors-text-default)');
+    expect(tokenVar('$text.neutral.default')).toBe('var(--twigs-colors-text-neutral-default)');
     expect(tokenVar('mono', 'fonts')).toBe('var(--twigs-fonts-mono)');
   });
 });

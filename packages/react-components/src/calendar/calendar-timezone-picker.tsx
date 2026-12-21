@@ -214,7 +214,7 @@ export const CalendarTimezonePicker = ({
             <Text
               size="xs"
               css={{
-                color: '$text.muted',
+                color: '$text.neutral.muted',
                 lineHeight: '$xxs'
               }}
             >

@@ -73,7 +73,7 @@ const slideLeftAndFade = keyframes({
 
 const itemStyles = {
   all: 'unset',
-  color: '$text.strong',
+  color: '$text.neutral.strong',
   display: 'flex',
   alignItems: 'center',
   position: 'relative',
@@ -81,13 +81,13 @@ const itemStyles = {
   '&[data-disabled]': {
     background: '$bg.neutral.surface.default',
     opacity: '0.4',
-    color: '$text.default',
+    color: '$text.neutral.default',
     pointerEvents: 'none'
   },
 
   '&[data-highlighted]': {
     backgroundColor: '$bg.support.overlay.subtle',
-    color: '$text.strong'
+    color: '$text.neutral.strong'
   }
 };
 
@@ -118,7 +118,7 @@ const StyledRadioItem = styled(DropdownMenuPrimitive.RadioItem, {
 const StyledSubTrigger = styled(DropdownMenuPrimitive.SubTrigger, {
   '&[data-state="open"]': {
     backgroundColor: '$bg.support.overlay.subtle',
-    color: '$text.strong'
+    color: '$text.neutral.strong'
   },
   ...itemStyles
 });
@@ -127,7 +127,7 @@ const StyledSubTriggerIcon = styled(Flex, {
   alignItems: 'center',
   marginLeft: 'auto',
   paddingInlineStart: '$10',
-  color: '$icon.default',
+  color: '$icon.neutral.default',
   '[data-disabled] &': { color: 'CurrentColor' }
 });
 
@@ -152,7 +152,7 @@ const StyledLabel = styled(DropdownMenuPrimitive.Label, {
   fontSize: '$xs',
   fontWeight: '$7',
   lineHeight: '$xs',
-  color: '$text.muted',
+  color: '$text.neutral.muted',
   textTransform: 'uppercase'
 });
 
@@ -175,7 +175,7 @@ const contentStyles = {
   backgroundColor: '$bg.neutral.surface.default',
   padding: '$4 0',
   borderRadius: '$xl',
-  boxShadow: '0px 1px 1px 0px $colors$shadow.subtle, 0px 2px 5px 0px $colors$shadow.subtle, 0px 8px 12px 0px $colors$shadow.subtle',
+  boxShadow: '0px 1px 1px 0px $colors$shadow.neutral.subtle, 0px 2px 5px 0px $colors$shadow.neutral.subtle, 0px 8px 12px 0px $colors$shadow.neutral.subtle',
   border: '0.5px solid $colors$border.neutral.default',
   '@media (prefers-reduced-motion: no-preference)': {
     animationDuration: '400ms',

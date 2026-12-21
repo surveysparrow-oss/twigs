@@ -173,7 +173,7 @@ export const CalendarRange = ({
                 <Text
                   weight="bold"
                   css={{
-                    color: '$text.default'
+                    color: '$text.neutral.default'
                   }}
                 >
                   {state.value?.start

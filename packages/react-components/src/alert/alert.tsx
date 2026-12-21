@@ -75,28 +75,28 @@ const StyledAlert = styled(Box, {
     },
     status: {
       [STATUSES.success.name]: {
-        backgroundColor: '$bg.positive.subtle',
+        backgroundColor: '$bg.positive.overlay.subtle',
         borderColor: '$border.positive.default',
         [`${StyledAlertIcon} svg`]: {
           color: '$icon.positive.default'
         }
       },
       [STATUSES.info.name]: {
-        backgroundColor: '$bg.accent.subtle',
+        backgroundColor: '$bg.accent.overlay.subtle',
         borderColor: '$border.accent.default',
         [`${StyledAlertIcon} svg`]: {
           color: '$icon.accent.default'
         }
       },
       [STATUSES.error.name]: {
-        backgroundColor: '$bg.negative.subtle',
+        backgroundColor: '$bg.negative.overlay.subtle',
         borderColor: '$border.negative.subtle',
         [`${StyledAlertIcon} svg`]: {
           color: '$icon.negative.default'
         }
       },
       [STATUSES.warning.name]: {
-        backgroundColor: '$bg.attention.subtle',
+        backgroundColor: '$bg.attention.overlay.subtle',
         borderColor: '$border.attention.subtle',
         [`${StyledAlertIcon} svg`]: {
           color: '$icon.attention.default'

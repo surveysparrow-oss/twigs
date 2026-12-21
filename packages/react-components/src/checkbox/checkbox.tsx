@@ -63,12 +63,12 @@ const StyledCheckbox = styled(CheckboxPrimitive.Root, {
     cursor: 'not-allowed',
     opacity: 0.4
   },
-  '&:hover:not(:disabled)': { border: '$borderWidths$xs solid $border.control.hover' },
+  '&:hover:not(:disabled)': { border: '$borderWidths$xs solid $border.state.hover' },
   '&:focus-visible': {
-    border: '$borderWidths$xs solid $border.control.hover',
+    border: '$borderWidths$xs solid $border.state.hover',
     outlineWidth: '2px',
     outlineStyle: 'solid',
-    outlineColor: '$border.control.focus',
+    outlineColor: '$border.state.focus',
     outlineOffset: '2px'
   },
   '&:active, &[data-state="checked"], &[data-state="indeterminate"]': {
@@ -106,7 +106,7 @@ const StyledCheckIconContainer = styled('span', {
 });
 
 const StyledIndicator = styled(CheckboxPrimitive.Indicator, {
-  color: '$icon.on-color',
+  color: '$icon.on-color.default',
   display: 'flex'
 });
 

@@ -29,7 +29,7 @@ export const PopoverContent = styled(PopoverPrimitive.Content, {
   backgroundColor: '$bg.neutral.surface.default',
   animationDuration: '400ms',
   boxShadow:
-    '0px 8px 12px 0px $colors$shadow.subtle, 0px 2px 5px 0px $colors$shadow.subtle, 0px 1px 1px 0px $colors$shadow.subtle',
+    '0px 8px 12px 0px $colors$shadow.neutral.subtle, 0px 2px 5px 0px $colors$shadow.neutral.subtle, 0px 1px 1px 0px $colors$shadow.neutral.subtle',
   border: '0.5px solid $colors$border.neutral.default',
   animationTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
   willChange: 'transform, opacity',

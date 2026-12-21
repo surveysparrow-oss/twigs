@@ -23,7 +23,7 @@ export type FormLabelProps = React.HTMLAttributes<HTMLLabelElement> & {
 
 const StyledFormLabel = styled(LabelPrimitive.Root, {
   display: 'block',
-  color: '$text.default',
+  color: '$text.neutral.default',
   fontWeight: '$4',
   userSelect: 'none',
   variants: {
@@ -80,7 +80,7 @@ const StyledText = styled(Text, {
 
 const IconContainer = styled('span', {
   svg: {
-    color: '$icon.muted',
+    color: '$icon.neutral.muted',
     display: 'block',
 
     '& path:first-child': {

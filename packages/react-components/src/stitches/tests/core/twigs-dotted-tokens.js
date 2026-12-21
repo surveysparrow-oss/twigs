@@ -12,7 +12,7 @@ const make = () => createStitches({
 			'bg.neutral.surface.default': '$white900',
 			'bg.brand.overlay.subtle': '$primaryAlpha100',
 			'border.neutral.default': '$neutral200',
-			'text.on-color': '$white900',
+			'text.on-color.default': '$white900',
 		},
 		space: { 4: '0.5rem', 8: '1rem', 10: '1.25rem', 24: '3rem' },
 	},
@@ -32,7 +32,7 @@ describe('Twigs: dotted token names', () => {
 		const cssText = getCssText()
 
 		expect(cssText.includes('--twigs-colors-bg-neutral-surface-default:var(--twigs-colors-white900)')).toBe(true)
-		expect(cssText.includes('--twigs-colors-text-on-color:var(--twigs-colors-white900)')).toBe(true)
+		expect(cssText.includes('--twigs-colors-text-on-color-default:var(--twigs-colors-white900)')).toBe(true)
 		expect(cssText.includes('--twigs-colors-bg-brand-overlay-subtle:var(--twigs-colors-primaryAlpha100)')).toBe(true)
 		expect(/--twigs-colors-[\w-]*\./.test(cssText)).toBe(false)
 	})
@@ -57,11 +57,11 @@ describe('Twigs: dotted token names', () => {
 	})
 
 	test('through a local variable', () => {
-		expect(rule({ $$ring: '$colors$text.on-color', boxShadow: '0 0 0 2px $$ring' })).toBe('{--twigs--ring:var(--twigs-colors-text-on-color);box-shadow:0 0 0 2px var(--twigs--ring)}')
+		expect(rule({ $$ring: '$colors$text.on-color.default', boxShadow: '0 0 0 2px $$ring' })).toBe('{--twigs--ring:var(--twigs-colors-text-on-color-default);box-shadow:0 0 0 2px var(--twigs--ring)}')
 	})
 
 	test('inside a nested selector', () => {
-		expect(rule({ '&:hover': { color: '$text.on-color' } })).toBe(':hover{color:var(--twigs-colors-text-on-color)}')
+		expect(rule({ '&:hover': { color: '$text.on-color.default' } })).toBe(':hover{color:var(--twigs-colors-text-on-color-default)}')
 	})
 
 	test('token objects expose the dashed variable', () => {

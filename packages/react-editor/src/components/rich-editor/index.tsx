@@ -83,7 +83,7 @@ export const RichEditor = ({
                 '.block-code': {
                   padding: '$4',
                   display: 'block',
-                  color: '$text.default',
+                  color: '$text.neutral.default',
                   backgroundColor: '$bg.neutral.surface.subtle',
                   border: '1px solid $border.neutral.subtle',
                   borderRadius: '$md',
@@ -121,7 +121,7 @@ export const RichEditor = ({
                 position: 'absolute',
                 top: '12px',
                 left: '12px',
-                color: '$text.subtle',
+                color: '$text.neutral.subtle',
                 pointerEvents: 'none'
               }}
             >

@@ -41,7 +41,7 @@ const StyledButton = styled('button', {
   '&:focus-visible': {
     outlineWidth: '2px',
     outlineStyle: 'solid',
-    outlineColor: '$border.control.focus',
+    outlineColor: '$border.state.focus',
     outlineOffset: '2px'
   },
   [`&.${BUTTON_CLASSNAMES.loading} .${BUTTON_CLASSNAMES.content}`]: {
@@ -144,7 +144,7 @@ const StyledButton = styled('button', {
       },
       primary: {
         background: '$bg.brand.surface.default',
-        color: '$text.on-color',
+        color: '$text.on-color.default',
         '&:hover:not(:disabled), &:focus': {
           background: '$bg.brand.surface.emphasis'
         },
@@ -154,7 +154,7 @@ const StyledButton = styled('button', {
       },
       secondary: {
         background: '$bg.support.surface.default',
-        color: '$text.on-color',
+        color: '$text.on-color.default',
         '&:hover:not(:disabled), &:focus': {
           background: '$bg.support.surface.emphasis'
         },
@@ -176,7 +176,7 @@ const StyledButton = styled('button', {
       },
       light: {
         background: '$bg.inverse.overlay.subtle',
-        color: '$text.on-color',
+        color: '$text.on-color.default',
         '&:hover:not(:disabled), &:focus': {
           background: '$bg.inverse.overlay.default'
         },
@@ -185,14 +185,14 @@ const StyledButton = styled('button', {
         }
       },
       error: {
-        background: '$bg.negative.subtle',
+        background: '$bg.negative.overlay.subtle',
         color: '$text.negative.default',
         '&:hover:not(:disabled), &:focus': {
-          background: '$bg.negative.default'
+          background: '$bg.negative.overlay.default'
         },
         [`&:active:not(:disabled), &.${BUTTON_CLASSNAMES.loading}`]: {
           color: '$text.negative.strong',
-          background: '$bg.negative.default'
+          background: '$bg.negative.overlay.default'
         }
       }
     },
@@ -358,18 +358,18 @@ const StyledButton = styled('button', {
       color: 'light',
       variant: 'outline',
       css: {
-        color: '$text.on-color',
+        color: '$text.on-color.default',
         background: 'transparent',
         borderColor: '$border.inverse.subtle',
         borderStyle: 'solid',
         '&:hover:not(:disabled), &:focus': {
           borderColor: '$border.inverse.default',
-          color: '$text.on-color',
+          color: '$text.on-color.default',
           background: 'transparent'
         },
         [`&:active:not(:disabled), &.${BUTTON_CLASSNAMES.loading}`]: {
           borderColor: '$border.inverse.strong',
-          color: '$text.on-color',
+          color: '$text.on-color.default',
           background: 'transparent'
         }
       }
@@ -379,13 +379,13 @@ const StyledButton = styled('button', {
       variant: 'ghost',
       css: {
         background: 'transparent',
-        color: '$text.default',
+        color: '$text.neutral.default',
         '&:hover:not(:disabled), &:focus': {
-          color: '$text.strong',
+          color: '$text.neutral.strong',
           background: '$bg.state.hover'
         },
         [`&:active:not(:disabled), &.${BUTTON_CLASSNAMES.loading}`]: {
-          color: '$text.strong',
+          color: '$text.neutral.strong',
           background: '$bg.state.pressed'
         }
       }
@@ -395,13 +395,13 @@ const StyledButton = styled('button', {
       variant: 'ghost',
       css: {
         background: 'transparent',
-        color: '$text.on-color',
+        color: '$text.on-color.default',
         '&:hover:not(:disabled), &:focus': {
-          color: '$text.on-color',
+          color: '$text.on-color.default',
           background: '$bg.inverse.overlay.subtle'
         },
         [`&:active:not(:disabled), &.${BUTTON_CLASSNAMES.loading}`]: {
-          color: '$text.on-color',
+          color: '$text.on-color.default',
           background: '$bg.inverse.overlay.default'
         }
       }
@@ -414,11 +414,11 @@ const StyledButton = styled('button', {
         color: '$text.negative.default',
         '&:hover:not(:disabled), &:focus': {
           color: '$text.negative.default',
-          background: '$bg.negative.subtle'
+          background: '$bg.negative.overlay.subtle'
         },
         [`&:active:not(:disabled), &.${BUTTON_CLASSNAMES.loading}`]: {
           color: '$text.negative.strong',
-          background: '$bg.negative.default'
+          background: '$bg.negative.overlay.default'
         }
       }
     },

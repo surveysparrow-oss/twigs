@@ -23,7 +23,7 @@ export const DateTimeSegment = ({ segment, state }: DateTimeSegmentProps) => {
       css={{
         outline: 'none',
         textAlign: 'center',
-        color: '$text.default',
+        color: '$text.neutral.default',
         borderRadius: '$xs',
         minWidth:
           segment.maxValue != null
@@ -38,7 +38,7 @@ export const DateTimeSegment = ({ segment, state }: DateTimeSegmentProps) => {
         size="md"
         weight="medium"
         css={{
-          color: '$text.default'
+          color: '$text.neutral.default'
         }}
       >
         {segment.text}

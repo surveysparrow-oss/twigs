@@ -209,7 +209,7 @@ export const Calendar = ({
                 <Text
                   weight="bold"
                   css={{
-                    color: '$text.default'
+                    color: '$text.neutral.default'
                   }}
                 >
                   {state?.value && (

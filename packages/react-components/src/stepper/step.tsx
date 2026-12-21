@@ -9,7 +9,7 @@ const StyledContainer = styled(Flex, {
   alignItems: 'center',
   justifyContent: 'center',
   fontWeight: '$7',
-  backgroundColor: '$bg.accent.subtle',
+  backgroundColor: '$bg.accent.overlay.subtle',
   borderBottomStyle: 'solid',
   borderBottomWidth: '$xs',
   borderColor: '$border.accent.subtle'
@@ -38,7 +38,7 @@ const StyledStep = styled('button', {
   gap: '$4',
   alignItems: 'center',
   justifyContent: 'center',
-  color: '$text.disabled',
+  color: '$text.state.disabled',
   fontWeight: '$7',
   padding: '0px !important',
   [`& ${StyledCounter}`]: {
@@ -57,11 +57,11 @@ const StyledStep = styled('button', {
     },
     completed: {
       true: {
-        color: '$text.muted',
+        color: '$text.neutral.muted',
         [`& ${StyledCounter}`]: {
           backgroundColor: '$bg.support.surface.emphasis',
           borderColor: '$bg.support.surface.emphasis',
-          color: '$icon.on-color'
+          color: '$icon.on-color.default'
         }
       }
     },

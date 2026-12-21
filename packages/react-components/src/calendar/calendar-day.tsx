@@ -7,7 +7,7 @@ export const Day = styled('button', {
   display: 'flex',
   justifyContent: 'center',
   alignItems: 'center',
-  color: '$text.strong',
+  color: '$text.neutral.strong',
   fontWeight: '$5',
   cursor: 'pointer',
   borderRadius: '$round',
@@ -17,14 +17,14 @@ export const Day = styled('button', {
   '&:focus-visible': {
     outlineWidth: '2px',
     outlineStyle: 'solid',
-    outlineColor: '$border.control.focus',
+    outlineColor: '$border.state.focus',
     outlineOffset: '2px',
     position: 'relative',
     zIndex: 1
   },
   '&[aria-disabled="true"]': {
     cursor: 'not-allowed',
-    color: '$text.disabled',
+    color: '$text.state.disabled',
     '&:hover': {
       backgroundColor: '$bg.neutral.surface.default'
     }
@@ -60,7 +60,7 @@ export const Day = styled('button', {
     isSelected: {
       true: {
         backgroundColor: '$bg.support.surface.default',
-        color: '$text.on-color',
+        color: '$text.on-color.default',
         '&:hover': {
           backgroundColor: '$bg.support.surface.default'
         }
@@ -83,7 +83,7 @@ export const DayContainer = styled(Box, {
     [`& ${Day}`]: {
       borderRadius: '$round !important',
       background: '$bg.support.surface.default !important',
-      color: '$text.on-color !important'
+      color: '$text.on-color.default !important'
     }
   },
   // end date of the selected range
@@ -94,7 +94,7 @@ export const DayContainer = styled(Box, {
     [`& ${Day}`]: {
       borderRadius: '$round !important',
       background: '$bg.support.surface.default !important',
-      color: '$text.on-color !important'
+      color: '$text.on-color.default !important'
     }
   },
   '&[data-in-range="true"]': {
@@ -102,7 +102,7 @@ export const DayContainer = styled(Box, {
     [`& ${Day}`]: {
       borderRadius: '0',
       backgroundColor: '$bg.support.overlay.default',
-      color: '$text.strong'
+      color: '$text.neutral.strong'
     }
   },
   // first item in a week row of the selected range

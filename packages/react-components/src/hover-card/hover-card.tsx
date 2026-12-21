@@ -27,7 +27,7 @@ const StyledHoverCardContent = styled(HoverCardPrimitive.Content, {
   width: 300,
   backgroundColor: '$bg.neutral.surface.default',
   boxShadow:
-    '0px 8px 12px 0px $colors$shadow.subtle, 0px 2px 5px 0px $colors$shadow.subtle, 0px 1px 1px 0px $colors$shadow.subtle',
+    '0px 8px 12px 0px $colors$shadow.neutral.subtle, 0px 2px 5px 0px $colors$shadow.neutral.subtle, 0px 1px 1px 0px $colors$shadow.neutral.subtle',
   border: '0.5px solid $colors$border.neutral.default',
   borderRadius: '$xl',
   animationDuration: '400ms',

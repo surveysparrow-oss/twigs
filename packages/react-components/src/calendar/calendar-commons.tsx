@@ -15,7 +15,7 @@ export const FieldButton = styled('button', {
     backgroundColor: '$bg.support.overlay.subtle'
   },
   '&:focus-visible': {
-    outline: '2px solid $border.control.focus',
+    outline: '2px solid $border.state.focus',
     outlineOffset: '-2px'
   },
   variants: {

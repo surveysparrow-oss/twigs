@@ -28,7 +28,7 @@ const StyledSwitch = styled(SwitchPrimitive.Root, {
   '&:focus-visible': {
     outlineWidth: '2px',
     outlineStyle: 'solid',
-    outlineColor: '$border.control.focus',
+    outlineColor: '$border.state.focus',
     outlineOffset: '2px'
   },
   '&[data-disabled]': {

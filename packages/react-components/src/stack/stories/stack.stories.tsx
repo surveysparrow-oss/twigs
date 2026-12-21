@@ -15,7 +15,7 @@ const Template = (args) => (
       css={{
         width: 100,
         height: 100,
-        backgroundColor: '$bg.attention.default'
+        backgroundColor: '$bg.attention.overlay.default'
       }}
     >
       1
@@ -24,7 +24,7 @@ const Template = (args) => (
       css={{
         width: 100,
         height: 100,
-        backgroundColor: '$bg.negative.default'
+        backgroundColor: '$bg.negative.overlay.default'
       }}
     >
       2
@@ -33,7 +33,7 @@ const Template = (args) => (
       css={{
         width: 100,
         height: 100,
-        backgroundColor: '$bg.positive.default'
+        backgroundColor: '$bg.positive.overlay.default'
       }}
     >
       3
@@ -47,7 +47,7 @@ const VStackTemplate = (args) => (
       css={{
         width: 100,
         height: 100,
-        backgroundColor: '$bg.attention.default'
+        backgroundColor: '$bg.attention.overlay.default'
       }}
     >
       1
@@ -56,7 +56,7 @@ const VStackTemplate = (args) => (
       css={{
         width: 100,
         height: 100,
-        backgroundColor: '$bg.negative.default'
+        backgroundColor: '$bg.negative.overlay.default'
       }}
     >
       2
@@ -65,7 +65,7 @@ const VStackTemplate = (args) => (
       css={{
         width: 100,
         height: 100,
-        backgroundColor: '$bg.positive.default'
+        backgroundColor: '$bg.positive.overlay.default'
       }}
     >
       3
@@ -79,7 +79,7 @@ const HStackTemplate = (args) => (
       css={{
         width: 100,
         height: 100,
-        backgroundColor: '$bg.attention.default'
+        backgroundColor: '$bg.attention.overlay.default'
       }}
     >
       1
@@ -88,7 +88,7 @@ const HStackTemplate = (args) => (
       css={{
         width: 100,
         height: 100,
-        backgroundColor: '$bg.negative.default'
+        backgroundColor: '$bg.negative.overlay.default'
       }}
     >
       2
@@ -97,7 +97,7 @@ const HStackTemplate = (args) => (
       css={{
         width: 100,
         height: 100,
-        backgroundColor: '$bg.positive.default'
+        backgroundColor: '$bg.positive.overlay.default'
       }}
     >
       3

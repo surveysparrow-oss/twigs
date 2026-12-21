@@ -9,7 +9,7 @@ const StyledTrigger = styled(AccordionPrimitive.Trigger, {
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'space-between',
-  color: '$text.strong',
+  color: '$text.neutral.strong',
   backgroundColor: '$bg.neutral.surface.default',
   fontWeight: '$7',
   paddingInlineStart: '$8',
@@ -53,7 +53,7 @@ const AccordionItem = styled(AccordionPrimitive.Item, {
     zIndex: 1,
     outlineWidth: '2px',
     outlineStyle: 'solid',
-    outlineColor: '$border.control.focus',
+    outlineColor: '$border.state.focus',
     outlineOffset: '2px'
   },
   '&[data-disabled]': {
@@ -73,7 +73,7 @@ type AccordionTriggerProps = React.ComponentPropsWithoutRef<
 const IconWrapper = styled('span', {
   display: 'inline-flex',
   alignItems: 'center',
-  color: '$icon.default',
+  color: '$icon.neutral.default',
   transition: 'transform 300ms cubic-bezier(0.87, 0, 0.13, 1)',
 
   variants: {

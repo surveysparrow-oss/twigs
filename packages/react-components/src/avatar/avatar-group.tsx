@@ -31,7 +31,7 @@ const AvatarOverlayText = styled('span', {
   alignItems: 'center',
   justifyContent: 'center',
   zIndex: 3,
-  color: '$text.on-color',
+  color: '$text.on-color.default',
   position: 'absolute',
   left: 0,
   top: 0,

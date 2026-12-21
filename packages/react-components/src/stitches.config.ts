@@ -391,8 +391,8 @@ export const globalStyles = globalCss({
   '*, :before, :after': { boxSizing: 'border-box' },
   [`.${darkThemeClass}`]: { colorScheme: 'dark' },
   [`html.${darkThemeClass}`]: {
-    backgroundColor: '$canvas.default',
-    color: '$text.default'
+    backgroundColor: '$bg.page.default',
+    color: '$text.neutral.default'
   }
 });
 

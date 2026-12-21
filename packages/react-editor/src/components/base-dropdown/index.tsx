@@ -92,7 +92,7 @@ const StyledUl = styled('ul', {
   backgroundColor: '$bg.neutral.surface.default',
   position: 'relative',
   zIndex: 1000,
-  boxShadow: '0px 1px 1px 0px $colors$shadow.subtle, 0px 2px 5px 0px $colors$shadow.subtle, 0px 8px 12px 0px $colors$shadow.subtle'
+  boxShadow: '0px 1px 1px 0px $colors$shadow.neutral.subtle, 0px 2px 5px 0px $colors$shadow.neutral.subtle, 0px 8px 12px 0px $colors$shadow.neutral.subtle'
 });
 
 export type EditorLookupDropdownBaseProps = {

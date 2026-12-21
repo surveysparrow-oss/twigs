@@ -241,10 +241,10 @@ const StyledTitle = styled(ToastPrimitive.Title, {
 const StyledDescription = styled(ToastPrimitive.Description, {
   gridArea: 'description',
   margin: 0,
-  color: '$text.on-color',
+  color: '$text.on-color.default',
   fontSize: '$sm'
 });
-const toastShadow = '0px 10px 20px 0px $colors$shadow.strong';
+const toastShadow = '0px 10px 20px 0px $colors$shadow.neutral.strong';
 
 const overSurface = (token: string) => `linear-gradient($colors$${token}, $colors$${token}), $colors$bg.neutral.surface.default`;
 
@@ -263,52 +263,52 @@ const StyledToast = styled(ToastPrimitive.Root, {
   '&:focus-visible': {
     outlineWidth: '2px',
     outlineStyle: 'solid',
-    outlineColor: '$border.control.focus',
+    outlineColor: '$border.state.focus',
     outlineOffset: '2px'
   },
   variants: {
     variant: {
       default: {
-        background: overSurface('bg.accent.subtle'),
+        background: overSurface('bg.accent.overlay.subtle'),
         boxShadow: toastShadow,
         [`& ${StyledIcon} svg`]: {
           color: '$icon.accent.default'
         },
         [`& ${StyledTitle}`]: {
-          color: '$text.strong'
+          color: '$text.neutral.strong'
         },
         [`& ${StyledDescription}`]: {
-          color: '$text.default'
+          color: '$text.neutral.default'
         }
       },
       success: {
-        background: '$bg.accent.strong',
+        background: '$bg.accent.surface.strong',
         boxShadow: toastShadow,
         [`& ${StyledIcon} svg`]: {
-          color: '$icon.on-color'
+          color: '$icon.on-color.default'
         },
         [`& ${StyledTitle}`]: {
-          color: '$text.on-color'
+          color: '$text.on-color.default'
         },
         [`& ${StyledDescription}`]: {
-          color: '$text.on-color'
+          color: '$text.on-color.default'
         }
       },
       error: {
-        background: '$bg.negative.strong',
+        background: '$bg.negative.surface.strong',
         boxShadow: toastShadow,
         [`& ${StyledIcon} svg`]: {
-          color: '$icon.on-color'
+          color: '$icon.on-color.default'
         },
         [`& ${StyledTitle}`]: {
-          color: '$text.on-color'
+          color: '$text.on-color.default'
         },
         [`& ${StyledDescription}`]: {
-          color: '$text.on-color'
+          color: '$text.on-color.default'
         }
       },
       warning: {
-        background: overSurface('bg.attention.subtle'),
+        background: overSurface('bg.attention.overlay.subtle'),
         boxShadow: toastShadow,
         [`& ${StyledIcon} svg`]: {
           color: '$icon.attention.default'
@@ -318,11 +318,11 @@ const StyledToast = styled(ToastPrimitive.Root, {
         // of the circle, as AlertFillIcon and TickCircleFillIcon already do.
         // It only targets the default icon, so an icon passed to the toast keeps its own colours.
         [`& ${StyledWarningIcon} path[stroke]`]: {
-          stroke: '$icon.inverse'
+          stroke: '$icon.inverse.default'
         },
         [`& ${StyledWarningIcon} circle`]: {
-          stroke: '$icon.inverse',
-          fill: '$icon.inverse'
+          stroke: '$icon.inverse.default',
+          fill: '$icon.inverse.default'
         },
         [`& ${StyledTitle}`]: {
           color: '$text.attention.default'
@@ -332,14 +332,14 @@ const StyledToast = styled(ToastPrimitive.Root, {
         }
       },
       loading: {
-        background: overSurface('bg.accent.subtle'),
+        background: overSurface('bg.accent.overlay.subtle'),
         borderColor: '$border.accent.default',
         borderRadius: '$xl',
         [`& ${StyledTitle}`]: {
-          color: '$text.strong'
+          color: '$text.neutral.strong'
         },
         [`& ${StyledDescription}`]: {
-          color: '$text.default'
+          color: '$text.neutral.default'
         }
       }
     }
@@ -491,7 +491,7 @@ const StyledClose = styled(ToastPrimitive.Close, {
   '&:focus-visible': {
     outlineWidth: '2px',
     outlineStyle: 'solid',
-    outlineColor: '$border.control.focus',
+    outlineColor: '$border.state.focus',
     outlineOffset: '2px'
   },
   variants: {
@@ -504,14 +504,14 @@ const StyledClose = styled(ToastPrimitive.Close, {
         }
       },
       success: {
-        color: '$icon.on-color',
+        color: '$icon.on-color.default',
         backgroundColor: '$bg.inverse.overlay.subtle',
         '&:hover': {
           backgroundColor: '$bg.inverse.overlay.default'
         }
       },
       error: {
-        color: '$icon.on-color',
+        color: '$icon.on-color.default',
         backgroundColor: '$bg.inverse.overlay.subtle',
         '&:hover': {
           backgroundColor: '$bg.inverse.overlay.default'

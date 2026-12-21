@@ -102,7 +102,7 @@ describe('page rules', () => {
   test('a dark page gets a dark background, light text and dark native controls', () => {
     globalStyles();
     const cssText = getCssText();
-    expect(cssText).toContain('html.twigs-dark{background-color:var(--twigs-colors-canvas-default);color:var(--twigs-colors-text-default)}');
+    expect(cssText).toContain('html.twigs-dark{background-color:var(--twigs-colors-bg-page-default);color:var(--twigs-colors-text-neutral-default)}');
     expect(cssText).toContain('.twigs-dark{color-scheme:dark}');
   });
 });

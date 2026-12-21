@@ -7,7 +7,7 @@ export const Week = styled('span', {
   fontSize: '$sm',
   fontWeight: '$4',
   textAlign: 'center',
-  color: '$text.default'
+  color: '$text.neutral.default'
 });
 
 export const WeekContainer = styled(Box, {

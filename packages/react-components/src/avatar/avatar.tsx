@@ -31,7 +31,7 @@ const StyledAvatar = styled(AvatarPrimitive.Root, {
   userSelect: 'none',
   position: 'relative',
   backgroundColor: '$bg.neutral.surface.muted',
-  color: '$text.subtle',
+  color: '$text.neutral.subtle',
   variants: {
     size: {
       '5xl': {

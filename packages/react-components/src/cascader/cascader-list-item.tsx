@@ -13,7 +13,7 @@ import { useCascaderValue } from './use-value';
 const StyledItem = styled('li', {
   padding: '$3 $6',
   height: '32px',
-  outlineColor: '$border.control.focus',
+  outlineColor: '$border.state.focus',
   outlineOffset: '-1px',
   cursor: 'default',
 
@@ -37,7 +37,7 @@ const StyledItem = styled('li', {
     },
     focused: {
       true: {
-        outline: '1px solid $colors$border.control.focus',
+        outline: '1px solid $colors$border.state.focus',
         backgroundColor: '$bg.brand.overlay.default'
       }
     },
@@ -170,7 +170,7 @@ export const CascaderListItem = ({
         <Text
           className={prefixClassName('cascader__list-item-text')}
           css={{
-            color: '$text.strong'
+            color: '$text.neutral.strong'
           }}
         >
           {option.label}
@@ -182,7 +182,7 @@ export const CascaderListItem = ({
             {(hasOptions || node?.shouldFetchOptions) && (
               <Box
                 css={{
-                  color: inSelection ? '$icon.default' : '$icon.subtle'
+                  color: inSelection ? '$icon.neutral.default' : '$icon.neutral.subtle'
                 }}
               >
                 <ChevronRightIcon

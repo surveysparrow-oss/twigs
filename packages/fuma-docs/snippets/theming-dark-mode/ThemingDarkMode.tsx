@@ -33,7 +33,7 @@ function ModeSwitch() {
       <Button variant="outline" color="secondary" onClick={toggleColorMode}>
         Toggle
       </Button>
-      <Text css={{ color: "$text.muted" }}>Applied: {colorMode}</Text>
+      <Text css={{ color: "$text.neutral.muted" }}>Applied: {colorMode}</Text>
     </Flex>
   );
 }
@@ -54,12 +54,12 @@ function Card() {
     >
       <Flex gap="$4" alignItems="center">
         <BellIcon size={24} color={tokenVar("icon.brand.default")} />
-        <Text size="lg" weight="bold" css={{ color: "$text.strong" }}>
+        <Text size="lg" weight="bold" css={{ color: "$text.neutral.strong" }}>
           {greeting}
         </Text>
         <Chip color="primary">New</Chip>
       </Flex>
-      <Text css={{ color: "$text.default" }}>
+      <Text css={{ color: "$text.neutral.default" }}>
         Every Twigs component takes its colours from semantic tokens, so it
         follows the colour mode without any extra code.
       </Text>
