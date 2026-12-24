@@ -9,22 +9,17 @@ const StyledTabs = styled(TabsPrimitive.Root, {
 
 const StyledList = styled(TabsPrimitive.List, {
   flexShrink: 0,
-  display: 'flex',
-  gap: '$4'
+  display: 'flex'
 });
 
 const StyledTrigger = styled(TabsPrimitive.Trigger, {
   all: 'unset',
   cursor: 'pointer',
   fontFamily: 'inherit',
-  position: 'relative',
-  paddingInlineStart: '$6',
-  paddingInlineEnd: '$6',
+  paddingInlineStart: '$8',
+  paddingInlineEnd: '$8',
   paddingTop: '$4',
   paddingBottom: '$4',
-  // Room for the 3px active line right under the tab
-  marginBottom: '3px',
-  borderRadius: '$lg',
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
@@ -33,18 +28,11 @@ const StyledTrigger = styled(TabsPrimitive.Trigger, {
   lineHeight: '$md',
   color: '$text.neutral.default',
   userSelect: 'none',
+  borderBottom: '3px solid transparent',
   '&:hover': { color: '$text.neutral.strong' },
   '&[data-state="active"]': {
     color: '$text.brand.default',
-    '&::after': {
-      content: '',
-      position: 'absolute',
-      left: 0,
-      right: 0,
-      bottom: '-3px',
-      height: '3px',
-      backgroundColor: '$border.brand.strong'
-    }
+    borderBottom: '3px solid currentColor'
   },
   '&:disabled': {
     color: '$text.neutral.muted',
@@ -52,6 +40,7 @@ const StyledTrigger = styled(TabsPrimitive.Trigger, {
     cursor: 'not-allowed'
   },
   '&:focus-visible': {
+    position: 'relative',
     outlineWidth: '2px',
     outlineStyle: 'solid',
     outlineColor: '$border.focus.default',
