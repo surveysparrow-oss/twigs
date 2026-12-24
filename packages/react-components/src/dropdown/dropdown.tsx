@@ -6,28 +6,9 @@ import React, {
   useContext
 } from 'react';
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
+import { ChevronRightIcon } from '@sparrowengg/twigs-react-icons';
 import { Flex } from '../flex';
 import { styled, keyframes } from '../stitches.config';
-
-const ChevronRightIcon = () => {
-  return (
-    <svg
-      width="6"
-      height="10"
-      viewBox="0 0 6 10"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        d="M1.33325 8.33332L4.66658 4.99999L1.33325 1.66666"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-};
 
 type DropdownContextType = {
   size: 'md' | 'sm';
@@ -137,11 +118,12 @@ type SubTriggerProps = ComponentProps<typeof StyledSubTrigger> & {
 };
 
 const SubTrigger = ({ children, icon, ...props }: SubTriggerProps) => {
+  const { size } = useContext(DropdownContext);
   return (
     <StyledSubTrigger {...props}>
       {children}
       <StyledSubTriggerIcon>
-        {icon ? React.cloneElement(icon) : <ChevronRightIcon />}
+        {icon ? React.cloneElement(icon) : <ChevronRightIcon size={size === 'sm' ? 20 : 24} />}
       </StyledSubTriggerIcon>
     </StyledSubTrigger>
   );
@@ -151,7 +133,8 @@ const StyledLabel = styled(DropdownMenuPrimitive.Label, {
   padding: '$4 $6',
   fontSize: '$xs',
   fontWeight: '$7',
-  lineHeight: '$xs',
+  lineHeight: '$xxs',
+  letterSpacing: '0.04em',
   color: '$text.neutral.muted',
   textTransform: 'uppercase'
 });
@@ -159,7 +142,7 @@ const StyledLabel = styled(DropdownMenuPrimitive.Label, {
 const StyledSeparator = styled(DropdownMenuPrimitive.Separator, {
   height: 1,
   backgroundColor: '$border.neutral.subtle',
-  margin: '$2 0'
+  margin: '$4 0'
 });
 
 const StyledItemIndicator = styled(DropdownMenuPrimitive.ItemIndicator, {

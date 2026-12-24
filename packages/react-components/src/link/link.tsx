@@ -12,6 +12,12 @@ const defaultStyle: CSS<typeof config> = {
   display: 'inline-block',
   '&:focus, &:active': {
     outline: 'none'
+  },
+  '&:focus-visible': {
+    outlineWidth: '2px',
+    outlineStyle: 'solid',
+    outlineColor: '$border.focus.default',
+    outlineOffset: '2px'
   }
 };
 

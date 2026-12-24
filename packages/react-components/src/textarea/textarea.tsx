@@ -23,18 +23,18 @@ const StyledTextarea = styled('textarea', {
   borderColor: 'transparent',
   transition: 'all $transitions$2, outline 0s, outline-offset 0s',
   '&::placeholder': {
-    color: '$text.neutral.subtle'
+    color: '$text.neutral.muted'
   },
   '&:hover:not(:disabled), &:focus, &:active:not(:disabled)': {
     background: '$bg.neutral.surface.default',
     borderWidth: '$xs',
     borderStyle: 'solid',
-    borderColor: '$border.neutral.emphasis'
+    borderColor: '$border.neutral.muted'
   },
   '&:focus, &:active:not(:disabled)': {
     outlineWidth: '2px',
     outlineStyle: 'solid',
-    outlineColor: '$border.state.focus',
+    outlineColor: '$border.focus.default',
     outlineOffset: '2px',
     background: '$bg.neutral.surface.default'
   },
@@ -98,7 +98,7 @@ const StyledTextarea = styled('textarea', {
         '&:hover:not(:disabled), &:focus, &:active:not(:disabled)': {
           borderWidth: '$xs',
           borderStyle: 'solid',
-          borderColor: '$border.neutral.emphasis'
+          borderColor: '$border.neutral.muted'
         }
       },
       filled: {

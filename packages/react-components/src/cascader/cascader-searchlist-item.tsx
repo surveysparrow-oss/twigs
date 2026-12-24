@@ -22,7 +22,7 @@ const StyledLi = styled('li', {
   variants: {
     focused: {
       true: {
-        outline: '1px solid $colors$border.state.focus',
+        outline: '1px solid $colors$border.focus.default',
         backgroundColor: '$bg.brand.overlay.default',
         outlineOffset: '-1px'
       }

@@ -36,11 +36,11 @@ const selectStyles = {
     },
     '&.twigs-select__control--is-focused': {
       background: '$bg.neutral.surface.default',
-      borderColor: '$border.neutral.emphasis',
+      borderColor: '$border.neutral.muted',
       boxShadow: 'none',
       outlineWidth: '2px !important',
       outlineStyle: 'solid !important',
-      outlineColor: '$border.state.focus !important',
+      outlineColor: '$border.focus.default !important',
       outlineOffset: '2px'
     },
     '&.twigs-select__control--is-disabled': {
@@ -61,7 +61,7 @@ const selectStyles = {
     fontWeight: '$4'
   },
   '& .twigs-select__placeholder': {
-    color: '$text.neutral.subtle'
+    color: '$text.neutral.muted'
   },
   '& .twigs-select__indicators': {
     height: '100%'
@@ -163,10 +163,8 @@ const selectStyles = {
       display: 'none'
     }
   },
-  '& .twigs-select__clear-indicator': {
-    '&:hover': {
-      color: '$icon.neutral.default'
-    }
+  '& .twigs-select__indicator.twigs-select__clear-indicator': {
+    color: '$icon.neutral.default'
   },
   variants: {
     size: {
@@ -207,7 +205,7 @@ const selectStyles = {
         },
         '& .twigs-select__value-container, & .twigs-select__placeholder, &.twigs-select__single-value, &.twigs-select__input':
         {
-          fontSize: '$md'
+          fontSize: '$sm'
         }
       },
       md: {
@@ -224,8 +222,8 @@ const selectStyles = {
       },
       sm: {
         '& .twigs-select__control': {
-          height: '$6',
-          minHeight: '$6',
+          height: '$7',
+          minHeight: '$7',
           borderRadius: '$sm',
           fontSize: '$xs',
           padding: '0 $4'
@@ -259,7 +257,7 @@ const selectStyles = {
           '&:hover, &:focus, &:active': {
             borderWidth: '$xs',
             borderStyle: 'solid',
-            borderColor: '$border.neutral.emphasis'
+            borderColor: '$border.neutral.muted'
           }
         }
       },
@@ -273,7 +271,7 @@ const selectStyles = {
           '&:hover, &:focus, &:active': {
             borderWidth: '$xs',
             borderStyle: 'solid',
-            borderColor: '$border.neutral.emphasis'
+            borderColor: '$border.neutral.muted'
           }
         }
       }

@@ -3,7 +3,7 @@ import { styled } from '../stitches.config';
 
 const StyledSeparator = styled('div', {
   padding: '0 $8',
-  color: '$icon.state.disabled'
+  color: '$icon.neutral.disabled'
 });
 
 const Arrow = () => (

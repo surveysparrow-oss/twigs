@@ -50,7 +50,13 @@ export const PopoverClose = styled(PopoverPrimitive.Close, {
   fontFamily: 'inherit',
   position: 'absolute',
   top: 5,
-  right: 5
+  right: 5,
+  '&:focus-visible': {
+    outlineWidth: '2px',
+    outlineStyle: 'solid',
+    outlineColor: '$border.focus.default',
+    outlineOffset: '0px'
+  }
 });
 
 export const { PopoverTrigger } = PopoverPrimitive;

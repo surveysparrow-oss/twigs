@@ -48,7 +48,7 @@ const DialogProvider = ({
   );
 };
 const StyledOverlay = styled(DialogPrimitive.Overlay, {
-  backgroundColor: '$bg.scrim.default',
+  backgroundColor: '$bg.backdrop.default',
   position: 'fixed',
   inset: 0,
   zIndex: 999,

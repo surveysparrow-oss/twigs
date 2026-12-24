@@ -48,7 +48,7 @@ function Card() {
       css={{
         padding: "$12",
         borderRadius: "$xl",
-        backgroundColor: "$bg.elevation.raised",
+        backgroundColor: "$bg.neutral.surface.default",
         border: "1px solid $border.neutral.subtle",
       }}
     >

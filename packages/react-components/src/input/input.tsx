@@ -19,18 +19,18 @@ const StyledInput = styled('input', {
   borderColor: 'transparent',
   transition: 'all $transitions$2, outline 0s, outline-offset 0s',
   '&::placeholder': {
-    color: '$text.neutral.subtle'
+    color: '$text.neutral.muted'
   },
   '&:hover:not(:disabled), &:focus, &:active:not(:disabled)': {
     background: '$bg.neutral.surface.default',
     borderWidth: '$xs',
     borderStyle: 'solid',
-    borderColor: '$border.neutral.emphasis'
+    borderColor: '$border.neutral.muted'
   },
   '&:focus, &:active:not(:disabled)': {
     outlineWidth: '2px',
     outlineStyle: 'solid',
-    outlineColor: '$border.state.focus',
+    outlineColor: '$border.focus.default',
     outlineOffset: '2px',
     background: '$bg.neutral.surface.default'
   },
@@ -50,10 +50,10 @@ const StyledInput = styled('input', {
   '&.focused-state': {
     borderWidth: '$xs',
     borderStyle: 'solid',
-    borderColor: '$border.neutral.emphasis',
+    borderColor: '$border.neutral.muted',
     outlineWidth: '2px',
     outlineStyle: 'solid',
-    outlineColor: '$border.state.focus',
+    outlineColor: '$border.focus.default',
     outlineOffset: '2px',
     background: '$bg.neutral.surface.default'
   },
@@ -102,7 +102,7 @@ const StyledInput = styled('input', {
         }
       },
       sm: {
-        height: '$6',
+        height: '$7',
         borderRadius: '$sm',
         padding: '$2 $4',
         fontSize: '$xs',
@@ -112,7 +112,7 @@ const StyledInput = styled('input', {
         },
 
         [`&.${CLASSNAMES.inputWithRightIcon}`]: {
-          paddingInlineEnd: '$12'
+          paddingInlineEnd: '$13'
         }
       }
     },
@@ -125,7 +125,7 @@ const StyledInput = styled('input', {
         '&:hover:not(:disabled), &:focus, &:active:not(:disabled)': {
           borderWidth: '$xs',
           borderStyle: 'solid',
-          borderColor: '$border.neutral.emphasis'
+          borderColor: '$border.neutral.muted'
         }
       },
       filled: {
@@ -144,13 +144,13 @@ function getInputPadding(
 ) {
   switch (size) {
     case 'lg':
-      return '$20';
+      return '$18';
     case 'md':
       return '$14';
     case 'sm':
-      return '$14';
+      return '$13';
     default:
-      return '$22';
+      return '$18';
   }
 }
 

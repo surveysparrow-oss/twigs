@@ -12,15 +12,15 @@ export default function ThemingBasic() {
       <Button
         variant="outline"
         css={{
-          color: "$text.attention.default",
-          backgroundColor: "$bg.attention.overlay.subtle",
-          borderColor: "$border.attention.default",
+          color: "$text.warning.default",
+          backgroundColor: "$bg.warning.subtle",
+          borderColor: "$border.warning.default",
           borderRadius: "$xl",
           padding: "$6 $7",
           "&:hover, &:focus": {
-            backgroundColor: "$bg.attention.surface.strong !important",
+            backgroundColor: "$bg.warning.strong !important",
             color: "$text.on-color.default !important",
-            borderColor: "$border.attention.strong !important",
+            borderColor: "$border.warning.strong !important",
           },
         }}
       >
@@ -47,7 +47,7 @@ export default function ThemingBasic() {
           maxWidth: "640px",
           padding: "$8",
           borderRadius: "$lg",
-          backgroundColor: "$bg.elevation.raised",
+          backgroundColor: "$bg.neutral.surface.default",
           border: "1px solid $border.neutral.subtle",
           boxShadow: "0px 2px 8px $colors$shadow.neutral.default",
         }}

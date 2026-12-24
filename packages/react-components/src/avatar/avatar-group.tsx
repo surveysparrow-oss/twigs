@@ -14,16 +14,6 @@ export type AvatarGroupProps = {
     as?: React.ElementType;
   };
 
-const AvatarOverlay = styled('div', {
-  height: '100%',
-  width: '100%',
-  background: '$bg.scrim.default',
-  zIndex: 2,
-  position: 'absolute',
-  left: 0,
-  top: 0
-});
-
 const AvatarOverlayText = styled('span', {
   height: '100%',
   width: '100%',
@@ -46,22 +36,22 @@ const AvatarOverlayText = styled('span', {
         fontSize: '$xl'
       },
       '3xl': {
-        fontSize: '$lg'
-      },
-      '2xl': {
-        fontSize: '$lg'
-      },
-      xl: {
-        fontSize: '$lg'
-      },
-      lg: {
-        fontSize: '$md'
-      },
-      md: {
         fontSize: '$sm'
       },
-      sm: {
+      '2xl': {
+        fontSize: '$sm'
+      },
+      xl: {
+        fontSize: '$sm'
+      },
+      lg: {
+        fontSize: '$sm'
+      },
+      md: {
         fontSize: '$xs'
+      },
+      sm: {
+        fontSize: '$xxs'
       },
       xs: {
         fontSize: '$xxs'
@@ -88,32 +78,32 @@ const AvatarNestedItem = styled('div', {
         marginLeft: '-$sizes$6'
       },
       '3xl': {
-        borderWidth: '3px',
-        marginLeft: '-$sizes$6'
+        borderWidth: '4px',
+        marginLeft: '-$sizes$10'
       },
       '2xl': {
-        borderWidth: '3px',
-        marginLeft: '-$sizes$6'
+        borderWidth: '4px',
+        marginLeft: '-$sizes$9'
       },
       xl: {
-        borderWidth: '3px',
-        marginLeft: '-$sizes$6'
+        borderWidth: '4px',
+        marginLeft: '-$sizes$8'
       },
       lg: {
         borderWidth: '2px',
-        marginLeft: '-$sizes$5'
+        marginLeft: '-$sizes$6'
       },
       md: {
         borderWidth: '2px',
-        marginLeft: '-$sizes$4'
+        marginLeft: '-$sizes$5'
       },
       sm: {
         borderWidth: '1px',
-        marginLeft: '-$sizes$3'
+        marginLeft: '-14px'
       },
       xs: {
         borderWidth: '1px',
-        marginLeft: '-$sizes$3'
+        marginLeft: '-10px'
       }
     },
     isFirst: {
@@ -233,12 +223,10 @@ export const AvatarGroup = React.forwardRef<typeof StyledAvatarGroup, AvatarGrou
         {extraAvatarsCount > 0 ? (
           <AvatarNestedItem size={size}>
             <Avatar
-              src={avatars[avatarCount! - extraAvatarsCount].props.src}
-              name={avatars[avatarCount! - extraAvatarsCount].props.name}
               size={size}
               rounded={rounded}
+              css={{ background: '$bg.inverse.strong' }}
             >
-              <AvatarOverlay />
               <AvatarOverlayText size={size}>{limitExceededText}</AvatarOverlayText>
             </Avatar>
           </AvatarNestedItem>

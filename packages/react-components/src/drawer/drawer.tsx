@@ -14,7 +14,7 @@ const StyledDrawerBackdrop = styled(Box, {
   height: '100vh',
   visibility: 'hidden',
   opacity: 0,
-  background: '$bg.scrim.default',
+  background: '$bg.backdrop.default',
   pointerEvents: 'auto',
   transition:
     'opacity 0.3s cubic-bezier(0.32, 0.72, 0, 1), visibility 0.3s',

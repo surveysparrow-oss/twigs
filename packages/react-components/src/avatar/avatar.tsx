@@ -16,7 +16,6 @@ const StyledFallback = styled(AvatarPrimitive.Fallback, {
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
-  backgroundColor: 'inherit',
   color: 'inherit',
   lineHeight: '$xs',
   fontWeight: '$7'
@@ -30,8 +29,9 @@ const StyledAvatar = styled(AvatarPrimitive.Root, {
   overflow: 'hidden',
   userSelect: 'none',
   position: 'relative',
-  backgroundColor: '$bg.neutral.surface.muted',
-  color: '$text.neutral.subtle',
+  background:
+    'linear-gradient($colors$bg.support.overlay.default, $colors$bg.support.overlay.default), $colors$bg.neutral.surface.default',
+  color: '$text.support.default',
   variants: {
     size: {
       '5xl': {
@@ -39,9 +39,9 @@ const StyledAvatar = styled(AvatarPrimitive.Root, {
         height: '$30',
         fontSize: '$4xl',
         [`~ ${AvatarBadge}`]: {
-          borderWidth: '$borderWidths$sm',
-          height: '$5',
-          width: '$5'
+          borderWidth: '$borderWidths$lg',
+          height: '$8',
+          width: '$8'
         }
       },
       '4xl': {
@@ -50,8 +50,8 @@ const StyledAvatar = styled(AvatarPrimitive.Root, {
         fontSize: '$xl',
         [`~ ${AvatarBadge}`]: {
           borderWidth: '$borderWidths$sm',
-          height: '$5',
-          width: '$5'
+          height: '$6',
+          width: '$6'
         }
       },
       '3xl': {
@@ -60,8 +60,8 @@ const StyledAvatar = styled(AvatarPrimitive.Root, {
         fontSize: '$lg',
         [`~ ${AvatarBadge}`]: {
           borderWidth: '$borderWidths$sm',
-          height: '$4',
-          width: '$4'
+          height: '$5',
+          width: '$5'
         }
       },
       '2xl': {
@@ -70,8 +70,8 @@ const StyledAvatar = styled(AvatarPrimitive.Root, {
         fontSize: '$lg',
         [`~ ${AvatarBadge}`]: {
           borderWidth: '$borderWidths$sm',
-          height: '$4',
-          width: '$4'
+          height: '$5',
+          width: '$5'
         }
       },
       xl: {
@@ -90,8 +90,8 @@ const StyledAvatar = styled(AvatarPrimitive.Root, {
         fontSize: '$md',
         [`~ ${AvatarBadge}`]: {
           borderWidth: '$borderWidths$sm',
-          height: '10px',
-          width: '10px'
+          height: '$4',
+          width: '$4'
         }
       },
       md: {
@@ -99,8 +99,9 @@ const StyledAvatar = styled(AvatarPrimitive.Root, {
         height: '$8',
         fontSize: '$sm',
         [`~ ${AvatarBadge}`]: {
-          height: '10px',
-          width: '10px'
+          borderWidth: '1.5px',
+          height: '11px',
+          width: '11px'
         }
       },
       sm: {
@@ -108,8 +109,9 @@ const StyledAvatar = styled(AvatarPrimitive.Root, {
         height: '$6',
         fontSize: '$xs',
         [`~ ${AvatarBadge}`]: {
-          height: '6px',
-          width: '6px'
+          borderWidth: '$borderWidths$xs',
+          height: '10px',
+          width: '10px'
         }
       },
       xs: {
@@ -117,15 +119,17 @@ const StyledAvatar = styled(AvatarPrimitive.Root, {
         height: '$5',
         fontSize: '$xxs',
         [`~ ${AvatarBadge}`]: {
-          height: '6px',
-          width: '6px'
+          borderWidth: '$borderWidths$xs',
+          height: '10px',
+          width: '10px'
         }
       }
     },
     isAnonymous: {
       true: {
-        border: '$borderWidths$sm dashed $colors$border.neutral.strong',
-        background: '$bg.neutral.surface.subtle'
+        border: '$borderWidths$sm dashed $colors$border.neutral.emphasis',
+        background: '$bg.neutral.surface.subtle',
+        color: '$text.neutral.default'
       }
     },
     rounded: {
@@ -180,6 +184,16 @@ const StyledAvatar = styled(AvatarPrimitive.Root, {
     }
   },
   compoundVariants: [
+    ...(['xs', 'sm', 'md'] as const).map((size) => ({
+      size,
+      isAnonymous: true,
+      css: { borderWidth: '$xs' }
+    })),
+    ...(['lg', 'xl', '2xl', '3xl'] as const).map((size) => ({
+      size,
+      isAnonymous: true,
+      css: { borderWidth: '1.5px' }
+    })),
     {
       size: '3xl',
       rounded: 'full',
@@ -214,7 +228,7 @@ export type AvatarProps = AvatarBaseProps & ComponentProps<typeof StyledAvatar>;
 export const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
   (
     {
-      fallbackDelay = 0, name, src, children, ...rest
+      fallbackDelay = 0, name, src, children, isAnonymous, ...rest
     },
     ref
   ) => {
@@ -227,10 +241,11 @@ export const Avatar = React.forwardRef<HTMLSpanElement, AvatarProps>(
           display: 'inline-block'
         }}
       >
-        <StyledAvatar {...rest} ref={ref}>
+        <StyledAvatar isAnonymous={isAnonymous} {...rest} ref={ref}>
           <StyledImage src={src} alt={name} />
           <StyledFallback delayMs={fallbackDelay}>
             {name ? getFallbackInitials(name) : null}
+            {!name && isAnonymous === true ? '?' : null}
           </StyledFallback>
         </StyledAvatar>
         {children && children}

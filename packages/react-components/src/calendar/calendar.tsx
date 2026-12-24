@@ -136,7 +136,7 @@ export const Calendar = ({
         {...calendarProps}
         css={{
           borderRadius: CALENDAR_SIZE_TO_BORDER_RADIUS[size],
-          border: '1px solid $border.neutral.default',
+          border: '0.5px solid $border.neutral.default',
           backgroundColor: '$bg.neutral.surface.default',
           ...containerCSS
         }}

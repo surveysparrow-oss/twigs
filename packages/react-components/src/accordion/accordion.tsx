@@ -53,7 +53,7 @@ const AccordionItem = styled(AccordionPrimitive.Item, {
     zIndex: 1,
     outlineWidth: '2px',
     outlineStyle: 'solid',
-    outlineColor: '$border.state.focus',
+    outlineColor: '$border.focus.default',
     outlineOffset: '2px'
   },
   '&[data-disabled]': {

@@ -3,7 +3,7 @@ import { styled } from '../stitches.config';
 export const AvatarBadge = styled('div', {
   borderRadius: '$round',
   position: 'absolute',
-  background: '$bg.negative.surface.strong',
+  background: '$bg.negative.strong',
   border: '$borderWidths$xs',
   borderStyle: 'solid',
   borderColor: '$bg.neutral.surface.default',

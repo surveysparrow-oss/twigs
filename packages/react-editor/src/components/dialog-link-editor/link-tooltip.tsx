@@ -34,7 +34,7 @@ export const LinkTooltip = ({
         left: 0,
         top: 0,
         opacity: 0,
-        backgroundColor: '$bg.neutral.surface.strong',
+        backgroundColor: '$bg.inverse.strong',
         maxWidth: 280,
         borderRadius: '$lg',
         display: 'flex',
@@ -53,12 +53,12 @@ export const LinkTooltip = ({
           }
         }}
       >
-        <LinkIcon color={tokenVar('icon.inverse.default')} size={16} />
+        <LinkIcon color={tokenVar('icon.on-color.default')} size={16} />
       </Box>
       <Link
         className={prefixClassName('link-tooltip__link')}
         css={{
-          color: '$text.inverse.default',
+          color: '$text.on-color.default',
           textDecoration: 'underline',
           fontSize: '$sm',
           textOverflow: 'ellipsis',

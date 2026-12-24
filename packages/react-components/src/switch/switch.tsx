@@ -4,7 +4,7 @@ import { styled } from '../stitches.config';
 
 const StyledThumb = styled(SwitchPrimitive.Thumb, {
   display: 'block',
-  backgroundColor: '$bg.neutral.surface.default',
+  backgroundColor: '$icon.on-color.default',
   borderRadius: '$pill',
   width: '$3',
   height: '$3',
@@ -28,7 +28,7 @@ const StyledSwitch = styled(SwitchPrimitive.Root, {
   '&:focus-visible': {
     outlineWidth: '2px',
     outlineStyle: 'solid',
-    outlineColor: '$border.state.focus',
+    outlineColor: '$border.focus.default',
     outlineOffset: '2px'
   },
   '&[data-disabled]': {

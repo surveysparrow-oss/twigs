@@ -70,7 +70,7 @@ export const RichEditor = ({
                   listStyle: 'none'
                 },
                 '.text-code': {
-                  color: '$text.attention.default',
+                  color: '$text.warning.default',
                   padding: '0 $2',
                   backgroundColor: '$bg.neutral.surface.subtle',
                   border: '1px solid $border.neutral.subtle',

@@ -27,7 +27,7 @@ const App = (args) => {
       css={{
         padding: '$4',
         backgroundColor:
-          !args.color || args.color === 'ghost' ? '$bg.scrim.default' : 'transparent'
+          !args.color || args.color === 'ghost' ? '$bg.backdrop.default' : 'transparent'
       }}
     >
       <Template {...args} />

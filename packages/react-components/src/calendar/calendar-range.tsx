@@ -117,7 +117,7 @@ export const CalendarRange = ({
       <Box
         css={{
           borderRadius: '$2xl',
-          border: '1px solid',
+          border: '0.5px solid',
           borderColor: '$border.neutral.default',
           backgroundColor: '$bg.neutral.surface.default',
           maxWidth: 'max-content',

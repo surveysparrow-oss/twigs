@@ -102,11 +102,11 @@ Semantic tokens are the colours to use in app code. A name is read from general 
 bg      .neutral   .surface   .default
 │        │          │          └─ step: subtle, default, muted, emphasis, strong
 │        │          └─ kind: surface (solid) or overlay (transparent)
-│        └─ role: neutral, brand, support, accent, positive, negative, attention, inverse
-└─ what it colours: canvas, bg, border, text, icon, shadow, chart
+│        └─ role: neutral, brand, support, accent, positive, negative, warning, inverse
+└─ what it colours: bg, border, text, icon, shadow, chart
 ```
 
-Not every token has every part. Some leave out the kind (`$bg.positive.overlay.subtle`, `$border.brand.default`) or the role (`$text.neutral.muted`, `$shadow.neutral.default`). Some groups are named for where they are used instead of a role: `bg.elevation`, `bg.state`, `bg.scrim`, `border.control` and `chart.series`. The table below lists every token.
+Not every token has every part. Some leave out the kind (`$bg.positive.subtle`, `$border.brand.default`) or the role (`$text.neutral.muted`, `$shadow.neutral.default`). Some groups are named for where they are used instead of a role: `bg.page`, `bg.backdrop`, `border.page`, `border.focus` and `chart.series`. The table below lists every token.
 
 Write them with `$` and the dots, as with any other token:
 
@@ -116,7 +116,7 @@ Write them with `$` and the dots, as with any other token:
     backgroundColor: '$bg.neutral.surface.default',
     border: '1px solid $border.neutral.subtle',
     color: '$text.neutral.default',
-    '&:hover': { backgroundColor: '$bg.state.hover' },
+    '&:hover': { backgroundColor: '$bg.neutral.overlay.subtle' },
   }}
 />
 ```
@@ -403,7 +403,7 @@ A brand replaces the `primary` scale. Everything built on that scale follows it:
 
 - `$primary50` to `$primary900`
 - the alpha shades `$primaryAlpha50` to `$primaryAlpha900`
-- the semantic brand tokens, such as `$bg.brand.surface.default`, `$text.brand.default`, `$border.brand.default`, `$bg.state.selected` and the focus ring `$border.state.focus`
+- the semantic brand tokens, such as `$bg.brand.surface.default`, `$text.brand.default`, `$border.brand.default`, `$bg.brand.overlay.default` and the focus ring `$border.focus.default`
 
 <Playground snippetName="theming-brand" />
 
@@ -514,11 +514,11 @@ Some component styles have higher specificity, such as hover and pressed states.
 **Best practice:** Try without `!important` first. Only add it when the style is not applied because of specificity.
 </Callout>
 
-**Focus ring:** components show focus as a 2px outline in `$border.state.focus`. To match it on your own elements:
+**Focus ring:** components show focus as a 2px outline in `$border.focus.default`. To match it on your own elements:
 
 ```jsx
 '&:focus-visible': {
-  outline: '2px solid $border.state.focus',
+  outline: '2px solid $border.focus.default',
   outlineOffset: '2px',
 }
 ```
@@ -567,7 +567,7 @@ For the App Router, see [Next.js](/docs/getting-started/nextjs).
 
 **Dark mode.** The earlier recipe, a class from `createTheme('dark-theme', …)` on a wrapper `div`, is replaced by `ThemeProvider`'s `mode`. Remove the wrapper class and pass `mode` instead. If you changed colours for dark mode, give them as `{ light, dark }` values in `theme`.
 
-**Colours.** Components now take their colours from semantic tokens, which follow the Figma design system. Some colours in light mode changed slightly, and focus is now a 2px outline in `$border.state.focus` in place of a shadow ring.
+**Colours.** Components now take their colours from semantic tokens, which follow the Figma design system. Some colours in light mode changed slightly, and focus is now a 2px outline in `$border.focus.default` in place of a shadow ring.
 
 **Browser support.** Alpha tokens and the opacity utils use CSS `color-mix()`, which needs Chrome 111, Edge 111, Firefox 113 or Safari 16.2 or later.
 

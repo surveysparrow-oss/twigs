@@ -36,6 +36,13 @@ export type PaginationProps = {
 
 const DOTS = 'DOTS';
 
+const currentPageStyles = {
+  '&, &:hover:not(:disabled), &:focus, &:active:not(:disabled)': {
+    background: '$bg.support.overlay.strong',
+    color: '$text.support.strong'
+  }
+};
+
 /**
  * @param total total items inside pagination
  * @param itemsPerPage number of items in each age
@@ -117,6 +124,7 @@ export const Pagination = forwardRef<HTMLDivElement, PaginationProps>(({
                 aria-current={page === pageNumber}
                 type="button"
                 size={size}
+                css={page === pageNumber ? currentPageStyles : undefined}
               >
                 {pageNumber}
               </Button>

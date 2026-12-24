@@ -28,7 +28,7 @@ describe('semantic colour tokens', () => {
     expect(Object.keys(semanticColors)).toEqual(Object.keys(semanticTokens));
     expect(Object.keys(darkSemanticColors)).toEqual(Object.keys(semanticTokens));
     expect(semanticColors['bg.page.default']).toBe('$white900');
-    expect(darkSemanticColors['bg.page.default']).toBe('$charcoal600');
+    expect(darkSemanticColors['bg.page.default']).toBe('$charcoal700');
   });
 
   test('every reference points at a colour in the theme', () => {
@@ -61,7 +61,7 @@ describe('dark theme', () => {
   test('overrides the semantic variables under its own class', () => {
     expect(`${darkTheme}`).toBe('twigs-dark');
     const rule = getCssText().split('.twigs-dark{')[1].split('}')[0];
-    expect(rule).toContain('--twigs-colors-bg-page-default:var(--twigs-colors-charcoal600)');
+    expect(rule).toContain('--twigs-colors-bg-page-default:var(--twigs-colors-charcoal700)');
   });
 });
 

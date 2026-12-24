@@ -13,7 +13,7 @@ import { useCascaderValue } from './use-value';
 const StyledItem = styled('li', {
   padding: '$3 $6',
   height: '32px',
-  outlineColor: '$border.state.focus',
+  outlineColor: '$border.focus.default',
   outlineOffset: '-1px',
   cursor: 'default',
 
@@ -37,7 +37,7 @@ const StyledItem = styled('li', {
     },
     focused: {
       true: {
-        outline: '1px solid $colors$border.state.focus',
+        outline: '1px solid $colors$border.focus.default',
         backgroundColor: '$bg.brand.overlay.default'
       }
     },

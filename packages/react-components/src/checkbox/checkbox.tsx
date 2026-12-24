@@ -11,18 +11,17 @@ import { styled } from '../stitches.config';
 const TickIcon = () => {
   return (
     <svg
-      width="10"
-      height="8"
-      viewBox="0 0 10 8"
+      viewBox="0 0 12 12"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
       <path
-        d="M9 1.25L3.5 6.75L1 4.25"
+        d="M10 3.25L4.5 8.75L2 6.25"
         stroke="currentColor"
-        strokeWidth="1.8"
+        strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
+        vectorEffect="non-scaling-stroke"
       />
     </svg>
   );
@@ -31,18 +30,17 @@ const TickIcon = () => {
 const HorizontalLineIcon = () => {
   return (
     <svg
-      width="10"
-      height="2"
-      viewBox="0 0 10 2"
+      viewBox="0 0 12 12"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
       <path
-        d="M9 1H1"
+        d="M9 6H3"
         stroke="currentColor"
-        strokeWidth="1.8"
+        strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
+        vectorEffect="non-scaling-stroke"
       />
     </svg>
   );
@@ -55,7 +53,7 @@ const StyledCheckbox = styled(CheckboxPrimitive.Root, {
   alignItems: 'center',
   flexShrink: '0',
   justifyContent: 'center',
-  border: '$borderWidths$xs solid $border.neutral.emphasis',
+  border: '$borderWidths$xs solid $border.neutral.muted',
   transition: 'all $transitions$2, outline 0s, outline-offset 0s',
   cursor: 'pointer',
 
@@ -63,12 +61,11 @@ const StyledCheckbox = styled(CheckboxPrimitive.Root, {
     cursor: 'not-allowed',
     opacity: 0.4
   },
-  '&:hover:not(:disabled)': { border: '$borderWidths$xs solid $border.state.hover' },
+  '&[data-state="unchecked"]:hover:not(:disabled)': { border: '$borderWidths$xs solid $border.neutral.emphasis' },
   '&:focus-visible': {
-    border: '$borderWidths$xs solid $border.state.hover',
     outlineWidth: '2px',
     outlineStyle: 'solid',
-    outlineColor: '$border.state.focus',
+    outlineColor: '$border.focus.default',
     outlineOffset: '2px'
   },
   '&:active, &[data-state="checked"], &[data-state="indeterminate"]': {
@@ -87,11 +84,19 @@ const StyledCheckbox = styled(CheckboxPrimitive.Root, {
     size: {
       sm: {
         width: '$4',
-        height: '$4'
+        height: '$4',
+        '& svg': {
+          width: '$3',
+          height: '$3'
+        }
       },
       md: {
         width: '$5',
-        height: '$5'
+        height: '$5',
+        '& svg': {
+          width: '$4',
+          height: '$4'
+        }
       }
     }
   },

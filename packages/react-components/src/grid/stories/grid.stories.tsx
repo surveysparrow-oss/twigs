@@ -18,19 +18,19 @@ const Template: ComponentStory<typeof Grid> = (args) => (
     <Box
       css={{
         height: 100,
-        backgroundColor: '$bg.attention.overlay.default'
+        backgroundColor: '$bg.warning.default'
       }}
     />
     <Box
       css={{
         height: 100,
-        backgroundColor: '$bg.negative.overlay.default'
+        backgroundColor: '$bg.negative.default'
       }}
     />
     <Box
       css={{
         height: 100,
-        backgroundColor: '$bg.positive.overlay.default'
+        backgroundColor: '$bg.positive.default'
       }}
     />
   </Grid>

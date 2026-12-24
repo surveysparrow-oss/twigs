@@ -5,7 +5,8 @@ export const Week = styled('span', {
   height: '$5',
   width: '$10',
   fontSize: '$sm',
-  fontWeight: '$4',
+  lineHeight: '$sm',
+  fontWeight: '$5',
   textAlign: 'center',
   color: '$text.neutral.default'
 });
@@ -24,10 +25,18 @@ export const WeekContainer = styled(Box, {
         height: '$11'
       },
       md: {
-        height: '$8'
+        height: '$8',
+        [`& ${Week}`]: {
+          fontSize: '$xs',
+          lineHeight: '$xs'
+        }
       },
       sm: {
-        height: '$8'
+        height: '$8',
+        [`& ${Week}`]: {
+          fontSize: '$xs',
+          lineHeight: '$xs'
+        }
       }
     }
   },

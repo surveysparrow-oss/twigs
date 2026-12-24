@@ -17,14 +17,14 @@ export const Day = styled('button', {
   '&:focus-visible': {
     outlineWidth: '2px',
     outlineStyle: 'solid',
-    outlineColor: '$border.state.focus',
+    outlineColor: '$border.focus.default',
     outlineOffset: '2px',
     position: 'relative',
     zIndex: 1
   },
   '&[aria-disabled="true"]': {
     cursor: 'not-allowed',
-    color: '$text.state.disabled',
+    color: '$text.neutral.disabled',
     '&:hover': {
       backgroundColor: '$bg.neutral.surface.default'
     }
@@ -50,6 +50,14 @@ export const Day = styled('button', {
     isHidden: {
       true: {
         visibility: 'hidden'
+      }
+    },
+    isOutsideMonth: {
+      true: {
+        '&, &[aria-disabled="true"]': {
+          color: '$text.neutral.subtle',
+          cursor: 'default'
+        }
       }
     },
     isToday: {

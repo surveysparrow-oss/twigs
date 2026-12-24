@@ -61,7 +61,7 @@ const StyledSecondaryButton = styled(Box, {
       },
       light: {
         'button,a': {
-          borderLeft: '1.5px solid $bg.inverse.overlay.default'
+          borderLeft: '1.5px solid $bg.inverse.default'
         }
       },
       error: {
@@ -73,12 +73,12 @@ const StyledSecondaryButton = styled(Box, {
     size: {
       xxs: {
         'button,a': {
-          borderLeftWidth: '.8px'
+          borderLeftWidth: '1px'
         }
       },
       xs: {
         'button,a': {
-          borderLeftWidth: '.8px'
+          borderLeftWidth: '1px'
         }
       },
       sm: {
@@ -93,7 +93,7 @@ const StyledSecondaryButton = styled(Box, {
       },
       lg: {
         'button,a': {
-          borderLeftWidth: '1.2px'
+          borderLeftWidth: '1.5px'
         }
       },
       xl: {

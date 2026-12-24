@@ -35,7 +35,7 @@ const StyledDescription = styled(AlertDialogPrimitive.Description, {
 });
 
 const StyledOverlay = styled(AlertDialogPrimitive.Overlay, {
-  backgroundColor: '$bg.scrim.default',
+  backgroundColor: '$bg.backdrop.default',
   position: 'fixed',
   inset: 0,
   zIndex: 9999,

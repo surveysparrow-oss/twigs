@@ -18,7 +18,13 @@ const StyledClearButton = styled('button', {
   alignItems: 'center',
   marginRight: '$12',
   justifyContent: 'center',
-  backgroundColor: 'transparent'
+  backgroundColor: 'transparent',
+  '&:focus-visible': {
+    outlineWidth: '2px',
+    outlineStyle: 'solid',
+    outlineColor: '$border.focus.default',
+    outlineOffset: '0px'
+  }
 });
 
 export const CascaderBreadCrumb = () => {

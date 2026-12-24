@@ -3,7 +3,7 @@ import { Flex } from '../flex';
 import { styled } from '../stitches.config';
 
 export const FieldButton = styled('button', {
-  backgroundColor: '$white',
+  backgroundColor: 'transparent',
   boxShadow: 'none',
   border: 'none',
   height: '$8',
@@ -15,7 +15,7 @@ export const FieldButton = styled('button', {
     backgroundColor: '$bg.support.overlay.subtle'
   },
   '&:focus-visible': {
-    outline: '2px solid $border.state.focus',
+    outline: '2px solid $border.focus.default',
     outlineOffset: '-2px'
   },
   variants: {
