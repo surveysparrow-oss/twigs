@@ -9,15 +9,16 @@ const StyledTabs = styled(TabsPrimitive.Root, {
 
 const StyledList = styled(TabsPrimitive.List, {
   flexShrink: 0,
-  display: 'flex'
+  display: 'flex',
+  gap: '$4'
 });
 
 const StyledTrigger = styled(TabsPrimitive.Trigger, {
   all: 'unset',
   cursor: 'pointer',
   fontFamily: 'inherit',
-  paddingInlineStart: '$8',
-  paddingInlineEnd: '$8',
+  paddingInlineStart: '$6',
+  paddingInlineEnd: '$6',
   paddingTop: '$4',
   paddingBottom: '$4',
   display: 'flex',
@@ -32,7 +33,7 @@ const StyledTrigger = styled(TabsPrimitive.Trigger, {
   '&:hover': { color: '$text.neutral.strong' },
   '&[data-state="active"]': {
     color: '$text.brand.default',
-    borderBottom: '3px solid currentColor'
+    borderBottomColor: '$border.brand.strong'
   },
   '&:disabled': {
     color: '$text.neutral.muted',
