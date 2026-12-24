@@ -1,53 +1,62 @@
-import React, { useEffect, useMemo, useRef } from 'react';
-import {
-  theme as stichesTheme,
-  defaultTheme,
-  createTheme,
-  globalStyles
-} from '../stitches.config';
+import React, { useEffect, useLayoutEffect, useMemo } from 'react';
+import { globalStyles } from '../stitches.config';
+import { mergeThemes, ThemeOverrides } from './merge-themes';
+import { applyTheme, registerProvider, themeClass } from './apply-theme';
+import { ColorModeContext, ThemeMode, useColorModeState } from './color-mode';
+import { useSameContent } from './use-same-content';
+import type { Brand } from './create-brand';
 
-export const ThemeContext = React.createContext<any>(null);
+export type { ThemeMode, ThemeOverrides };
 
-type ThemeProviderProps = {
-  theme: typeof stichesTheme | {};
+const noOverrides: ThemeOverrides = {};
+
+export const ThemeContext = React.createContext<string | null>(null);
+
+const useBeforePaintEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
+export type ThemeProviderProps = {
+  /** Values to change from the default theme. Use `{ light, dark }` to differ by mode. */
+  theme?: ThemeOverrides;
+  /** 'light' (default), 'dark' or 'system'. */
+  mode?: ThemeMode;
+  /** Called when useColorMode asks for a new mode. */
+  onModeChange?: (mode: ThemeMode) => void;
+  /** A brand from createBrand. Defaults to Teal. */
+  brand?: Brand;
   children: React.ReactNode;
 };
 
-const mergeThemes = (outerTheme: any, theme: any) => {
-  return { ...outerTheme, ...theme };
-};
+export const ThemeProvider = ({
+  theme = noOverrides, mode = 'light', onModeChange, brand, children
+}: ThemeProviderProps) => {
+  const colorModeValue = useColorModeState(mode, onModeChange);
+  const { colorMode } = colorModeValue;
 
-export const ThemeProvider = ({ theme, children }: ThemeProviderProps) => {
-  const previousTheme = useRef<string | null>(null);
-  const mergedTheme = useMemo(
-    () => mergeThemes(defaultTheme, theme),
-    [defaultTheme, theme]
-  );
+  const ownTheme = useSameContent(theme);
+  const ownBrand = useSameContent(brand);
+  const mergedTheme = useMemo(() => mergeThemes(ownTheme, ownBrand), [ownTheme, ownBrand]);
 
-  const customTheme = useRef<string | null>(null);
+  const themeClassName = useMemo(() => themeClass(mergedTheme, colorMode), [mergedTheme, colorMode]);
 
-  useEffect(() => {
-    const html = document.documentElement;
-    if (previousTheme?.current) {
-      html.classList.remove(previousTheme.current);
-    }
+  useBeforePaintEffect(registerProvider, []);
 
-    customTheme.current = createTheme(mergedTheme);
-    previousTheme.current = customTheme.current;
-    html.classList.add(customTheme.current);
-  }, [mergedTheme]);
+  useBeforePaintEffect(() => {
+    applyTheme(themeClassName, colorMode);
+  }, [themeClassName, colorMode]);
+
+  useBeforePaintEffect(() => {
+    globalStyles();
+  }, []);
 
   if (!children) {
     return null;
   }
 
-  useEffect(() => {
-    globalStyles();
-  }, []);
-
   return (
-    <ThemeContext.Provider value={customTheme.current}>
-      {children}
+    <ThemeContext.Provider value={themeClassName}>
+      <ColorModeContext.Provider value={colorModeValue}>
+        {children}
+      </ColorModeContext.Provider>
     </ThemeContext.Provider>
   );
 };

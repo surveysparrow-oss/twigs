@@ -9,18 +9,21 @@ const StyledContainer = styled(Flex, {
   alignItems: 'center',
   justifyContent: 'center',
   fontWeight: '$7',
-  backgroundColorOpacity: ['$accent500', 0.06],
+  backgroundColor: '$bg.accent.subtle',
   borderBottomStyle: 'solid',
   borderBottomWidth: '$xs',
-  borderColorOpacity: ['$accent500', 0.15]
+  borderColor: '$border.accent.subtle'
 });
 
 const StyledCounter = styled(Text, {
-  height: '$5',
-  width: '$5',
+  // 20px circle with a 1px border outside it
+  height: 'calc($sizes$5 + 2 * $borderWidths$xs)',
+  width: 'calc($sizes$5 + 2 * $borderWidths$xs)',
+  flexShrink: 0,
+  color: '$text.neutral.muted',
   borderWidth: '$xs',
   borderStyle: 'solid',
-  borderColor: '$neutral700',
+  borderColor: '$border.neutral.emphasis',
   borderRadius: '$round',
   display: 'flex',
   alignItems: 'center',
@@ -38,40 +41,74 @@ const StyledStep = styled('button', {
   gap: '$4',
   alignItems: 'center',
   justifyContent: 'center',
-  color: '$neutral400',
+  color: '$text.neutral.default',
   fontWeight: '$7',
-  padding: '0px !important',
+  fontSize: '$sm',
+  lineHeight: '$sm',
+  padding: '0px $4 !important',
   [`& ${StyledCounter}`]: {
-    fontSize: '$xs'
+    fontSize: '$xs',
+    lineHeight: '$xs',
+    fontWeight: '$7'
+  },
+  '&:disabled': {
+    color: '$text.neutral.disabled',
+    cursor: 'not-allowed',
+    [`& ${StyledCounter}`]: {
+      color: '$text.neutral.disabled',
+      borderColor: '$border.support.default'
+    }
+  },
+  '&:focus-visible': {
+    outlineWidth: '2px',
+    outlineStyle: 'solid',
+    outlineColor: '$border.focus.default',
+    outlineOffset: '2px'
   },
   variants: {
     active: {
       true: {
-        borderColor: '$accent500',
-        color: '$accent500',
+        borderColor: '$border.accent.strong',
+        color: '$text.accent.default',
         [`& ${StyledCounter}`]: {
-          borderColor: '$accent500',
-          fontWeight: '$7'
+          borderColor: '$border.accent.strong',
+          color: '$text.accent.default'
         }
       }
     },
     completed: {
       true: {
-        color: '$neutral700',
+        color: '$text.neutral.muted',
         [`& ${StyledCounter}`]: {
-          backgroundColor: '$neutral700'
+          backgroundColor: '$bg.support.surface.default',
+          borderColor: '$border.neutral.emphasis',
+          color: '$icon.on-color.default'
         }
       }
     },
     cursor: {
       pointer: {
-        cursor: 'pointer'
+        cursor: 'pointer',
+        '&:hover:not(:disabled)': {
+          color: '$text.neutral.strong'
+        }
       },
       default: {
         cursor: 'default'
       }
     }
-  }
+  },
+  compoundVariants: [
+    {
+      active: true,
+      cursor: 'pointer',
+      css: {
+        '&:hover:not(:disabled)': {
+          color: '$text.accent.default'
+        }
+      }
+    }
+  ]
 });
 
 type StepperCountProps = {
@@ -82,7 +119,7 @@ type StepperCountProps = {
 const StepperCount = ({ completed, label }: StepperCountProps) => {
   return (
     <StyledCounter>
-      {completed ? <TickIcon size={14} color="#fff" /> : label}
+      {completed ? <TickIcon size={14} color="currentColor" /> : label}
     </StyledCounter>
   );
 };

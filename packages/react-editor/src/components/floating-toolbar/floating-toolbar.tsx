@@ -204,7 +204,7 @@ const FloatingToolbarContainer = ({
         position: 'absolute',
         left: 0,
         top: 0,
-        backgroundColor: '$black900',
+        backgroundColor: '$bg.inverse.strong',
         borderRadius: '$md',
         display: 'flex',
 
@@ -217,14 +217,14 @@ const FloatingToolbarContainer = ({
           height: '0',
           borderLeft: '8px solid transparent',
           borderRight: '8px solid transparent',
-          borderBottom: '8px solid $black900'
+          borderBottom: '8px solid $bg.inverse.strong'
         },
 
         '&.position--top::after': {
           top: 'auto',
           bottom: '-8px',
           borderBottom: 'none',
-          borderTop: '8px solid $black900'
+          borderTop: '8px solid $bg.inverse.strong'
         },
         ...containerProps?.css
       }}
@@ -239,15 +239,15 @@ const FloatingToolbarContainer = ({
             gap: '$1',
             '.twigs-editor-tool-button': {
               backgroundColor: 'transparent',
-              color: '$neutral100',
+              color: '$icon.on-color.default',
 
               '&:hover': {
-                backgroundColorOpacity: ['$white100', 0.2],
-                color: '$neutral100'
+                backgroundColor: '$bg.inverse.default',
+                color: '$icon.on-color.default'
               },
 
               '&--active': {
-                backgroundColorOpacity: ['$white100', 0.3]
+                backgroundColor: '$bg.inverse.emphasis'
               }
             }
           }}

@@ -14,7 +14,7 @@ import { SplitButtonContext } from './split-button-context';
 
 export interface SplitButtonBaseProps {
   size?: 'xxs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
-  color?: 'primary' | 'secondary';
+  color?: 'primary' | 'secondary' | 'default' | 'light' | 'error';
   disabled?: boolean;
 }
 
@@ -46,40 +46,39 @@ const StyledSecondaryButton = styled(Box, {
     color: {
       primary: {
         'button,a': {
-          borderLeft: '1.5px solid $primary600'
+          borderLeft: '1.5px solid $bg.brand.surface.emphasis'
         }
       },
       secondary: {
         'button,a': {
-          borderLeft: '1.5px solid $secondary600'
+          borderLeft: '1.5px solid $bg.support.surface.emphasis'
         }
       },
       default: {
         'button,a': {
-          borderLeft: '1.5px solid $secondary400',
-          borderColorOpacity: ['$secondary500', 0.2]
+          borderLeft: '1.5px solid $bg.support.overlay.strong'
         }
       },
       light: {
         'button,a': {
-          borderLeft: '1.5px solid $white300'
+          borderLeft: '1.5px solid $bg.inverse.default'
         }
       },
       error: {
         'button,a': {
-          borderLeft: '1.5px solid $negative200'
+          borderLeft: '1.5px solid $border.negative.subtle'
         }
       }
     },
     size: {
       xxs: {
         'button,a': {
-          borderLeftWidth: '.8px'
+          borderLeftWidth: '1px'
         }
       },
       xs: {
         'button,a': {
-          borderLeftWidth: '.8px'
+          borderLeftWidth: '1px'
         }
       },
       sm: {
@@ -94,7 +93,7 @@ const StyledSecondaryButton = styled(Box, {
       },
       lg: {
         'button,a': {
-          borderLeftWidth: '1.2px'
+          borderLeftWidth: '1.5px'
         }
       },
       xl: {

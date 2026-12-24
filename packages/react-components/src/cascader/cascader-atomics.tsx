@@ -9,7 +9,7 @@ import { Text } from '../text';
 import { useCascaderValue } from './use-value';
 
 const StyledClearButton = styled('button', {
-  color: '$neutral800',
+  color: '$icon.neutral.default',
   width: '$5',
   height: '$5',
   border: 'none',
@@ -18,7 +18,13 @@ const StyledClearButton = styled('button', {
   alignItems: 'center',
   marginRight: '$12',
   justifyContent: 'center',
-  backgroundColor: 'transparent'
+  backgroundColor: 'transparent',
+  '&:focus-visible': {
+    outlineWidth: '2px',
+    outlineStyle: 'solid',
+    outlineColor: '$border.focus.default',
+    outlineOffset: '0px'
+  }
 });
 
 export const CascaderBreadCrumb = () => {
@@ -43,7 +49,7 @@ export const CascaderBreadCrumb = () => {
           <Text
             size="sm"
             css={{
-              color: '$neutral800'
+              color: '$text.neutral.default'
             }}
             key={path.value}
             className={prefixClassName('cascader__breadcrumb-item')}
@@ -92,7 +98,7 @@ export const CascaderInputValue = ({
       ) : (
         <Text
           css={{
-            color: textVariant === 'dark' ? '$neutral900' : '$neutral500'
+            color: textVariant === 'dark' ? '$text.neutral.strong' : '$text.neutral.subtle'
           }}
         >
           {children}

@@ -15,25 +15,25 @@ const StyledRadioGroup = styled(RadioGroupPrimitive.Root, {
 const StyledRadio = styled(RadioGroupPrimitive.Item, {
   all: 'unset',
   boxSizing: 'border-box',
-  backgroundColor: '$white900',
+  backgroundColor: '$bg.neutral.surface.default',
   borderRadius: '$round',
-  border: '$borderWidths$xs solid $neutral700',
-  transition: 'all $transitions$2',
+  border: '$borderWidths$xs solid $border.neutral.muted',
+  transition: 'all $transitions$2, outline 0s, outline-offset 0s',
 
   '&:disabled': {
     cursor: 'not-allowed',
     opacity: 0.4
   },
 
-  '&:hover:not(:disabled)': { borderColor: '$secondary500' },
+  '&:hover:not(:disabled)': { borderColor: '$border.neutral.emphasis' },
   '&:focus-visible': {
-    borderColor: '$secondary500',
-    $$shadowColor: '$colors$primary300',
-    boxShadow:
-      'rgb(255, 255, 255) 0px 0px 0px 2px, $$shadowColor 0px 0px 0px 4px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px'
+    outlineWidth: '2px',
+    outlineStyle: 'solid',
+    outlineColor: '$border.focus.default',
+    outlineOffset: '2px'
   },
-  '&[data-state="checked"]': {
-    borderColor: '$secondary500'
+  '&[data-state="checked"], &[data-state="checked"]:hover:not(:disabled), &[data-state="checked"]:focus-visible': {
+    borderColor: '$icon.support.default'
   },
   '&[data-disabled]': {
     cursor: 'not-allowed'
@@ -74,7 +74,7 @@ const StyledIndicator = styled(RadioGroupPrimitive.Indicator, {
     content: '""',
     display: 'block',
     borderRadius: '$round',
-    backgroundColor: '$secondary500'
+    backgroundColor: '$icon.support.default'
   }
 });
 

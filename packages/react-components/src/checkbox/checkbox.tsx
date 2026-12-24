@@ -11,18 +11,17 @@ import { styled } from '../stitches.config';
 const TickIcon = () => {
   return (
     <svg
-      width="10"
-      height="8"
-      viewBox="0 0 10 8"
+      viewBox="0 0 12 12"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
       <path
-        d="M9 1.25L3.5 6.75L1 4.25"
-        stroke="white"
-        strokeWidth="1.8"
+        d="M10 3.25L4.5 8.75L2 6.25"
+        stroke="currentColor"
+        strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
+        vectorEffect="non-scaling-stroke"
       />
     </svg>
   );
@@ -31,48 +30,46 @@ const TickIcon = () => {
 const HorizontalLineIcon = () => {
   return (
     <svg
-      width="10"
-      height="2"
-      viewBox="0 0 10 2"
+      viewBox="0 0 12 12"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
       <path
-        d="M9 1H1"
-        stroke="white"
-        strokeWidth="1.8"
+        d="M9 6H3"
+        stroke="currentColor"
+        strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
+        vectorEffect="non-scaling-stroke"
       />
     </svg>
   );
 };
 
 const StyledCheckbox = styled(CheckboxPrimitive.Root, {
-  backgroundColor: '$white900',
+  backgroundColor: '$bg.neutral.surface.default',
   borderRadius: '$sm',
   display: 'flex',
   alignItems: 'center',
   flexShrink: '0',
   justifyContent: 'center',
-  border: '$borderWidths$xs solid $neutral700',
-  transition: 'all $transitions$2',
+  border: '$borderWidths$xs solid $border.neutral.muted',
+  transition: 'all $transitions$2, outline 0s, outline-offset 0s',
   cursor: 'pointer',
 
   '&:disabled': {
     cursor: 'not-allowed',
     opacity: 0.4
   },
-  '&:hover:not(:disabled)': { border: '$borderWidths$xs solid $neutral700' },
+  '&[data-state="unchecked"]:hover:not(:disabled)': { border: '$borderWidths$xs solid $border.neutral.emphasis' },
   '&:focus-visible': {
-    outline: 'none',
-    $$shadowColor: '$colors$primary300',
-    border: '$borderWidths$xs solid $neutral700',
-    boxShadow:
-      'rgb(255, 255, 255) 0px 0px 0px 2px, $$shadowColor 0px 0px 0px 4px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px'
+    outlineWidth: '2px',
+    outlineStyle: 'solid',
+    outlineColor: '$border.focus.default',
+    outlineOffset: '2px'
   },
   '&:active, &[data-state="checked"], &[data-state="indeterminate"]': {
-    background: '$secondary500',
+    background: '$bg.support.surface.default',
     border: '$borderWidths$xs solid transparent'
   },
   '& .check-icon': {
@@ -87,11 +84,19 @@ const StyledCheckbox = styled(CheckboxPrimitive.Root, {
     size: {
       sm: {
         width: '$4',
-        height: '$4'
+        height: '$4',
+        '& svg': {
+          width: '$3',
+          height: '$3'
+        }
       },
       md: {
         width: '$5',
-        height: '$5'
+        height: '$5',
+        '& svg': {
+          width: '$4',
+          height: '$4'
+        }
       }
     }
   },
@@ -106,7 +111,7 @@ const StyledCheckIconContainer = styled('span', {
 });
 
 const StyledIndicator = styled(CheckboxPrimitive.Indicator, {
-  color: '$white900',
+  color: '$icon.on-color.default',
   display: 'flex'
 });
 
@@ -129,8 +134,8 @@ export type CheckboxBaseProps = {
 
 export type CheckboxProps = CheckboxBaseProps &
   Omit<ComponentProps<typeof StyledCheckbox>, OmitProps> &
-  ComponentProps<typeof StyledIndicator> &
-  React.HTMLAttributes<HTMLInputElement> & {
+  Omit<ComponentProps<typeof StyledIndicator>, OmitProps> &
+  Omit<React.HTMLAttributes<HTMLInputElement>, OmitProps> & {
     as?: React.ElementType;
   };
 

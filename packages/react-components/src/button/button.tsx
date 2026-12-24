@@ -1,6 +1,6 @@
 import React, { ReactElement, ComponentProps } from 'react';
 import clsx from 'clsx';
-import { ScaleValue } from '@stitches/react';
+import { ScaleValue } from '../stitches';
 import { config, keyframes, styled } from '../stitches.config';
 import { ButtonSideElement } from './side-element';
 import {
@@ -30,7 +30,7 @@ const StyledButton = styled('button', {
   justifyContent: 'center',
   fontWeight: '$7',
   cursor: 'pointer',
-  transition: 'all $transitions$2',
+  transition: 'all $transitions$2, outline 0s, outline-offset 0s',
   '&:disabled': {
     opacity: 0.4,
     cursor: 'not-allowed'
@@ -39,9 +39,10 @@ const StyledButton = styled('button', {
     outline: 'none'
   },
   '&:focus-visible': {
-    $$shadowColor: '$colors$primary200',
-    boxShadow:
-      'rgb(255, 255, 255) 0px 0px 0px 2px, $$shadowColor 0px 0px 0px 4px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px'
+    outlineWidth: '2px',
+    outlineStyle: 'solid',
+    outlineColor: '$border.focus.default',
+    outlineOffset: '2px'
   },
   [`&.${BUTTON_CLASSNAMES.loading} .${BUTTON_CLASSNAMES.content}`]: {
     animation: `${loadingBlink} 1.5s cubic-bezier(0.51, 0, 0, 1) infinite`
@@ -85,7 +86,7 @@ const StyledButton = styled('button', {
         padding: '$3 $6',
         borderRadius: '$lg',
         fontSize: '$sm',
-        lineHeight: '$md',
+        lineHeight: '$sm',
         height: '$8',
         [`& .${BUTTON_CLASSNAMES.iconBox}`]: {
           width: '$5',
@@ -112,8 +113,8 @@ const StyledButton = styled('button', {
         lineHeight: '$xs',
         height: '$5',
         [`& .${BUTTON_CLASSNAMES.iconBox}`]: {
-          width: '14px',
-          height: '14px'
+          width: '$4',
+          height: '$4'
         }
       },
       xxs: {
@@ -121,6 +122,8 @@ const StyledButton = styled('button', {
         borderRadius: '$sm',
         fontSize: '$xxs',
         lineHeight: '$xxs',
+        textTransform: 'uppercase',
+        letterSpacing: '0.02em',
         height: '$4',
         [`& .${BUTTON_CLASSNAMES.iconBox}`]: {
           width: '14px',
@@ -130,72 +133,68 @@ const StyledButton = styled('button', {
     },
     color: {
       default: {
-        backgroundColorOpacity: ['$secondary500', 0.08],
-        color: '$secondary600',
-        [`&:hover:not(:disabled), &.${BUTTON_CLASSNAMES.loading}`]: {
-          color: '$secondary700',
-          backgroundColorOpacity: ['$secondary500', 0.15]
+        background: '$bg.support.overlay.default',
+        color: '$text.support.default',
+        [`&:hover:not(:disabled), &:focus, &.${BUTTON_CLASSNAMES.loading}`]: {
+          color: '$text.support.emphasis',
+          background: '$bg.support.overlay.emphasis'
         },
         '&:active:not(:disabled)': {
-          color: '$secondary800',
-          backgroundColorOpacity: ['$secondary500', 0.2]
-        },
-        '&:focus': {
-          color: '$secondary600',
-          backgroundColorOpacity: ['$secondary500', 0.15]
+          color: '$text.support.strong',
+          background: '$bg.support.overlay.strong'
         }
       },
       primary: {
-        background: '$primary500',
-        color: '$white900',
+        background: '$bg.brand.surface.default',
+        color: '$text.on-color.default',
         '&:hover:not(:disabled), &:focus': {
-          background: '$primary600'
+          background: '$bg.brand.surface.emphasis'
         },
         [`&:active:not(:disabled), &.${BUTTON_CLASSNAMES.loading}`]: {
-          background: '$primary700'
+          background: '$bg.brand.surface.strong'
         }
       },
       secondary: {
-        background: '$secondary500',
-        color: '$white900',
+        background: '$bg.support.surface.default',
+        color: '$text.on-color.default',
         '&:hover:not(:disabled), &:focus': {
-          background: '$secondary600'
+          background: '$bg.support.surface.emphasis'
         },
         [`&:active:not(:disabled), &.${BUTTON_CLASSNAMES.loading}`]: {
-          background: '$secondary800'
+          background: '$bg.support.surface.strong'
         }
       },
       bright: {
-        background: '$white900',
-        color: '$secondary500',
+        background: '$bg.neutral.surface.default',
+        color: '$text.support.default',
         '&:hover:not(:disabled), &:focus': {
-          color: '$secondary600',
-          background: '$black50'
+          color: '$text.support.emphasis',
+          background: '$bg.neutral.overlay.subtle'
         },
         [`&:active:not(:disabled), &.${BUTTON_CLASSNAMES.loading}`]: {
-          color: '$secondary700',
-          background: '$black100'
+          color: '$text.support.strong',
+          background: '$bg.neutral.overlay.default'
         }
       },
       light: {
-        backgroundColorOpacity: ['$white200', 0.1],
-        color: '$white900',
+        background: '$bg.inverse.subtle',
+        color: '$text.on-color.default',
         '&:hover:not(:disabled), &:focus': {
-          background: '$white300'
+          background: '$bg.inverse.default'
         },
         [`&:active:not(:disabled), &.${BUTTON_CLASSNAMES.loading}`]: {
-          background: '$white400'
+          background: '$bg.inverse.emphasis'
         }
       },
       error: {
-        background: '$negative100',
-        color: '$negative800',
+        background: '$bg.negative.subtle',
+        color: '$text.negative.default',
         '&:hover:not(:disabled), &:focus': {
-          background: '$negative200'
+          background: '$bg.negative.default'
         },
         [`&:active:not(:disabled), &.${BUTTON_CLASSNAMES.loading}`]: {
-          background: '$negative200',
-          color: '$negative900'
+          color: '$text.negative.strong',
+          background: '$bg.negative.default'
         }
       }
     },
@@ -207,7 +206,7 @@ const StyledButton = styled('button', {
         background: 'transparent'
       },
       outline: {
-        background: '$white900'
+        background: '$bg.neutral.surface.default'
       }
     },
     loading: {
@@ -290,19 +289,14 @@ const StyledButton = styled('button', {
       variant: 'ghost',
       css: {
         background: 'transparent',
-        color: '$primary500',
-        '&:focus': {
-          backgroundColorOpacity: ['$primary500', 0.06]
-        },
-        '&:hover:not(:disabled)': {
-          backgroundColorOpacity: ['$primary500', 0.08]
-        },
+        color: '$text.brand.default',
         '&:hover:not(:disabled), &:focus': {
-          color: '$primary600'
+          color: '$text.brand.emphasis',
+          background: '$bg.brand.overlay.subtle'
         },
         [`&:active:not(:disabled), &.${BUTTON_CLASSNAMES.loading}`]: {
-          color: '$primary700',
-          backgroundColorOpacity: ['$primary500', 0.15]
+          color: '$text.brand.strong',
+          background: '$bg.brand.overlay.default'
         }
       }
     },
@@ -310,19 +304,19 @@ const StyledButton = styled('button', {
       color: 'primary',
       variant: 'outline',
       css: {
-        color: '$primary500',
-        background: '$white900',
-        borderColorOpacity: ['$primary500', 0.4],
+        color: '$text.brand.default',
+        background: '$bg.neutral.surface.default',
+        borderColor: '$border.brand.subtle',
         borderStyle: 'solid',
         '&:hover:not(:disabled), &:focus': {
-          borderColorOpacity: ['$primary500', 0.6],
-          color: '$primary600',
-          background: '$white900'
+          borderColor: '$border.brand.default',
+          color: '$text.brand.emphasis',
+          background: '$bg.neutral.surface.default'
         },
         [`&:active:not(:disabled), &.${BUTTON_CLASSNAMES.loading}`]: {
-          borderColorOpacity: ['$primary500', 0.8],
-          color: '$primary700',
-          background: '$white900'
+          borderColor: '$border.brand.emphasis',
+          color: '$text.brand.strong',
+          background: '$bg.neutral.surface.default'
         }
       }
     },
@@ -331,14 +325,14 @@ const StyledButton = styled('button', {
       variant: 'ghost',
       css: {
         background: 'transparent',
-        color: '$secondary600',
+        color: '$text.support.default',
         '&:hover:not(:disabled), &:focus': {
-          color: '$secondary600',
-          backgroundColorOpacity: ['$secondary500', 0.08]
+          color: '$text.support.emphasis',
+          background: '$bg.support.overlay.subtle'
         },
         [`&:active:not(:disabled), &.${BUTTON_CLASSNAMES.loading}`]: {
-          color: '$secondary700',
-          backgroundColorOpacity: ['$secondary500', 0.15]
+          color: '$text.support.strong',
+          background: '$bg.support.overlay.default'
         }
       }
     },
@@ -346,19 +340,19 @@ const StyledButton = styled('button', {
       color: 'secondary',
       variant: 'outline',
       css: {
-        color: '$secondary500',
-        background: '$white900',
-        borderColorOpacity: ['$secondary500', 0.2],
+        color: '$text.support.default',
+        background: '$bg.neutral.surface.default',
+        borderColor: '$border.support.subtle',
         borderStyle: 'solid',
         '&:hover:not(:disabled), &:focus': {
-          borderColorOpacity: ['$secondary500', 0.4],
-          color: '$secondary600',
-          background: '$white900'
+          borderColor: '$border.support.default',
+          color: '$text.support.emphasis',
+          background: '$bg.neutral.surface.default'
         },
         [`&:active:not(:disabled), &.${BUTTON_CLASSNAMES.loading}`]: {
-          borderColorOpacity: ['$secondary500', 0.8],
-          color: '$secondary800',
-          background: '$white900'
+          borderColor: '$border.support.strong',
+          color: '$text.support.strong',
+          background: '$bg.neutral.surface.default'
         }
       }
     },
@@ -366,17 +360,19 @@ const StyledButton = styled('button', {
       color: 'light',
       variant: 'outline',
       css: {
+        color: '$text.on-color.default',
         background: 'transparent',
-        borderColorOpacity: ['$white400', 0.2],
+        borderColor: '$border.inverse.subtle',
         borderStyle: 'solid',
-        color: '$white900',
         '&:hover:not(:disabled), &:focus': {
-          background: 'transparent',
-          borderColorOpacity: ['$white500', 0.3]
+          borderColor: '$border.inverse.default',
+          color: '$text.on-color.default',
+          background: 'transparent'
         },
         [`&:active:not(:disabled), &.${BUTTON_CLASSNAMES.loading}`]: {
-          background: 'transparent',
-          borderColorOpacity: ['$white700', 0.7]
+          borderColor: '$border.inverse.strong',
+          color: '$text.on-color.default',
+          background: 'transparent'
         }
       }
     },
@@ -385,15 +381,14 @@ const StyledButton = styled('button', {
       variant: 'ghost',
       css: {
         background: 'transparent',
-        color: '$neutral800',
-        '&:hover:not(:disabled), &:focus, &:active:not(:disabled)': {
-          color: '$neutral900'
+        color: '$text.neutral.default',
+        '&:hover:not(:disabled), &:focus': {
+          color: '$text.neutral.strong',
+          background: '$bg.neutral.overlay.subtle'
         },
         [`&:active:not(:disabled), &.${BUTTON_CLASSNAMES.loading}`]: {
-          backgroundColorOpacity: ['$black500', 0.08]
-        },
-        '&:hover:not(:disabled), &:focus': {
-          backgroundColorOpacity: ['$black500', 0.04]
+          color: '$text.neutral.strong',
+          background: '$bg.neutral.overlay.default'
         }
       }
     },
@@ -402,12 +397,14 @@ const StyledButton = styled('button', {
       variant: 'ghost',
       css: {
         background: 'transparent',
-        color: '$white900',
-        [`&:active:not(:disabled), &.${BUTTON_CLASSNAMES.loading}`]: {
-          backgroundColorOpacity: ['$white300', 0.2]
-        },
+        color: '$text.on-color.default',
         '&:hover:not(:disabled), &:focus': {
-          backgroundColorOpacity: ['$white200', 0.15]
+          color: '$text.on-color.default',
+          background: '$bg.inverse.subtle'
+        },
+        [`&:active:not(:disabled), &.${BUTTON_CLASSNAMES.loading}`]: {
+          color: '$text.on-color.default',
+          background: '$bg.inverse.default'
         }
       }
     },
@@ -415,13 +412,15 @@ const StyledButton = styled('button', {
       color: 'error',
       variant: 'ghost',
       css: {
-        color: '$negative800',
         background: 'transparent',
+        color: '$text.negative.default',
         '&:hover:not(:disabled), &:focus': {
-          background: '$negative100'
+          color: '$text.negative.default',
+          background: '$bg.negative.subtle'
         },
         [`&:active:not(:disabled), &.${BUTTON_CLASSNAMES.loading}`]: {
-          background: '$negative200'
+          color: '$text.negative.strong',
+          background: '$bg.negative.default'
         }
       }
     },
@@ -429,19 +428,19 @@ const StyledButton = styled('button', {
       color: 'error',
       variant: 'outline',
       css: {
-        color: '$negative800',
-        background: '$white900',
-        borderColor: '$negative200',
+        color: '$text.negative.default',
+        background: '$bg.neutral.surface.default',
+        borderColor: '$border.negative.subtle',
         borderStyle: 'solid',
         '&:hover:not(:disabled), &:focus': {
-          borderColor: '$negative300',
-          color: '$negative800',
-          background: '$white900'
+          borderColor: '$border.negative.default',
+          color: '$text.negative.default',
+          background: '$bg.neutral.surface.default'
         },
         [`&:active:not(:disabled), &.${BUTTON_CLASSNAMES.loading}`]: {
-          borderColor: '$negative400',
-          color: '$negative900',
-          background: '$white900'
+          borderColor: '$border.negative.strong',
+          color: '$text.negative.strong',
+          background: '$bg.neutral.surface.default'
         }
       }
     },
@@ -450,11 +449,7 @@ const StyledButton = styled('button', {
       size: '2xl',
       css: {
         width: '$16',
-        height: '$16',
-        [`& .${BUTTON_CLASSNAMES.iconBox}`]: {
-          width: '$8',
-          height: '$8'
-        }
+        height: '$16'
       }
     },
     {
@@ -462,11 +457,7 @@ const StyledButton = styled('button', {
       size: 'xl',
       css: {
         width: '$12',
-        height: '$12',
-        [`& .${BUTTON_CLASSNAMES.iconBox}`]: {
-          width: '$8',
-          height: '$8'
-        }
+        height: '$12'
       }
     },
     {
@@ -474,11 +465,7 @@ const StyledButton = styled('button', {
       size: 'lg',
       css: {
         width: '$10',
-        height: '$10',
-        [`& .${BUTTON_CLASSNAMES.iconBox}`]: {
-          width: '$6',
-          height: '$6'
-        }
+        height: '$10'
       }
     },
     {
@@ -486,11 +473,7 @@ const StyledButton = styled('button', {
       size: 'md',
       css: {
         width: '$8',
-        height: '$8',
-        [`& .${BUTTON_CLASSNAMES.iconBox}`]: {
-          width: '$5',
-          height: '$5'
-        }
+        height: '$8'
       }
     },
     {
@@ -498,11 +481,7 @@ const StyledButton = styled('button', {
       size: 'sm',
       css: {
         width: '$6',
-        height: '$6',
-        [`& .${BUTTON_CLASSNAMES.iconBox}`]: {
-          width: '$5',
-          height: '$5'
-        }
+        height: '$6'
       }
     },
     {
@@ -510,11 +489,7 @@ const StyledButton = styled('button', {
       size: 'xs',
       css: {
         width: '$5',
-        height: '$5',
-        [`& .${BUTTON_CLASSNAMES.iconBox}`]: {
-          width: '$4',
-          height: '$4'
-        }
+        height: '$5'
       }
     },
     {
@@ -522,11 +497,7 @@ const StyledButton = styled('button', {
       size: 'xxs',
       css: {
         width: '$4',
-        height: '$4',
-        [`& .${BUTTON_CLASSNAMES.iconBox}`]: {
-          width: '14px',
-          height: '14px'
-        }
+        height: '$4'
       }
     },
     {
@@ -561,7 +532,7 @@ const StyledButton = styled('button', {
       isLeftIcon: true,
       size: 'sm',
       css: {
-        paddingLeft: '$3'
+        paddingLeft: '$2'
       }
     },
     {
@@ -610,7 +581,7 @@ const StyledButton = styled('button', {
       isRightIcon: true,
       size: 'sm',
       css: {
-        paddingRight: '$3'
+        paddingRight: '$2'
       }
     },
     {
@@ -673,12 +644,18 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     if (rest.size === '2xl') {
       buttonLoaderMargin = '$4';
     } else if (
-      ['xxs', 'xs', 'sm'].includes(
+      ['xxs', 'xs'].includes(
         rest.size as Extract<ButtonProps['size'], string>
       )
     ) {
       buttonLoaderMargin = '$1';
     }
+
+    const iconStrokeWidth = ['2xl', 'xl'].includes(
+      rest.size as Extract<ButtonProps['size'], string>
+    )
+      ? 2
+      : undefined;
 
     const { size: loaderSize, ...loaderCSS } = getLoaderIconSizeFromButtonProps(
       {
@@ -716,6 +693,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             loading={!!loading}
             loader={loader}
             loaderColor={loaderColor}
+            iconStrokeWidth={iconStrokeWidth}
           />
         )}
 
@@ -727,6 +705,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             loading={!!loading}
             loader={loader}
             loaderColor={loaderColor}
+            iconStrokeWidth={iconStrokeWidth}
             containerStyle={{
               marginRight: hasNoIcon && !loading ? '0' : buttonLoaderMargin
             }}
@@ -742,6 +721,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             loaderCSS={loaderCSS}
             loading={!!loading}
             loaderColor={loaderColor}
+            iconStrokeWidth={iconStrokeWidth}
             containerStyle={{
               marginLeft: buttonLoaderMargin
             }}

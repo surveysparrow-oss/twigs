@@ -31,7 +31,7 @@ export const RichEditor = ({
               css={{
                 position: 'relative',
                 borderRadius: '$md',
-                border: '1px solid $neutral200',
+                border: '1px solid $border.neutral.subtle',
                 textAlign: 'left',
 
                 '& .text-bold': {
@@ -70,10 +70,10 @@ export const RichEditor = ({
                   listStyle: 'none'
                 },
                 '.text-code': {
-                  color: '#F97316',
+                  color: '$text.warning.default',
                   padding: '0 $2',
-                  backgroundColor: '$neutral100',
-                  border: '1px solid $neutral200',
+                  backgroundColor: '$bg.neutral.surface.subtle',
+                  border: '1px solid $border.neutral.subtle',
                   borderRadius: '$sm',
 
                   '&, & *': {
@@ -83,9 +83,9 @@ export const RichEditor = ({
                 '.block-code': {
                   padding: '$4',
                   display: 'block',
-                  color: '$neutral900',
-                  backgroundColor: '$neutral100',
-                  border: '1px solid $neutral200',
+                  color: '$text.neutral.default',
+                  backgroundColor: '$bg.neutral.surface.subtle',
+                  border: '1px solid $border.neutral.subtle',
                   borderRadius: '$md',
 
                   '&, & *': {
@@ -121,7 +121,7 @@ export const RichEditor = ({
                 position: 'absolute',
                 top: '12px',
                 left: '12px',
-                color: '$black500',
+                color: '$text.neutral.subtle',
                 pointerEvents: 'none'
               }}
             >
