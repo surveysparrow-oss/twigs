@@ -117,8 +117,9 @@ export const CalendarRange = ({
       <Box
         css={{
           borderRadius: '$2xl',
-          border: '1px solid',
-          borderColor: '$neutral300',
+          border: '0.5px solid',
+          borderColor: '$border.neutral.default',
+          backgroundColor: '$bg.neutral.surface.default',
           maxWidth: 'max-content',
           ...containerCSS
         }}
@@ -165,14 +166,14 @@ export const CalendarRange = ({
                 justifyContent="space-between"
                 css={{
                   borderTop: '1px solid',
-                  borderColor: '$neutral200',
+                  borderColor: '$border.neutral.default',
                   padding: '$6 $8'
                 }}
               >
                 <Text
                   weight="bold"
                   css={{
-                    color: '$neutral700'
+                    color: '$text.neutral.default'
                   }}
                 >
                   {state.value?.start

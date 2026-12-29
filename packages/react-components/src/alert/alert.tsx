@@ -1,5 +1,6 @@
 import React, { cloneElement, ComponentProps } from 'react';
 import {
+  AlertFillIcon,
   AlertIcon,
   CloseIcon,
   InfoIcon,
@@ -14,7 +15,10 @@ const STATUSES = {
   info: { name: 'info', icon: InfoIcon },
   warning: { name: 'warning', icon: WarningIcon },
   success: { name: 'success', icon: TickCircleIcon },
-  error: { name: 'error', icon: AlertIcon }
+  error: { name: 'error', icon: AlertIcon },
+  neutral: { name: 'neutral', icon: InfoIcon },
+  dark: { name: 'dark', icon: AlertFillIcon },
+  light: { name: 'light', icon: InfoIcon }
 };
 
 const StyledCloseButton = styled(IconButton, {
@@ -34,6 +38,7 @@ const StyledAlert = styled(Box, {
   width: '100%',
   borderWidth: '$xs',
   borderStyle: 'solid',
+  color: '$text.neutral.strong',
   [`${StyledAlertDescription}`]: {
     flex: 1,
     minWidth: 0
@@ -41,10 +46,12 @@ const StyledAlert = styled(Box, {
   variants: {
     size: {
       sm: {
-        padding: '$3 $4',
+        padding: 'calc($2 - $borderWidths$xs) calc($4 - $borderWidths$xs)',
+        minHeight: '$8',
+        alignItems: 'center',
         borderRadius: '$lg',
         [`${StyledAlertIcon}`]: {
-          marginInlineEnd: '$2'
+          marginInlineEnd: '$4'
         },
         [`${StyledAlertDescription}`]: {
           fontSize: '$sm',
@@ -53,11 +60,11 @@ const StyledAlert = styled(Box, {
         [`${StyledCloseButton}`]: {
           height: '$5',
           width: '$5',
-          marginInlineStart: '$2'
+          marginInlineStart: '$4'
         }
       },
       md: {
-        padding: '$8',
+        padding: 'calc($8 - $borderWidths$xs)',
         borderRadius: '$xl',
         [`${StyledAlertIcon}`]: {
           marginInlineEnd: '$4'
@@ -75,31 +82,53 @@ const StyledAlert = styled(Box, {
     },
     status: {
       [STATUSES.success.name]: {
-        backgroundColor: '$positive50',
-        borderColor: '$positive200',
+        backgroundColor: '$bg.positive.subtle',
+        borderColor: '$border.positive.default',
         [`${StyledAlertIcon} svg`]: {
-          color: '$positive500'
+          color: '$icon.positive.default'
         }
       },
       [STATUSES.info.name]: {
-        backgroundColorOpacity: ['$accent500', 0.04],
-        borderColorOpacity: ['$accent500', 0.2],
+        backgroundColor: '$bg.accent.subtle',
+        borderColor: '$border.accent.default',
         [`${StyledAlertIcon} svg`]: {
-          color: '$accent500'
+          color: '$icon.accent.default'
         }
       },
       [STATUSES.error.name]: {
-        backgroundColor: '$negative100',
-        borderColor: '$negative200',
+        backgroundColor: '$bg.negative.subtle',
+        borderColor: '$border.negative.subtle',
         [`${StyledAlertIcon} svg`]: {
-          color: '$negative500'
+          color: '$icon.negative.default'
         }
       },
       [STATUSES.warning.name]: {
-        backgroundColor: '$warning100',
-        borderColor: '$warning200',
+        backgroundColor: '$bg.warning.subtle',
+        borderColor: '$border.warning.subtle',
         [`${StyledAlertIcon} svg`]: {
-          color: '$warning600'
+          color: '$icon.warning.default'
+        }
+      },
+      [STATUSES.neutral.name]: {
+        backgroundColor: '$bg.neutral.surface.subtle',
+        borderColor: '$border.neutral.default',
+        [`${StyledAlertIcon} svg`]: {
+          color: '$icon.neutral.subtle'
+        }
+      },
+      [STATUSES.dark.name]: {
+        backgroundColor: '$bg.support.surface.default',
+        borderColor: 'transparent',
+        color: '$text.on-color.default',
+        [`${StyledAlertIcon} svg`]: {
+          color: '$icon.on-color.default'
+        }
+      },
+      [STATUSES.light.name]: {
+        backgroundColor: '$bg.neutral.surface.default',
+        borderColor: '$border.neutral.subtle',
+        [`${StyledAlertIcon} svg`]: {
+          color: '$icon.neutral.subtle'
         }
       }
     }
@@ -111,10 +140,10 @@ const StyledAlert = styled(Box, {
 });
 
 export type AlertProps = {
-  children: React.ReactElement;
+  children: React.ReactNode;
   closable?: boolean;
   onClose?: React.MouseEventHandler<HTMLButtonElement>;
-  status: 'info' | 'error' | 'success' | 'warning';
+  status: 'info' | 'error' | 'success' | 'warning' | 'neutral' | 'dark' | 'light';
   icon?: React.ReactElement;
 } & ComponentProps<typeof StyledAlert>;
 
@@ -150,7 +179,7 @@ export const Alert = React.forwardRef<typeof StyledAlert, AlertProps>(
           <StyledCloseButton
             icon={<CloseIcon />}
             aria-label="close"
-            color="default"
+            color={status === 'dark' ? 'light' : 'default'}
             {...(onClose && { onClick: onClose })}
           />
         ) : null}

@@ -9,16 +9,16 @@ const StyledTabs = styled(TabsPrimitive.Root, {
 
 const StyledList = styled(TabsPrimitive.List, {
   flexShrink: 0,
-  display: 'flex'
+  display: 'flex',
+  gap: '$4'
 });
 
 const StyledTrigger = styled(TabsPrimitive.Trigger, {
   all: 'unset',
   cursor: 'pointer',
   fontFamily: 'inherit',
-  backgroundColor: '$white900',
-  paddingInlineStart: '$8',
-  paddingInlineEnd: '$8',
+  paddingInlineStart: '$6',
+  paddingInlineEnd: '$6',
   paddingTop: '$4',
   paddingBottom: '$4',
   display: 'flex',
@@ -27,29 +27,31 @@ const StyledTrigger = styled(TabsPrimitive.Trigger, {
   fontSize: '$md',
   fontWeight: '$7',
   lineHeight: '$md',
-  color: '$neutral800',
+  color: '$text.neutral.default',
   userSelect: 'none',
   borderBottom: '3px solid transparent',
-  '&:hover': { color: '$neutral900' },
+  '&:hover': { color: '$text.neutral.strong' },
   '&[data-state="active"]': {
-    color: '$primary500',
-    borderBottom: '3px solid currentColor'
+    color: '$text.brand.default',
+    borderBottomColor: '$border.brand.strong'
   },
   '&:disabled': {
-    color: '$neutral700',
+    color: '$text.neutral.muted',
+    opacity: 0.4,
     cursor: 'not-allowed'
   },
   '&:focus-visible': {
     position: 'relative',
-    $$shadowColor: '$colors$primary300',
-    boxShadow:
-      'rgb(255, 255, 255) 0px 0px 0px 2px, $$shadowColor 0px 0px 0px 4px, rgba(0, 0, 0, 0.05) 0px 1px 2px 0px'
+    outlineWidth: '2px',
+    outlineStyle: 'solid',
+    outlineColor: '$border.focus.default',
+    outlineOffset: '2px'
   }
 });
 
 const StyledContent = styled(TabsPrimitive.Content, {
   flexGrow: 1,
-  backgroundColor: '$white900',
+  backgroundColor: '$bg.neutral.surface.default',
   outline: 'none',
   padding: '$8'
 });

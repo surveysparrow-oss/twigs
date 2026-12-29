@@ -8,7 +8,7 @@ export default {
   argTypes: {
     status: {
       control: 'select',
-      options: ['success', 'info', 'error', 'warning']
+      options: ['success', 'info', 'error', 'warning', 'neutral', 'dark', 'light']
     },
     size: {
       control: 'select',
