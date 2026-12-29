@@ -31,7 +31,9 @@
         "^build"
       ],
       "outputs": [
-        "{projectRoot}/dist"
+        "{projectRoot}/dist",
+        "{projectRoot}/.next",
+        "!{projectRoot}/.next/cache"
       ]
     }
   }
