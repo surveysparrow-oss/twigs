@@ -41,6 +41,8 @@ export const CalendarCell = ({
   let isSelectionStart = false;
   let isSelectionEnd = false;
   let isRangeCalendar = false;
+  // Days of other months are shown in a single calendar and stay hidden in a range calendar
+  const hideOutsideMonth = 'highlightedRange' in state;
   if ('highlightedRange' in state && state.highlightedRange) {
     isSelectionStart = isSameDay(date, state.highlightedRange.start);
     isSelectionEnd = isSameDay(date, state.highlightedRange.end);
@@ -58,13 +60,14 @@ export const CalendarCell = ({
       <Day
         {...buttonProps}
         ref={ref}
-        isHidden={isOutsideMonth}
-        isSelected={isSelected}
+        isHidden={isOutsideMonth && hideOutsideMonth}
+        isOutsideMonth={isOutsideMonth && !hideOutsideMonth}
+        isSelected={isSelected && !isOutsideMonth}
         isToday={!isSelected && !isOutsideMonth && isToday}
         size={calendarContext.size}
         onClick={(e) => {
           buttonProps?.onClick?.(e);
-          if (onDaySelect) {
+          if (onDaySelect && !isOutsideMonth) {
             onDaySelect(date);
           }
         }}

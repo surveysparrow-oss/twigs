@@ -1,4 +1,3 @@
-import { CSS } from '@stitches/react';
 import clsx from 'clsx';
 import React, {
   ReactElement,
@@ -8,6 +7,7 @@ import React, {
   useRef
 } from 'react';
 import { CSSTransition } from 'react-transition-group';
+import { CSS } from '../stitches';
 import {
   CircleLoader,
   CircleLoaderProps,
@@ -74,6 +74,7 @@ export const ButtonSideElement = ({
   loaderCSS,
   loaderColor,
   icon,
+  iconStrokeWidth,
   containerStyle
 }: {
   loading: boolean;
@@ -82,6 +83,7 @@ export const ButtonSideElement = ({
   loaderCSS?: CSS<typeof config>;
   loaderColor?: LineLoaderProps['color'];
   icon?: ReactElement;
+  iconStrokeWidth?: number;
   containerStyle?: CSS<typeof config>;
 }) => {
   const nodeRef = useRef<HTMLSpanElement>(null);
@@ -196,7 +198,12 @@ export const ButtonSideElement = ({
             className={BUTTON_CLASSNAMES.iconContainer}
           >
             <span className={BUTTON_CLASSNAMES.iconBox}>
-              {React.cloneElement(icon)}
+              {React.cloneElement(
+                icon,
+                iconStrokeWidth && icon.props.strokeWidth === undefined
+                  ? { strokeWidth: iconStrokeWidth }
+                  : undefined
+              )}
             </span>
           </div>
         </CSSTransition>

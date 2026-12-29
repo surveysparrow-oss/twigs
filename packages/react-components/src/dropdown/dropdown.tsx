@@ -6,28 +6,9 @@ import React, {
   useContext
 } from 'react';
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
+import { ChevronRightIcon } from '@sparrowengg/twigs-react-icons';
 import { Flex } from '../flex';
 import { styled, keyframes } from '../stitches.config';
-
-const ChevronRightIcon = () => {
-  return (
-    <svg
-      width="6"
-      height="10"
-      viewBox="0 0 6 10"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        d="M1.33325 8.33332L4.66658 4.99999L1.33325 1.66666"
-        stroke="#6A6A6A"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-};
 
 type DropdownContextType = {
   size: 'md' | 'sm';
@@ -73,21 +54,21 @@ const slideLeftAndFade = keyframes({
 
 const itemStyles = {
   all: 'unset',
-  color: '$neutral900',
+  color: '$text.neutral.strong',
   display: 'flex',
   alignItems: 'center',
   position: 'relative',
   userSelect: 'none',
   '&[data-disabled]': {
-    background: '$white900',
+    background: '$bg.neutral.surface.default',
     opacity: '0.4',
-    color: '$neutral800',
+    color: '$text.neutral.default',
     pointerEvents: 'none'
   },
 
   '&[data-highlighted]': {
-    backgroundColorOpacity: ['$secondary500', 0.06],
-    color: '$neutral900'
+    backgroundColor: '$bg.support.overlay.subtle',
+    color: '$text.neutral.strong'
   }
 };
 
@@ -106,7 +87,7 @@ const smallItemStyles = {
 };
 
 const StyledArrow = styled(DropdownMenuPrimitive.Arrow, {
-  fill: 'white'
+  fill: '$bg.neutral.surface.default'
 });
 
 const StyledCheckboxItem = styled(DropdownMenuPrimitive.CheckboxItem, {
@@ -117,8 +98,8 @@ const StyledRadioItem = styled(DropdownMenuPrimitive.RadioItem, {
 });
 const StyledSubTrigger = styled(DropdownMenuPrimitive.SubTrigger, {
   '&[data-state="open"]': {
-    backgroundColor: '$neutral50',
-    color: '$neutral900'
+    backgroundColor: '$bg.support.overlay.subtle',
+    color: '$text.neutral.strong'
   },
   ...itemStyles
 });
@@ -127,7 +108,7 @@ const StyledSubTriggerIcon = styled(Flex, {
   alignItems: 'center',
   marginLeft: 'auto',
   paddingInlineStart: '$10',
-  color: 'CurrentColor',
+  color: '$icon.neutral.default',
   '[data-disabled] &': { color: 'CurrentColor' }
 });
 
@@ -137,11 +118,12 @@ type SubTriggerProps = ComponentProps<typeof StyledSubTrigger> & {
 };
 
 const SubTrigger = ({ children, icon, ...props }: SubTriggerProps) => {
+  const { size } = useContext(DropdownContext);
   return (
     <StyledSubTrigger {...props}>
       {children}
       <StyledSubTriggerIcon>
-        {icon ? React.cloneElement(icon) : <ChevronRightIcon />}
+        {icon ? React.cloneElement(icon) : <ChevronRightIcon size={size === 'sm' ? 20 : 24} />}
       </StyledSubTriggerIcon>
     </StyledSubTrigger>
   );
@@ -151,15 +133,16 @@ const StyledLabel = styled(DropdownMenuPrimitive.Label, {
   padding: '$4 $6',
   fontSize: '$xs',
   fontWeight: '$7',
-  lineHeight: '$xs',
-  color: '$accent700',
+  lineHeight: '$xxs',
+  letterSpacing: '0.04em',
+  color: '$text.neutral.muted',
   textTransform: 'uppercase'
 });
 
 const StyledSeparator = styled(DropdownMenuPrimitive.Separator, {
   height: 1,
-  backgroundColor: '$neutral100',
-  margin: '$2 0'
+  backgroundColor: '$border.neutral.subtle',
+  margin: '$4 0'
 });
 
 const StyledItemIndicator = styled(DropdownMenuPrimitive.ItemIndicator, {
@@ -172,11 +155,11 @@ const StyledItemIndicator = styled(DropdownMenuPrimitive.ItemIndicator, {
 
 const contentStyles = {
   minWidth: 234,
-  backgroundColor: 'white',
+  backgroundColor: '$bg.neutral.surface.default',
   padding: '$4 0',
   borderRadius: '$xl',
-  boxShadow: '0px 1px 1px 0px rgba(0, 0, 0, 0.06), 0px 2px 5px 0px rgba(0, 0, 0, 0.06), 0px 8px 12px 0px rgba(0, 0, 0, 0.06)',
-  border: '0.5px solid $colors$black300',
+  boxShadow: '0px 1px 1px 0px $colors$shadow.neutral.subtle, 0px 2px 5px 0px $colors$shadow.neutral.subtle, 0px 8px 12px 0px $colors$shadow.neutral.subtle',
+  border: '0.5px solid $colors$border.neutral.default',
   '@media (prefers-reduced-motion: no-preference)': {
     animationDuration: '400ms',
     animationTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',

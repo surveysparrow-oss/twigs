@@ -1,4 +1,6 @@
-import { Box, IconButton, Link } from '@sparrowengg/twigs-react';
+import {
+  Box, IconButton, Link, tokenVar
+} from '@sparrowengg/twigs-react';
 import {
   DeleteIcon,
   LinkIcon,
@@ -32,7 +34,7 @@ export const LinkTooltip = ({
         left: 0,
         top: 0,
         opacity: 0,
-        backgroundColor: '$black900',
+        backgroundColor: '$bg.inverse.strong',
         maxWidth: 280,
         borderRadius: '$lg',
         display: 'flex',
@@ -51,12 +53,12 @@ export const LinkTooltip = ({
           }
         }}
       >
-        <LinkIcon color="#fff" size={16} />
+        <LinkIcon color={tokenVar('icon.on-color.default')} size={16} />
       </Box>
       <Link
         className={prefixClassName('link-tooltip__link')}
         css={{
-          color: '$white900',
+          color: '$text.on-color.default',
           textDecoration: 'underline',
           fontSize: '$sm',
           textOverflow: 'ellipsis',
@@ -76,7 +78,7 @@ export const LinkTooltip = ({
         className={prefixClassName('link-tooltip__actions')}
         css={{
           display: 'flex',
-          borderLeft: '1px solid $white600',
+          borderLeft: '1px solid $border.inverse.subtle',
           margin: '$2',
           paddingLeft: '$4',
           flexShrink: 0

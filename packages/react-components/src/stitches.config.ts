@@ -1,4 +1,6 @@
-import { createStitches } from '@stitches/react';
+import { createStitches } from './stitches';
+import { alphaColors, semanticColors } from './tokens';
+import { darkThemeClass } from './theme-provider/dark-class';
 
 export const resetStyles = {
   [`html, body, div, span, applet, object, iframe, h1, h2, h3, h4, h5, h6, p,
@@ -124,14 +126,14 @@ export const defaultTheme = {
     neutral700: '#757575',
     neutral800: '#575757',
     neutral900: '#111111',
-    black50: '#0000000A',
+    black50: '#0000000D',
     black100: '#00000014',
     black200: '#0000001A',
     black300: '#00000026',
     black400: '#00000033',
     black500: '#0000004D',
     black600: '#00000080',
-    black700: '#000000B2',
+    black700: '#000000B3',
     black800: '#000000CC',
     black900: '#000000',
     white50: '#FFFFFF0D',
@@ -141,9 +143,35 @@ export const defaultTheme = {
     white400: '#FFFFFF33',
     white500: '#FFFFFF4D',
     white600: '#FFFFFF80',
-    white700: '#FFFFFFB2',
+    white700: '#FFFFFFB3',
     white800: '#FFFFFFCC',
-    white900: '#FFFFFF'
+    white900: '#FFFFFF',
+    charcoal50: '#525A66',
+    charcoal100: '#49505C',
+    charcoal200: '#404751',
+    charcoal300: '#383E46',
+    charcoal400: '#30353C',
+    charcoal500: '#272C32',
+    charcoal600: '#202328',
+    charcoal700: '#181B1F',
+    charcoal800: '#111317',
+    charcoal900: '#0C0E11',
+    aqua50: '#F2F5F8',
+    aqua100: '#EAEFF4',
+    indigo400: '#397AF5',
+    indigo500: '#0F5AE6',
+    mint400: '#3BA377',
+    mint500: '#028850',
+    orange300: '#EE9B3A',
+    orange400: '#E57124',
+    rose400: '#DC6178',
+    rose500: '#C03950',
+    purple400: '#836EED',
+    purple500: '#6844E9',
+    blue300: '#66B2EC',
+    blue400: '#3399E6',
+    ...alphaColors,
+    ...semanticColors
   },
   space: {
     1: '0.125rem',
@@ -306,6 +334,15 @@ export const defaultTheme = {
 
 type ThemeColors = `$${keyof typeof defaultTheme.colors}` | (string & {});
 
+const alphaHex = (opacity: number) => Math.round(Number(opacity) * 255).toString(16).padStart(2, '0');
+
+const withOpacity = (value: ThemeColors, opacity: number) => {
+  const name = value.replace('$', '');
+  const color: string | undefined = (defaultTheme.colors as Record<string, string>)[name];
+  if (color && /^#[0-9a-f]{8}$/i.test(color)) return `${color.slice(0, 7).toLowerCase()}${alphaHex(opacity)}`;
+  return `color-mix(in srgb, ${color ? `$${name}` : value} ${+(Number(opacity) * 100).toFixed(2)}%, transparent)`;
+};
+
 export const {
   styled,
   theme,
@@ -321,13 +358,13 @@ export const {
   theme: defaultTheme,
   utils: {
     backgroundColorOpacity: ([value, opacity]: [ThemeColors, number]) => ({
-      backgroundColor: hexToRgba(value, opacity)
+      backgroundColor: withOpacity(value, opacity)
     }),
     colorOpacity: ([value, opacity]: [ThemeColors, number]) => ({
-      color: hexToRgba(value, opacity)
+      color: withOpacity(value, opacity)
     }),
     borderColorOpacity: ([value, opacity]: [ThemeColors, number]) => ({
-      borderColor: hexToRgba(value, opacity)
+      borderColor: withOpacity(value, opacity)
     })
   },
   media: {
@@ -351,12 +388,17 @@ export const globalStyles = globalCss({
   'html, body, textarea, input, button, select, p, a': {
     fontFamily: '$body'
   },
-  '*, :before, :after': { boxSizing: 'border-box' }
+  '*, :before, :after': { boxSizing: 'border-box' },
+  [`.${darkThemeClass}`]: { colorScheme: 'dark' },
+  [`html.${darkThemeClass}`]: {
+    backgroundColor: '$bg.page.default',
+    color: '$text.neutral.default'
+  }
 });
 
 export function hexToRgba(hex: string, opacity: number) {
   const color = theme.colors[hex.replace('$', '')];
-  if (!color) return hex;
+  if (!color || !color.value.startsWith('#')) return hex;
   const r = parseInt(color.value.substring(1, 3), 16);
   const g = parseInt(color.value.substring(3, 5), 16);
   const b = parseInt(color.value.substring(5, 7), 16);
@@ -368,4 +410,13 @@ export function hexToRgba(hex: string, opacity: number) {
     .slice(1)}${Math.round(opacity * 255)
     .toString(16)
     .padStart(2, '0')}`;
+}
+
+type Theme = typeof defaultTheme;
+type TokenName<Scale extends keyof Theme> = Extract<keyof Theme[Scale], string | number> | (string & {});
+
+/** A token's CSS variable, e.g. tokenVar('icon.brand.default'). Follows the brand and mode. */
+export function tokenVar<Scale extends keyof Theme = 'colors'>(name: TokenName<Scale>, scale?: Scale) {
+  const tokenName = String(name).replace(/^\$/, '').replace(/\./g, '-');
+  return `var(--${config.prefix}-${scale ?? 'colors'}-${tokenName})`;
 }

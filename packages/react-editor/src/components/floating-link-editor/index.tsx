@@ -214,7 +214,7 @@ const FloatingLinkEditor = ({
         position: 'absolute',
         left: 0,
         top: 0,
-        backgroundColor: '$white900',
+        backgroundColor: '$bg.neutral.surface.default',
         width: 400,
         borderRadius: '$md'
       }}
