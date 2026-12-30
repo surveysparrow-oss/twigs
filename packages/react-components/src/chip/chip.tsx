@@ -761,7 +761,7 @@ export type ChipProps = ChipBaseProps &
   ComponentProps<typeof StyledChip> &
   BoxProps;
 
-export const Chip = React.forwardRef<typeof StyledChip, ChipProps>(
+export const Chip = React.forwardRef<HTMLDivElement, ChipProps>(
   (
     {
       color,

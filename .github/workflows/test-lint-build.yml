@@ -50,3 +50,6 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Test
         run: yarn test
+      - name: Test the built types
+        working-directory: packages/react-components
+        run: yarn test:dist-types

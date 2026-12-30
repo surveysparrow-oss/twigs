@@ -1,6 +1,6 @@
 {
   "name": "@sparrowengg/twigs-react",
-  "version": "0.39.0",
+  "version": "0.39.1",
   "description": "In house component library for SurveySparrow",
   "module": "dist/es/index.js",
   "main": "dist/cjs/index.js",
@@ -11,9 +11,11 @@
   ],
   "sideEffects": false,
   "scripts": {
-    "test": "jest test && yarn test:engine && yarn test:engine-types",
+    "test": "jest test && yarn test:engine && yarn test:engine-types && yarn test:types",
     "test:engine": "jest -c jest.stitches.config.json",
     "test:engine-types": "tsc -p tsconfig.stitches.json",
+    "test:types": "tsc -p tsconfig.types-test.json",
+    "test:dist-types": "tsc -p tsconfig.dist-test.json && tsc -p tsconfig.dist-test.json --strict false",
     "test:visual": "storybook build -o storybook-static --quiet && playwright test -c playwright.visual.config.ts",
     "test:visual:update": "yarn test:visual --update-snapshots",
     "test:stories": "VISUAL_DRY_RUN=1 yarn test:visual",

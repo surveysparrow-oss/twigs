@@ -1,15 +1,19 @@
 import React, { ReactNode } from 'react';
 import type * as Stitches from '../stitches';
 import { config, styled } from '../stitches.config';
-import { Box, BoxProps } from '../box';
+import { Box, BoxOwnProps, BoxProps } from '../box';
+import { forwardRefWithAs } from '../utils/polymorphic';
 
-export interface GridBaseProps extends BoxProps {
+type GridLayoutProps = {
   width?: number;
   templateColumns?: string;
   templateRows?: string;
   templateAreas?: string;
   gap?: Array<string | number>;
   repeat?: 'fit' | 'fill';
+};
+
+export interface GridBaseProps extends BoxProps, GridLayoutProps {
   children?: ReactNode;
 }
 
@@ -19,7 +23,7 @@ type GridProps = GridBaseProps & { css?: Stitches.CSS<typeof config> };
 
 const widthToColumns = (width: GridProps['width'], repeat: 'fit' | 'fill') => `repeat(auto-${repeat}, minmax(${width}px, 1fr))`;
 
-export const Grid = React.forwardRef<typeof StyledBox, GridProps>(
+export const Grid = forwardRefWithAs<HTMLDivElement, GridProps, GridLayoutProps & BoxOwnProps>(
   (
     {
       children,

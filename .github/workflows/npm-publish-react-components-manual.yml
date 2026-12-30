@@ -21,6 +21,8 @@ jobs:
       - run: yarn build:components
       - run: npx playwright install --with-deps chromium
       - run: yarn test
+      - run: yarn test:dist-types
+        working-directory: packages/react-components
       - name: Publish to npm
         uses: actions/setup-node@v3
         with:

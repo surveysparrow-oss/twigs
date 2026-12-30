@@ -8,18 +8,22 @@ import React, {
   isValidElement
 } from 'react';
 import { ComponentProps } from '../stitches';
+import { forwardRefWithAs, StyledOwnProps } from '../utils/polymorphic';
 import { Flex } from '../flex';
 import { styled } from '../stitches.config';
 import { Text } from '../text';
 import { Tooltip, TooltipProvider } from '../tooltip';
 
-export type FormLabelProps = React.HTMLAttributes<HTMLLabelElement> & {
-  as?: React.ElementType;
+type FormLabelExtraProps = {
   requiredIndicator?: ReactElement | boolean;
   info?: string | ReactNode;
   rightAddon?: ReactNode;
   containerRef?: React.Ref<HTMLDivElement>;
 };
+
+export type FormLabelProps = React.HTMLAttributes<HTMLLabelElement> & {
+  as?: React.ElementType;
+} & FormLabelExtraProps;
 
 const StyledFormLabel = styled(LabelPrimitive.Root, {
   display: 'block',
@@ -112,9 +116,10 @@ export const FormLabelButton: FunctionComponent<
   return <StyledFormLabelButton type="button" {...props} ref={ref} />;
 });
 
-export const FormLabel = forwardRef<
+export const FormLabel = forwardRefWithAs<
   HTMLLabelElement,
-  FormLabelProps & ComponentProps<typeof StyledFormLabel>
+  FormLabelProps & ComponentProps<typeof StyledFormLabel>,
+  FormLabelExtraProps & StyledOwnProps<typeof StyledFormLabel>
 >(
   (
     {

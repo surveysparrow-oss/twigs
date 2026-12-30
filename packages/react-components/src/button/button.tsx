@@ -3,6 +3,7 @@ import clsx from 'clsx';
 import { ScaleValue } from '../stitches';
 import { config, keyframes, styled } from '../stitches.config';
 import { ButtonSideElement } from './side-element';
+import { forwardRefWithAs, StyledOwnProps } from '../utils/polymorphic';
 import {
   BUTTON_CLASSNAMES,
   getLoaderIconSizeFromButtonProps,
@@ -621,7 +622,9 @@ export type ButtonProps = ButtonBaseProps &
     as?: React.ElementType;
   };
 
-export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
+type ButtonOwnProps = ButtonBaseProps & StyledOwnProps<typeof StyledButton>;
+
+export const Button = forwardRefWithAs<HTMLButtonElement, ButtonProps, ButtonOwnProps>(
   (
     {
       children,

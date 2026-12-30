@@ -169,7 +169,7 @@ const StyledAvatarGroup = styled('div', {
   }
 });
 
-export const AvatarGroup = React.forwardRef<typeof StyledAvatarGroup, AvatarGroupProps>(
+export const AvatarGroup = React.forwardRef<HTMLDivElement, AvatarGroupProps>(
   (
     {
       limit = 0,
