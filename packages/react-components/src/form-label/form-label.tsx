@@ -8,18 +8,22 @@ import React, {
   isValidElement
 } from 'react';
 import { ComponentProps } from '../stitches';
+import { forwardRefWithAs, StyledOwnProps } from '../utils/polymorphic';
 import { Flex } from '../flex';
 import { styled } from '../stitches.config';
 import { Text } from '../text';
 import { Tooltip, TooltipProvider } from '../tooltip';
 
-export type FormLabelProps = React.HTMLAttributes<HTMLLabelElement> & {
-  as?: React.ElementType;
+type FormLabelExtraProps = {
   requiredIndicator?: ReactElement | boolean;
   info?: string | ReactNode;
   rightAddon?: ReactNode;
   containerRef?: React.Ref<HTMLDivElement>;
 };
+
+export type FormLabelProps = React.HTMLAttributes<HTMLLabelElement> & {
+  as?: React.ElementType;
+} & FormLabelExtraProps;
 
 const StyledFormLabel = styled(LabelPrimitive.Root, {
   display: 'block',
@@ -112,9 +116,14 @@ export const FormLabelButton: FunctionComponent<
   return <StyledFormLabelButton type="button" {...props} ref={ref} />;
 });
 
-export const FormLabel = forwardRef<
+// Named on purpose: an inline intersection is written out in full in the built types, with a second copy of
+// the `css` type, and comparing the two copies makes an app's type-check take a minute longer.
+type FormLabelDefaultProps = FormLabelProps & ComponentProps<typeof StyledFormLabel>;
+
+export const FormLabel = forwardRefWithAs<
   HTMLLabelElement,
-  FormLabelProps & ComponentProps<typeof StyledFormLabel>
+  FormLabelDefaultProps,
+  FormLabelExtraProps & StyledOwnProps<typeof StyledFormLabel>
 >(
   (
     {

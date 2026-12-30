@@ -1,10 +1,11 @@
 import React from 'react';
 import { styled } from '../stitches.config';
-import { Box, BoxProps } from '../box';
+import { Box, BoxOwnProps, BoxProps } from '../box';
+import { forwardRefWithAs } from '../utils/polymorphic';
 
 const StyledBox = styled(Box, {});
 
-export type FlexProps = {
+type FlexLayoutProps = {
   flexDirection?: React.CSSProperties['flexDirection'];
   justifyContent?: React.CSSProperties['justifyContent'];
   alignItems?: React.CSSProperties['alignItems'];
@@ -16,9 +17,11 @@ export type FlexProps = {
   shrink?: React.CSSProperties['flexShrink'];
   flow?: React.CSSProperties['flexFlow'];
   basis?: React.CSSProperties['flexBasis'];
-} & BoxProps;
+};
 
-export const Flex = React.forwardRef<HTMLDivElement, FlexProps>(
+export type FlexProps = FlexLayoutProps & BoxProps;
+
+export const Flex = forwardRefWithAs<HTMLDivElement, FlexProps, FlexLayoutProps & BoxOwnProps>(
   (
     {
       children,

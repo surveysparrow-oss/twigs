@@ -3,6 +3,7 @@ import clsx from 'clsx';
 import React, { ComponentProps, ReactElement } from 'react';
 import { Box } from '../box';
 import { styled } from '../stitches.config';
+import { forwardRefWithAs, StyledOwnProps } from '../utils/polymorphic';
 
 const CLASSNAMES = {
   inputContainer: prefixClassName('input-container'),
@@ -308,7 +309,10 @@ export const errorBorderStyles = {
   }
 };
 
-export const Input = React.forwardRef<HTMLInputElement, InputProps>(
+/** `onChange` is left out, so that with `as` it takes the event of that element, e.g. a textarea. */
+type InputOwnProps = Omit<InputBaseProps, 'onChange'> & StyledOwnProps<typeof StyledInput>;
+
+export const Input = forwardRefWithAs<HTMLInputElement, InputProps, InputOwnProps>(
   (
     {
       size = 'md',

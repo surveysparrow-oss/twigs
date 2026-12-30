@@ -34,7 +34,7 @@ export type IconButtonProps = IconButtonBaseProps &
   Omit<ComponentProps<typeof StyledIconButton>, OmitProps> &
   React.ButtonHTMLAttributes<HTMLButtonElement>;
 
-export const IconButton = React.forwardRef<typeof StyledIconButton, IconButtonProps>(
+export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
   (
     {
       children, icon, 'aria-label': ariaLabel, ...rest
