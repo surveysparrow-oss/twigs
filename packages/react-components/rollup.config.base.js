@@ -12,6 +12,9 @@ const projectRootDir = path.resolve(__dirname);
 
 const pathCache = {};
 
+/** The oldest JavaScript the published files use. */
+const target = 'es2017';
+
 /**
  * @type {import('rollup').RollupOptions}
  */
@@ -80,7 +83,7 @@ module.exports = {
       include: /\.[jt]sx?$/,
       exclude: /node_modules/,
       sourceMap: true,
-      target: 'es2017',
+      target,
       jsx: 'transform',
       jsxFactory: 'React.createElement',
       jsxFragment: 'React.Fragment',
@@ -90,10 +93,27 @@ module.exports = {
         '.js': 'jsx'
       }
     }),
+    // The dependencies copied into dist are compiled to the same target as our own files.
+    // CodeSandbox's packager skips a file with newer syntax, which breaks the playground preview.
+    esbuild({
+      include: /node_modules\/.*\.[cm]?js$/,
+      exclude: [],
+      sourceMap: true,
+      target,
+      tsconfig: false,
+      loaders: {
+        '.mjs': 'js',
+        '.cjs': 'js'
+      }
+    }),
     postcss()
   ],
   onwarn(warning, warn) {
     if (warning.code === 'MODULE_LEVEL_DIRECTIVE' && warning.message.includes('use client')) {
+      return;
+    }
+    // Rollup fails to find where the 'use client' above is in a compiled dependency, and warns about that too.
+    if (warning.code === 'SOURCEMAP_ERROR' && warning.pos === 0 && warning.id.includes('node_modules')) {
       return;
     }
     warn(warning);

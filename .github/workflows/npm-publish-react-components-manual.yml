@@ -3,6 +3,11 @@ name: Publish react components manually
 
 on:
   workflow_dispatch:
+    inputs:
+      beta_version:
+        description: Leave empty to publish the version in package.json as latest. To publish a beta, give its version, such as 0.39.2-beta.0.
+        type: string
+        required: false
 
 jobs:
   build-test-and-publish:
@@ -17,6 +22,17 @@ jobs:
         uses: actions/setup-node@v3
         with:
           node-version: 20
+      - name: Check the version to publish
+        env:
+          BETA_VERSION: ${{ inputs.beta_version }}
+        run: |
+          if [ -n "$BETA_VERSION" ]; then
+            echo "$BETA_VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+-beta\.[0-9]+$' \
+              || { echo "beta_version must look like 0.39.2-beta.0, got: $BETA_VERSION"; exit 1; }
+          else
+            VERSION=$(node -p "require('./packages/react-components/package.json').version")
+            case "$VERSION" in *-*) echo "$VERSION is a pre-release and can't be published as latest."; exit 1 ;; esac
+          fi
       - run: yarn
       - run: yarn build:components
       - run: npx playwright install --with-deps chromium
@@ -29,6 +45,16 @@ jobs:
         with:
           node-version: 20
           registry-url: https://registry.npmjs.org/
-      - run: cd packages/react-components && npm publish --provenance --access public
+      # A beta gets its version here, not in package.json: yarn stops linking a workspace whose version is a pre-release.
+      - name: Publish
+        working-directory: packages/react-components
         env:
           NODE_AUTH_TOKEN: ${{secrets.npm_token_react_components}}
+          BETA_VERSION: ${{ inputs.beta_version }}
+        run: |
+          if [ -n "$BETA_VERSION" ]; then
+            npm pkg set version="$BETA_VERSION"
+            npm publish --provenance --access public --tag beta
+          else
+            npm publish --provenance --access public
+          fi
