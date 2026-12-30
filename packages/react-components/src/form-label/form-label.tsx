@@ -116,9 +116,13 @@ export const FormLabelButton: FunctionComponent<
   return <StyledFormLabelButton type="button" {...props} ref={ref} />;
 });
 
+// Named on purpose: an inline intersection is written out in full in the built types, with a second copy of
+// the `css` type, and comparing the two copies makes an app's type-check take a minute longer.
+type FormLabelDefaultProps = FormLabelProps & ComponentProps<typeof StyledFormLabel>;
+
 export const FormLabel = forwardRefWithAs<
   HTMLLabelElement,
-  FormLabelProps & ComponentProps<typeof StyledFormLabel>,
+  FormLabelDefaultProps,
   FormLabelExtraProps & StyledOwnProps<typeof StyledFormLabel>
 >(
   (

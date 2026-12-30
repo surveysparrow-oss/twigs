@@ -6,6 +6,7 @@
  * some apps are not strict.
  */
 import React, { ComponentProps } from 'react';
+import type { CSS } from '@sparrowengg/twigs-react';
 import {
   Alert, AvatarGroup, Box, Button, Chip, Flex, FormHelperText, FormLabel, Grid, Heading, IconButton, Input, Text, styled
 } from '@sparrowengg/twigs-react';
@@ -57,6 +58,36 @@ export const rejected = (
     <Input size="huge" />
     {/* @ts-expect-error a wrapper made with styled() keeps its own variant values */}
     <StyledFlex tone="loud" />
+  </>
+);
+
+/**
+ * Speed guard. Each line passes a component's own props, or a separately typed `css`, back to it. If a
+ * component's built types carry a second copy of the `css` type, one such line takes about a minute to
+ * check, and the time limit on this step in CI fails the run.
+ */
+const sharedCss: CSS = { color: '$primary500' };
+export const BoxWrapper = (props: ComponentProps<typeof Box>) => <Box {...props} />;
+export const FlexWrapper = (props: ComponentProps<typeof Flex>) => <Flex {...props} />;
+export const TextWrapper = (props: ComponentProps<typeof Text>) => <Text {...props} />;
+export const HeadingWrapper = (props: ComponentProps<typeof Heading>) => <Heading {...props} />;
+export const GridWrapper = (props: ComponentProps<typeof Grid>) => <Grid {...props} />;
+export const ButtonWrapper = (props: ComponentProps<typeof Button>) => <Button {...props} />;
+export const InputWrapper = (props: ComponentProps<typeof Input>) => <Input {...props} />;
+export const FormLabelWrapper = (props: ComponentProps<typeof FormLabel>) => <FormLabel {...props} />;
+export const FormHelperTextWrapper = (props: ComponentProps<typeof FormHelperText>) => <FormHelperText {...props} />;
+export const withSharedCss = (
+  <>
+    <Box css={sharedCss} />
+    <Flex css={sharedCss} />
+    <Text css={sharedCss} />
+    <Heading css={sharedCss} />
+    <Grid css={sharedCss} />
+    <Button css={sharedCss} />
+    <Input css={sharedCss} />
+    <FormLabel css={sharedCss} />
+    <FormLabel as="span" css={sharedCss} />
+    <FormHelperText css={sharedCss} />
   </>
 );
 
