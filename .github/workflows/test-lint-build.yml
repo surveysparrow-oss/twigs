@@ -50,3 +50,8 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Test
         run: yarn test
+      - name: Test the built types
+        working-directory: packages/react-components
+        # Takes a few seconds. A component whose built types are slow to check takes minutes, so stop there.
+        timeout-minutes: 1
+        run: yarn test:dist-types

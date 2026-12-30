@@ -1,5 +1,6 @@
 import React, { ComponentProps } from 'react';
 import { styled } from '../stitches.config';
+import { forwardRefWithAs, StyledOwnProps } from '../utils/polymorphic';
 
 const StyledHeading = styled('h1', {
   fontWeight: '$7',
@@ -61,9 +62,10 @@ export type HeadingProps = ComponentProps<typeof StyledHeading> &
     as?: React.ElementType;
   };
 
-export const Heading = React.forwardRef<
+export const Heading = forwardRefWithAs<
   React.ElementRef<typeof StyledHeading>,
-  HeadingProps
+  HeadingProps,
+  StyledOwnProps<typeof StyledHeading>
 >(({ children, ...rest }, ref) => {
   return (
     <StyledHeading data-testid="heading" {...rest} ref={ref}>

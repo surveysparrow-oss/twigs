@@ -147,7 +147,7 @@ export type AlertProps = {
   icon?: React.ReactElement;
 } & ComponentProps<typeof StyledAlert>;
 
-export const Alert = React.forwardRef<typeof StyledAlert, AlertProps>(
+export const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
   (
     {
       closable,

@@ -1,6 +1,7 @@
-import React, { ComponentProps, FunctionComponent } from 'react';
+import React, { ComponentProps } from 'react';
 import { styled } from '../stitches.config';
-import { Text } from '../text';
+import { Text, TextOwnProps } from '../text';
+import { forwardRefWithAs, StyledOwnProps } from '../utils/polymorphic';
 
 const StyledFormHelperText = styled(Text, {
   color: '$text.neutral.muted',
@@ -24,19 +25,20 @@ export type FormHelperTextProps = ComponentProps<typeof StyledFormHelperText> & 
   as?: React.ElementType;
 };
 
-export const FormHelperText: FunctionComponent<FormHelperTextProps> = ({
-  css,
-  children,
-  ...rest
-}: FormHelperTextProps) => {
+export const FormHelperText = forwardRefWithAs<
+  HTMLParagraphElement,
+  FormHelperTextProps,
+  StyledOwnProps<typeof StyledFormHelperText> & TextOwnProps
+>(({ css, children, ...rest }, ref) => {
   return (
     <StyledFormHelperText
       size="xs"
       css={css}
       data-testid="helper-text"
       {...rest}
+      ref={ref}
     >
       {children}
     </StyledFormHelperText>
   );
-};
+});

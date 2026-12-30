@@ -1,5 +1,6 @@
 import React, { ComponentProps } from 'react';
 import { styled } from '../stitches.config';
+import { forwardRefWithAs, StyledOwnProps } from '../utils/polymorphic';
 
 const StyledText = styled('p', {
   fontWeight: '$4',
@@ -52,16 +53,21 @@ const StyledText = styled('p', {
   }
 });
 
+type TextExtraProps = {
+  showLines?: number;
+};
+
+export type TextOwnProps = StyledOwnProps<typeof StyledText> & TextExtraProps;
+
 export type TextProps = ComponentProps<typeof StyledText> &
   React.HTMLAttributes<HTMLParagraphElement> & {
     as?: React.ElementType;
-  } & {
-    showLines?: number;
-  };
+  } & TextExtraProps;
 
-export const Text = React.forwardRef<
+export const Text = forwardRefWithAs<
   React.ElementRef<typeof StyledText>,
-  TextProps
+  TextProps,
+  TextOwnProps
 >(({
   children, showLines, css, ...rest
 }, ref) => {
